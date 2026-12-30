@@ -9,11 +9,11 @@ How we measured: [METHOD.md](METHOD.md).
 ## 1. Delete 200 GiB, then snapshot
 
 Each arm wrote about 500 GiB, took snapshot A, deleted 200 GiB, trimmed (or not), and took snapshot B.
-"Left out" is the number of blocks in A that are not in B (`ListChangedBlocks`).
+GiB freed = how much of the 200 GiB you deleted is no longer stored in snapshot B, so you stop paying for it. 200 means all of it. 24.7 means only 24.7 GiB; the other 175 GiB are still stored and billed. Measured with `ListChangedBlocks` between snapshots A and B.
 
-![GiB of the 200 deleted that left the next snapshot](img/left-out.svg)
+![GiB freed in snapshot B, of the 200 GiB deleted](img/left-out.svg)
 
-| Setup | Writer | Snapshot B, TRIM on | Snapshot B, TRIM off | Left out of 200 |
+| Setup | Writer | Snapshot B, TRIM on | Snapshot B, TRIM off | GiB freed (of 200 deleted) |
 |---|---|---|---|---|
 | ext4 + `fstrim` | 1, 10 GiB files | 303.0 | 503.0 | 200.0 |
 | ext4 + `mount -o discard` | 1, 10 GiB files | 303.0 | 503.0 | 200.0 |
@@ -24,7 +24,7 @@ Each arm wrote about 500 GiB, took snapshot A, deleted 200 GiB, trimmed (or not)
 
 \* The three online-discard and ext4 arms shared one ext4 control arm.
 
-What the OS sent matched what left the snapshot. We read the discard counters in `/sys/block/<dev>/stat`:
+What the OS sent matched the GiB freed. We read the discard counters in `/sys/block/<dev>/stat`:
 200.00 GiB sent on XFS discard, 200.12-200.16 GiB on ext4.
 
 ## 2. Snapshot chain at the end
@@ -71,7 +71,10 @@ Run after the first write and again after the 200 GiB delete.
 | 4 KiB random read | 16,000 IOPS | 16,000 IOPS |
 | 1 MiB sequential write | 1,006 MiB/s | 1,006 MiB/s |
 
-Both arms hit the provisioned limits. `fstrim` took 0.12 to 1.62 s on a 1 TB volume, and at most
+Both arms hit the provisioned limits. Caution on the read row: the script then did not write the
+test file in full first, so the first read test could read never-written space, which ext4 answers
+without the disk. A re-run on 30 December 2026 (6,000 IOPS volumes) showed 15,900 read IOPS that way
+and 6,000 once the file was written. The script now writes the file first. `fstrim` took 0.12 to 1.62 s on a 1 TB volume, and at most
 0.9 s on the 2 TB PostgreSQL root. Not measured: the write cost of `mount -o discard`.
 
 ## Why some setups freed less
@@ -82,10 +85,10 @@ EBS stores a snapshot as 512 KiB blocks. A block leaves the snapshot only if all
 A block that is only partly trimmed counts as changed and is stored again.
 
 With 8 parallel writers, default XFS mixed the files in 1 MiB pieces that did not line up with
-512 KiB. Few freed blocks were whole, so only 24.7 of 200 GiB left. The same delete also added
-12.2 GiB of "changed" blocks. With `mkfs.xfs -d su=512k,sw=1` and preallocated files, 169 GiB left.
+512 KiB. Few freed blocks were whole, so only 24.7 of 200 GiB were freed. The same delete also added
+12.2 GiB of "changed" blocks. With `mkfs.xfs -d su=512k,sw=1` and preallocated files, 169 GiB were freed.
 
-### Why XFS fstrim left 130 GiB behind
+### Why XFS fstrim did not free 130 GiB
 
 With big files written one at a time, every file was one unbroken run on disk. Still, XFS `fstrim`
 freed only 70 of 200 GiB: exactly 7 of the 20 deleted 10 GiB files.

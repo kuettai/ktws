@@ -14,7 +14,15 @@ What you need: a sandbox account, a Region that offers EBS TRIM, AWS CLI v2, `jq
 
 Use a Nitro instance. We used c7g.4xlarge (arm64), Amazon Linux 2023, kernel 6.18.62.
 Give it an instance role that can call `ec2:CreateSnapshot`, `ec2:CreateTags`, `ec2:DescribeSnapshots`,
-`ebs:ListSnapshotBlocks` and `ebs:ListChangedBlocks`. No inbound ports: connect with SSM Session Manager.
+`ebs:ListSnapshotBlocks` and `ebs:ListChangedBlocks`, plus the AWS managed policy
+`AmazonSSMManagedInstanceCore`. No inbound ports: connect with SSM Session Manager.
+
+The instance must reach the SSM, EC2 and EBS APIs. If your account has VPC Block Public Access set
+to `block-ingress` (`aws ec2 describe-vpc-block-public-access-options`), a public IP is not enough:
+the SSM agent times out. Then add interface VPC endpoints for `ssm`, `ssmmessages`, `ec2messages`,
+`ec2` and `ebs` (security group: TCP 443 from the instance's group only), plus an `s3` gateway
+endpoint so `dnf install fio jq` works. Or use a NAT gateway. Reboot the instance after adding them.
+Interface endpoints cost about $0.01 an hour each; delete them at the end.
 
 Create two blank gp3 volumes in the instance's Availability Zone, one with TRIM on, one off:
 
@@ -39,6 +47,9 @@ detach and reattach the root, start again.
 From your laptop:
 
 ```bash
+aws ec2 describe-volumes --region ap-southeast-5 --volume-ids vol-aaaa vol-bbbb \
+  --query 'Volumes[].{Volume:VolumeId,TrimOnAttach:TrimOnAttach,TrimState:Attachments[0].TrimState}' --output table
+# or, with an older CLI:
 python3 scripts/trim-volume.py --region ap-southeast-5 show vol-aaaa vol-bbbb
 ```
 
@@ -52,6 +63,8 @@ lsblk -D -o NAME,SERIAL,DISC-GRAN,DISC-MAX
 
 `DISC-MAX` of `0B` means the device does not accept TRIM. We saw `2T` on TRIM-on volumes.
 The NVMe `SERIAL` is the volume ID without the dash, so you can tell the two volumes apart.
+Device names are not fixed: in one run the TRIM-on volume was `nvme0n1` and the root was `nvme1n1`.
+Pick each device by its serial, never by its name.
 
 ## S3. Make the file system
 
@@ -63,6 +76,10 @@ The script does this. No discard at `mkfs` time, so both volumes start the same:
 | XFS | `mkfs.xfs -f -K` |
 
 `lazy_itable_init=0` makes ext4 write its inode tables now, not in the background later.
+
+Use a new blank volume for each run. Because `mkfs` sends no discard, data from an earlier run stays
+in the blocks and lands in snapshot A. In our re-run, a 10 GiB test on a reused volume gave a
+43.6 GiB snapshot A. The GiB freed were still right (4.00 of 4), but the full sizes were not.
 Mount with `noatime`, plus `discard` for the online-discard test.
 
 ## S4. Fill the disk
@@ -106,7 +123,7 @@ Three numbers, all from AWS. EBS direct API calls read block lists only, not dat
 | Number | Where from |
 |---|---|
 | Full size of a snapshot | `ListSnapshotBlocks` (count x 512 KiB), checked against `FullSnapshotSizeInBytes` from `describe-snapshots` |
-| Left out of B | `ListChangedBlocks` from A to B: entries with no `SecondBlockToken` (in A, not in B) |
+| GiB freed in B | `ListChangedBlocks` from A to B: entries with no `SecondBlockToken` (in A, not in B) |
 | New data in B | `ListChangedBlocks` from A to B: entries with a `SecondBlockToken` |
 
 ```bash
@@ -127,11 +144,13 @@ billed storage. Check Cost Explorer a day later to confirm.
 
 Pass `perf=1` (8th argument). `fio` runs three 60 s tests on a 4 GiB file, iodepth 32, direct I/O:
 4 KiB random write, 4 KiB random read, 1 MiB sequential write. Once before snapshot A, once after B.
+The script writes the whole 4 GiB file first. Without that, the read test reads space that was never
+written, ext4 answers with zeros without touching the disk, and you see IOPS above the volume's limit.
 The script also logs how long each `fstrim` took.
 
 ## Run it
 
-On the instance, once per volume (TRIM-on first, then TRIM-off):
+On the instance, once per volume. Use the device names `lsblk` showed for each serial in S2:
 
 ```bash
 sudo AWS_REGION=ap-southeast-5 ./ebs-trim-bench.sh vol-aaaa /dev/nvme1n1 ext4 fstrim
@@ -141,6 +160,10 @@ sudo AWS_REGION=ap-southeast-5 ./ebs-trim-bench.sh vol-bbbb /dev/nvme2n1 ext4 no
 Arguments: volume ID, device, `ext4` or `xfs`, `fstrim` / `discard` / `none`, then optional
 files (50), GiB per file (10), files to delete (20), perf (0). For a cheap first try, use
 `10 1 4` (10 x 1 GiB files, delete 4). The script asks you to type `wipe` before it starts.
+Without a terminal (SSM Run Command), pipe it in: `echo wipe | ./ebs-trim-bench.sh ...`.
+Set `PROJECT_TAG=<value>` to tag the snapshots with your own Project tag (default `ebs-trim-bench`).
+Each run mounts at its own `/mnt/trimbench-...` path, so you can run both arms at the same time
+on one instance, if the instance's EBS bandwidth covers both volumes.
 The 500 GiB write takes about 15 minutes at 1,000 MiB/s. Each large snapshot takes 20 to 70 minutes.
 
 ## Clean up
