@@ -94,7 +94,7 @@ TRIM works, but only for space Linux really reports as free, in whole **512 KiB*
 | XFS + `fstrim`, big files one at a time | 70 |
 | XFS default + `fstrim`, 8 writers | 25 |
 
-- Best case: the snapshot after the delete held 302 GiB with TRIM, 503 GiB without.
+- Best case (ext4): the snapshot after the delete held 303 GiB with TRIM, 503 GiB without (XFS with discard: 302 GiB).
 - PostgreSQL: the snapshot chain was 34% smaller with TRIM (1,572 vs 2,393 GiB).
 - Speed: no change. Both volumes hit 16,000 IOPS and 1,006 MiB/s. `fstrim` took at most 1.6 s.
 

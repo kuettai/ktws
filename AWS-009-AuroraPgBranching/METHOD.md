@@ -10,6 +10,7 @@ repeat it. All data is synthetic. Scripts are in [scripts/](scripts/).
 | Region | us-east-2, US East (Ohio): one of the three preview Regions ([user guide](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching.html)) |
 | Network | New VPC, two private subnets, no internet gateway, no NAT |
 | Endpoints | Interface: `ssm`, `ssmmessages`, `ec2messages`, `rds` (branch API calls from the client), `secretsmanager`. Gateway: `s3` |
+| S3 bucket | 1 private bucket made by `00-infra-up.sh` (public access blocked, tagged): holds the AWS CLI zip, SSM command output and results |
 | Load client | 1 x c7g.xlarge, Amazon Linux 2023, psql and pgbench 17.12, AWS CLI 2.44.10, reached only by SSM Run Command |
 | Parent "10 GB" | Aurora PostgreSQL 17.12, 1 x db.r7g.large writer, Aurora Standard storage |
 | Parent "100 GB" | Aurora PostgreSQL 17.12, 1 x db.r7g.xlarge writer (bigger only to load faster) |

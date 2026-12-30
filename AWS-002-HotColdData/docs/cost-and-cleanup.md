@@ -20,7 +20,7 @@ read in November 2026, to show the size. Check the AWS Pricing Calculator for yo
 | Interface endpoints `s3tables`, `logs` (one AZ each) | 2 | $0.024 |
 | **Idle total, cluster running** | | **about $0.20 an hour (about $5 a day)** |
 | One puller run (Step Functions + 4 Lambda calls) | per run | under $0.001 |
-| One Glue tier move | 2 x G.1X for 3-5 minutes | about $0.05 |
+| One Glue tier move | 2 x G.1X for about 2-3 minutes | about $0.05 |
 
 A full workshop day, with the cluster running from M02 to M05, is a few US dollars.
 

@@ -12,10 +12,10 @@ How we measured: [METHOD.md](METHOD.md). Raw output: [results/](results/).
 |---|---|---|---|
 | Greenlight policies on the gateway, 3 rounds | 22, 22, 22 | 0, 0, 0 | denied `create_deal` 823 / 889 ms (n=66) |
 | Same, recheck after re-attaching the engine | 22 | 0 | denied 803 / 844 ms (n=22) |
-| Gateway with no policy engine, 3 rounds | 0 | 0 | allowed `create_deal` 736 / 782 ms (n=132) |
+| Gateway with the policy engine detached (allow-list gone too), 3 rounds | 0 | 0 | allowed `create_deal` 736 / 782 ms (n=132) |
 | Greenlight replay of each case (SimulatePolicies), offline | 22 | 0 | 4,443 / 5,120 ms per case |
 | Plain code check of R1-R5, in the tool | 22 | 0 | under 1 ms, local |
-| AWS-003 validator with its shipped `guardrails.json` | 8 | 0 | under 1 ms, local |
+| AWS-003 validator checks, re-written locally with its shipped `guardrails.json` | 8 | 0 | under 1 ms, local |
 
 ![Deals blocked of 22 bad and 22 good: Greenlight on the gateway 22 and 0, no policy engine 0 and 0, plain code 22 and 0, AWS-003 validator 8 and 0](img/deals-blocked.svg)
 

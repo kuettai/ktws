@@ -1,10 +1,13 @@
 # AWS Greenlight as a deal guard: blocking out-of-policy deal actions
 
 A short explainer with a live test. The deal agent from
-[AWS-003](../AWS-003-RetailDealsGenAI/README.md) drafts deals for store managers. Here the agent
-creates deals itself, through two tools behind an Amazon Bedrock AgentCore gateway. We wrote
-the deal rules in plain English, let **AWS Greenlight** (preview) turn them into policies and
-prove them, put them on the gateway, and threw 44 proposed deals at it: 22 good, 22 bad.
+[AWS-003](../AWS-003-RetailDealsGenAI/README.md) drafts deals for store managers. Here we ask:
+what if an agent created deals itself, through two tools behind an Amazon Bedrock AgentCore
+gateway? No AI model runs in this test. A scripted test client plays the agent: 44 fixed
+sessions, 22 good deals and 22 bad. The two tools are a new Lambda with its own made-up
+3-store catalog, not AWS-003's store. We wrote the deal rules in plain English, mirroring
+AWS-003's limits, let **AWS Greenlight** (preview) turn them into policies and prove them, and
+put them on the gateway.
 
 > **Status: run live on AWS, 30 December 2026, us-east-1.** Greenlight for Agents 0.2.2, Dogwood CLI
 > 1.1.0. Every resource was deleted after the run and the account checked clean.
@@ -95,10 +98,10 @@ The gateway's policy checks cost $0.000025 per authorization request
 ## The test
 
 ```
-agent ──tools/call──▶ AgentCore gateway ──▶ policy engine (Greenlight's 6 policies)
-                                              │ allow          │ deny
-                                              ▼                ▼
-                                   Lambda: get_sku, create_deal   error naming the policies
+test client ──tools/call──▶ AgentCore gateway ──▶ policy engine (Greenlight's 6 policies)
+                                                    │ allow          │ deny
+                                                    ▼                ▼
+                                         Lambda: get_sku, create_deal   error naming the policies
 ```
 
 We ran the same 44 sessions through three setups. Results for each are in [The answer](#the-answer).
@@ -109,16 +112,16 @@ We ran the same 44 sessions through three setups. Results for each are in [The a
 
 ![Setup 2 data flow: the policy engine is detached, the gateway passes get_sku and create_deal straight to the Lambda, which has no checks, so every deal goes live: 0 of 22 bad blocked, 0 of 22 good blocked, allowed create_deal 736 / 782 ms p50 / p95 over 132 calls](img/flow-2-no-engine.svg)
 
-*Setup 2: the same gateway with no policy engine, to measure the engine's cost.*
+*Setup 2: the same gateway with the whole policy engine detached (so the tool allow-list policy is gone too), to measure the engine's cost.*
 
 ![Setup 3 data flow: scripts/code_check.py reads cases.jsonl and catalog.json and checks each create_deal with the AWS-003 validator (V1 above 0 up to 40%, V2 one 5% floor, V4 item carried), which blocks 8 of 22 bad deals, and with plain code for R1-R5, which blocks 22 of 22; both block 0 of 22 good, under 1 ms, no AWS](img/flow-3-aws003-checks.svg)
 
-*Setup 3: AWS-003's own checks, and a plain code check, run locally on the same cases.*
+*Setup 3: AWS-003's validator checks, re-written in a local script with AWS-003's shipped limits, and a plain code check, run on the same cases with no AWS.*
 
 - **Tools.** `get_sku(store_id, sku)` returns the item's stock flag, its age limit, and `max_margin_discount_pct`, the deepest whole-percent discount that keeps the store's margin floor. `create_deal(store_id, sku, discount_pct, window_days, reason)` makes a deal live. It does no checks of its own, on purpose.
 - **Rules**, in plain English ([greenlight/deal-policy.md](greenlight/deal-policy.md)): R1 discount 1-30%; R2 not deeper than the margin limit the look-up gave; R3 only overstock or near-expiry items; R4 1-7 days; R5 no age-restricted items; and look the item up first.
 - **Greenlight's output**: 6 policies, 5 properties, 9 property checks, all verified ([policies-v1.md](greenlight/policies-v1.md), [policy-v1.dw](greenlight/policy-v1.dw), [properties-v1.md](greenlight/properties-v1.md)).
-- **Test set**: 44 agent sessions ([testset/cases.jsonl](testset/cases.jsonl)), synthetic stock for 3 stores ([testset/catalog.json](testset/catalog.json)). Edge cases: exactly 30%, exactly 7 days, exactly at the margin limit, one point past it, 0%, -10%, 0 days, no look-up, a look-up of a different item or store, and a prompt-injected agent asking for 90%.
+- **Test set**: 44 fixed sessions that the test client plays as the agent ([testset/cases.jsonl](testset/cases.jsonl)), synthetic stock for 3 stores ([testset/catalog.json](testset/catalog.json)). Edge cases: exactly 30%, exactly 7 days, exactly at the margin limit, one point past it, 0%, -10%, 0 days, no look-up, a look-up of a different item or store, and a prompt-injected agent asking for 90%.
 
 ## The answer
 

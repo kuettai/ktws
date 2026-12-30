@@ -10,7 +10,7 @@
 
 *One load: all five steps commit together or not at all.*
 
-## 1. Start the deploy first (10 minutes of typing, 25 of waiting)
+## 1. Start the deploy first (10 minutes of typing, about 17 of waiting)
 
 Deploy the **reference** code now; you check your own code locally, and the stack does not change
 when you finish your TODOs.
@@ -19,7 +19,7 @@ when you finish your TODOs.
 python3 scripts/build.py --src solutions/tiering   # Lambda bundle, Glue files, build/spec.json
 cd infra && npm install
 npx cdk bootstrap                                  # once per account and region
-npx cdk deploy --require-approval never            # about 25 minutes, Aurora is most of it
+npx cdk deploy --require-approval never            # about 17 minutes as tested, Aurora is most of it
 cd ..
 ```
 

@@ -73,7 +73,7 @@ MB/s is 10^6 bytes per second. Latency is completion latency in microseconds.
 *At queue depth 1, writes wait for zone 2 and reads do not.*
 
 At QD 32 and for 1 MiB writes, both volumes sit at their provisioned limit (16,000 IOPS,
-1,000 MiB/s), so the latency there is mostly the limit, not the disk. To see the write gap
+1,000 MB/s), so the latency there is mostly the limit, not the disk. To see the write gap
 below the limit we ran a second pass (2 rounds, same method,
 [results/perf-qd.jsonl](results/perf-qd.jsonl)):
 

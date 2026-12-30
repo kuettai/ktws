@@ -96,7 +96,7 @@ The stack's nightly schedule is disabled, so run the job now:
 
 ```bash
 cd solutions/tiering
-uv run python -m hcd.aws --region <region> tier-move    # about 3-5 minutes, mostly Spark start-up
+uv run python -m hcd.aws --region <region> tier-move    # about 2-3 minutes as tested, mostly Spark start-up
 cd ../..
 ```
 

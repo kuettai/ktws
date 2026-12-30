@@ -27,7 +27,7 @@ By the end of the day, participants can:
 
 - Laptop: Python 3.12+, `uv`, Docker (or Finch), Node.js 22+, AWS CLI v2, Git. Full list: [Prerequisites](prereqs.md).
 - AWS: one **sandbox** account per participant (or per pair). The region must offer Aurora PostgreSQL 17.11+ or 18.6+ with lake query support, and S3 Tables. [Prerequisites](prereqs.md#check-your-region) shows the check.
-- Morning modules run fully on the laptop. The AWS stack is deployed at the start of M02 (it takes about 25 minutes, mostly Aurora) and runs in the background while you work locally.
+- Morning modules run fully on the laptop. The AWS stack is deployed at the start of M02 (it takes about 17 minutes as tested, mostly Aurora) and runs in the background while you work locally.
 
 ## Data model
 

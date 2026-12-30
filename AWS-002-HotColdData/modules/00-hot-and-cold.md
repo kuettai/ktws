@@ -48,18 +48,21 @@ flowchart LR
     LAKE["S3 Tables<br/>namespace history<br/>(Iceberg)"]
     GLUE["Glue Spark job<br/>tier move (older than T-7)"]
     RD["Lambda reader<br/>(read only)"]
+    S3GW["S3 gateway endpoint<br/>(free)"]
+    S3TEP["s3tables interface endpoint<br/>(one AZ)"]
   end
   SCH --> SFN
   SCH --> GLUE
   SFN -->|submit, poll, fetch| PROV
   PROV --> S3
   SFN --> PUL
-  S3 --> PUL
+  S3 --> S3GW --> PUL
   PUL -->|COPY + MERGE| W
   W -. same storage .- R
-  R -->|Iceberg lake queries| LAKE
+  R -->|Iceberg lake queries| S3TEP
+  S3TEP --> LAKE
   GLUE -->|read old partitions,<br/>drop after verify| W
-  GLUE -->|Iceberg MERGE| LAKE
+  GLUE -->|Iceberg MERGE| S3TEP
   RD --> R
 ```
 

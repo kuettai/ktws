@@ -1,8 +1,10 @@
 # Method: how we tested, and how to rerun it
 
-The idea: give the deal agent's tools to an AgentCore gateway, let AWS Greenlight write and prove
-policies from plain-English rules, put them on the gateway, then send the same 44 agent sessions
-through the gateway with and without the policies. Score the same sessions with two plain code
+The idea: put two deal tools (a new Lambda with its own synthetic 3-store catalog) behind an
+AgentCore gateway, let AWS Greenlight write and prove policies from plain-English rules, put them
+on the gateway, then have a scripted test client ([aws011.py](scripts/aws011.py)) play the agent
+and send the same 44 fixed sessions through the gateway with and without the policy engine.
+No AI model runs in the test. Score the same sessions with two plain code
 checks that need no AWS.
 
 What you need: a sandbox AWS account, a Greenlight Region (we used us-east-1), Linux or macOS with
@@ -83,7 +85,7 @@ The properties and their check results are in [greenlight/properties-v1.md](gree
 python3 scripts/make_cases.py                     # writes testset/cases.jsonl (already in the repo)
 uv run --with boto3 scripts/aws011.py test enforce 3          # 3 rounds through the gateway
 uv run --with boto3 scripts/aws011.py engine off
-uv run --with boto3 scripts/aws011.py test no-engine 3        # the same, no policy engine
+uv run --with boto3 scripts/aws011.py test no-engine 3        # the same, engine detached (allow-list gone too)
 uv run --with boto3 scripts/aws011.py engine on
 uv run --with boto3 scripts/aws011.py test enforce-recheck 1
 python3 scripts/greenlight_replay.py <greenlight project folder>   # Greenlight's own replay
@@ -91,14 +93,14 @@ python3 scripts/code_check.py                     # AWS-003 validator and plain 
 python3 scripts/score.py                          # explanation score, catch table
 ```
 
-Each case is one agent session with its own policy session id: usually `get_sku`, then
+Each case is one scripted session with its own policy session id: usually `get_sku`, then
 `create_deal`. The last call is judged. `allow` means the tool ran; `deny` means the gateway
 returned a policy error. Latency is the client's wall time for each `tools/call`, SigV4-signed,
 one new HTTPS connection per call.
 
 The two baselines in [code_check.py](scripts/code_check.py):
 
-- **aws003**: the AWS-003 validator's checks (V1 discount 0-40%, V2 one 5% margin floor, V4 item carried) with AWS-003's shipped `guardrails.json`.
+- **aws003**: the AWS-003 validator's checks (V1 discount 0-40%, V2 one 5% margin floor, V4 item carried), re-written here and run locally with the values from AWS-003's shipped `guardrails.json`. No AWS-003 code or resources run.
 - **code**: R1-R5 coded directly, with direct access to the stock table.
 
 ## S5. Clean up
