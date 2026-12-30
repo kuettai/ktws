@@ -35,6 +35,8 @@ export interface HcdStackProps extends StackProps {
   schedulesEnabled: boolean;
   /** s3tables interface endpoint. Needed: Aurora calls the S3 Tables API from the VPC. */
   s3tablesEndpoint: boolean;
+  /** Value of the Project tag on every resource (default: the prefix, "hcd"). */
+  projectTag?: string;
 }
 
 /**
@@ -57,7 +59,7 @@ export class HcdStack extends Stack {
     const namespace = 'history';
     const database = 'hcd';
     const settingsJson = JSON.stringify(spec.settings);
-    Tags.of(this).add('Project', p);
+    Tags.of(this).add('Project', props.projectTag || p);
     Tags.of(this).add('DataClass', 'synthetic');
     Tags.of(this).add('ManagedBy', 'cdk');
 
@@ -289,6 +291,10 @@ export class HcdStack extends Stack {
       'spark.sql.catalog.lake.rest.signing-region': this.region,
       'spark.sql.catalog.lake.io-impl': 'org.apache.iceberg.aws.s3.S3FileIO',
       'spark.sql.catalog.lake.rest-metrics-reporting-enabled': 'false',
+      // The lake seed is written by PyIceberg, whose Parquet booleans use RLE encoding.
+      // Iceberg's vectorized Spark reader cannot read those ("Cannot support vectorized reads
+      // for column [deleted] ... with encoding RLE"), so the job reads row by row.
+      'spark.sql.iceberg.vectorization.enabled': 'false',
     };
     const jobName = `${p}-tier-move`;
     const job = new glue.CfnJob(this, 'TierMove', {
