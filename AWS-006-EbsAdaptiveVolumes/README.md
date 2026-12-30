@@ -11,6 +11,46 @@ MB/s you provision, because gp3a has no free baseline. You can change gp3 to gp3
 
 We asked five questions and tested each one live in us-east-1 on 30 December 2026.
 
+## How gp3a works
+
+Each cube is 100 GiB of data. Steps 1 to 6 follow our test 1 volume (1000 GiB gp3a) through one
+morning, with the bill we measured. Steps 7 and 8 show the monthly cost from
+[RESULTS.md](RESULTS.md#5-cost-break-even).
+
+![Legend: 100 GiB of data, file system metadata, deleted but EBS not told, empty slot, gp3 bill, gp3a bill](img/gp3a-legend.svg)
+
+**1.** gp3 bills the size you set. gp3a bills only what is stored.
+
+![Step 1: an empty 1000 GiB volume, gp3 bills 1000 GiB, gp3a bills only stored data](img/gp3a-step-1.svg)
+
+**2.** Write 300 GiB: gp3a bills 304.58 GiB that hour.
+
+![Step 2: files A, B and C written, gp3a bills 304.58 GiB, gp3 bills 1000 GiB](img/gp3a-step-2.svg)
+
+**3.** Delete 200 GiB: the blocks still hold data until EBS is told.
+
+![Step 3: B and C deleted but still stored, gp3a still bills them](img/gp3a-step-3.svg)
+
+**4.** `fstrim` tells EBS. The hour still bills its peak.
+
+![Step 4: after fstrim B and C are empty, the 09:00 hour stays at 304.58 GiB](img/gp3a-step-4.svg)
+
+**5.** Next hour the bill drops to 116.88 GiB.
+
+![Step 5: gp3a bills 116.88 GiB, 100 GiB of files plus 16.88 GiB ext4 metadata](img/gp3a-step-5.svg)
+
+**6.** Write 100 GiB more: exactly 100.00 GiB more on the bill.
+
+![Step 6: file D added, gp3a bills 216.88 GiB](img/gp3a-step-6.svg)
+
+**7.** Lots of empty space: gp3a costs less.
+
+![Step 7: 100 GB stored on 1000 GB, gp3 $80 a month, gp3a $28 a month](img/gp3a-step-7.svg)
+
+**8.** Little empty space: gp3 costs less.
+
+![Step 8: 100 GB stored on 100 GB, gp3 $8 a month, gp3a $28 a month](img/gp3a-step-8.svg)
+
 ## The answers
 
 | Question | Answer |

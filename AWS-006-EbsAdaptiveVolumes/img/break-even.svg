@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 328" width="680" height="328" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">gp3 vs gp3a monthly cost by volume size</title>
+  <desc id="d">250 GB stored. gp3 costs $20 at 250 GB, $40 at 500 GB, $80 at 1,000 GB. gp3a costs $40 at every size. Break-even at 500 GB size, which is 250 GB empty.</desc>
+  <rect width="680" height="328" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#0f3d30">Monthly cost, 250 GB stored, 3,000 IOPS, 125 MB/s (us-east-1 list)</text>
+  <line x1="470" y1="47" x2="488" y2="47" stroke="#0b4a3a" stroke-width="2.5"/>
+  <text x="492" y="52" font-size="12" fill="#0f3d30">gp3</text>
+  <line x1="540" y1="47" x2="558" y2="47" stroke="#2f9e6c" stroke-width="2.5"/>
+  <text x="562" y="52" font-size="12" fill="#0f3d30">gp3a</text>
+  <line x1="80" y1="250.0" x2="620" y2="250.0" stroke="#c9f3d6"/>
+  <text x="72" y="254" font-size="11" text-anchor="end" fill="#0f3d30">$0</text>
+  <line x1="80" y1="205.0" x2="620" y2="205.0" stroke="#c9f3d6"/>
+  <text x="72" y="209" font-size="11" text-anchor="end" fill="#0f3d30">$20</text>
+  <line x1="80" y1="160.0" x2="620" y2="160.0" stroke="#c9f3d6"/>
+  <text x="72" y="164" font-size="11" text-anchor="end" fill="#0f3d30">$40</text>
+  <line x1="80" y1="115.0" x2="620" y2="115.0" stroke="#c9f3d6"/>
+  <text x="72" y="119" font-size="11" text-anchor="end" fill="#0f3d30">$60</text>
+  <line x1="80" y1="70.0" x2="620" y2="70.0" stroke="#c9f3d6"/>
+  <text x="72" y="74" font-size="11" text-anchor="end" fill="#0f3d30">$80</text>
+  <text x="80" y="268" font-size="11" text-anchor="middle" fill="#0f3d30">250</text>
+  <text x="260" y="268" font-size="11" text-anchor="middle" fill="#0f3d30">500</text>
+  <text x="440" y="268" font-size="11" text-anchor="middle" fill="#0f3d30">750</text>
+  <text x="620" y="268" font-size="11" text-anchor="middle" fill="#0f3d30">1,000</text>
+  <text x="350" y="286" font-size="12" text-anchor="middle" fill="#0f3d30">Volume size you set (GB)</text>
+  <line x1="80.0" y1="205.0" x2="620.0" y2="70.0" stroke="#0b4a3a" stroke-width="2.5"/>
+  <line x1="80.0" y1="160.0" x2="620.0" y2="160.0" stroke="#2f9e6c" stroke-width="2.5"/>
+  <circle cx="80.0" cy="205.0" r="4" fill="#0b4a3a"/>
+  <circle cx="80.0" cy="160.0" r="4" fill="#2f9e6c"/>
+  <circle cx="260.0" cy="160.0" r="4" fill="#0b4a3a"/>
+  <circle cx="260.0" cy="160.0" r="4" fill="#2f9e6c"/>
+  <circle cx="620.0" cy="70.0" r="4" fill="#0b4a3a"/>
+  <circle cx="620.0" cy="160.0" r="4" fill="#2f9e6c"/>
+  <line x1="260.0" y1="160.0" x2="260.0" y2="250" stroke="#2f9e6c" stroke-dasharray="4 3"/>
+  <text x="266" y="200" font-size="12" font-weight="700" fill="#2f9e6c">break-even: 500 GB size = 250 GB empty</text>
+  <text x="86" y="178" font-size="12" fill="#0f3d30">gp3 cheaper</text>
+  <text x="616" y="152" font-size="12" text-anchor="end" fill="#0f3d30">gp3a -50% at 1,000 GB ($40 vs $80)</text>
+  <text x="20" y="312" font-size="12" fill="#0f3d30">gp3a adds $20 for IOPS and MB/s that gp3 includes. $20 = 250 GB at $0.08, for any amount stored up to 500 GB.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 228" width="680" height="228" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Live gp3 to gp3a change timeline</title>
+  <desc id="d">gp3 to gp3a from 09:29:41, 40 min 54 s; back to gp3 from 10:12:10, 5 min 8 s; gp3 to gp3a again from 10:22:38, 40 min 47 s. Read p99 642, 668, 739 microseconds during the changes, 570-572 outside. 0 I/O errors.</desc>
+  <rect width="680" height="228" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#0f3d30">Live type change under load: 2,800 reads + 1,200 writes a second</text>
+  <line x1="80.0" y1="56" x2="80.0" y2="150" stroke="#c9f3d6"/>
+  <text x="80" y="166" font-size="11" text-anchor="middle" fill="#0f3d30">09:30</text>
+  <line x1="260.0" y1="56" x2="260.0" y2="150" stroke="#c9f3d6"/>
+  <text x="260" y="166" font-size="11" text-anchor="middle" fill="#0f3d30">10:00</text>
+  <line x1="440.0" y1="56" x2="440.0" y2="150" stroke="#c9f3d6"/>
+  <text x="440" y="166" font-size="11" text-anchor="middle" fill="#0f3d30">10:30</text>
+  <line x1="620.0" y1="56" x2="620.0" y2="150" stroke="#c9f3d6"/>
+  <text x="620" y="166" font-size="11" text-anchor="middle" fill="#0f3d30">11:00</text>
+  <rect x="78.1" y="80" width="245.4" height="30" rx="5" fill="#2f9e6c"/>
+  <text x="200.8" y="100" font-size="12" font-weight="700" text-anchor="middle" fill="#fbf8f1">gp3 to gp3a: 40 min 54 s</text>
+  <text x="200.8" y="130" font-size="12" text-anchor="middle" fill="#0f3d30">read p99 642 µs</text>
+  <rect x="333.0" y="80" width="30.8" height="30" rx="5" fill="#0b4a3a"/>
+  <text x="348.4" y="72" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">back to gp3</text>
+  <text x="348.4" y="62" font-size="11" text-anchor="middle" fill="#0f3d30">5 min 8 s</text>
+  <text x="348.4" y="130" font-size="11" text-anchor="middle" fill="#0f3d30">p99 668</text>
+  <rect x="395.8" y="80" width="244.7" height="30" rx="5" fill="#2f9e6c"/>
+  <text x="518.15" y="100" font-size="12" font-weight="700" text-anchor="middle" fill="#fbf8f1">gp3 to gp3a again: 40 min 47 s</text>
+  <text x="518.15" y="130" font-size="12" text-anchor="middle" fill="#0f3d30">read p99 739 µs</text>
+  <text x="20" y="194" font-size="12" fill="#0f3d30">0 I/O errors: 16,437,333 reads and 7,044,571 writes. Writes did not slow down.</text>
+  <text x="20" y="212" font-size="12" fill="#0f3d30">Read p99 outside a change: 570-572 µs. Lowest second: 2,251 read IOPS (10:30:31), caught up next second.</text>
+</svg>

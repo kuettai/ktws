@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 244" width="680" height="244" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">gp3a snapshot size vs data stored</title>
+  <desc id="d">Volume 500 GiB, 50 GiB written, 30.00 GiB files left. Stored 32.05, snapshot 32.05, restored gp3a starts at 32.05 GiB.</desc>
+  <rect width="680" height="244" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#0f3d30">gp3a snapshot = what is stored, not the size you set (GiB)</text>
+  <text x="20" y="64" font-size="12" font-weight="700" fill="#0f3d30">Volume size</text>
+  <rect x="230" y="50" width="400" height="18" rx="4" fill="#0b4a3a"/>
+  <text x="636" y="64" font-size="12" font-weight="700" fill="#0f3d30">500</text>
+  <text x="20" y="92" font-size="12" font-weight="700" fill="#0f3d30">Written (5 x 10 GiB)</text>
+  <rect x="230" y="78" width="40" height="18" rx="4" fill="#5cc58a"/>
+  <text x="276" y="92" font-size="12" font-weight="700" fill="#0f3d30">50</text>
+  <text x="20" y="120" font-size="12" font-weight="700" fill="#0f3d30">Files left (df)</text>
+  <rect x="230" y="106" width="24" height="18" rx="4" fill="#5cc58a"/>
+  <text x="260" y="120" font-size="12" font-weight="700" fill="#0f3d30">30.00</text>
+  <text x="20" y="148" font-size="12" font-weight="700" fill="#0f3d30">Stored (VolumeConsumedBytes)</text>
+  <rect x="230" y="134" width="25.64" height="18" rx="4" fill="#2f9e6c"/>
+  <text x="261.64" y="148" font-size="12" font-weight="700" fill="#0f3d30">32.05</text>
+  <text x="20" y="176" font-size="12" font-weight="700" fill="#0f3d30">Snapshot size</text>
+  <rect x="230" y="162" width="25.64" height="18" rx="4" fill="#2f9e6c"/>
+  <text x="261.64" y="176" font-size="12" font-weight="700" fill="#0f3d30">32.05</text>
+  <text x="20" y="204" font-size="12" font-weight="700" fill="#0f3d30">Restored gp3a starts at</text>
+  <rect x="230" y="190" width="25.64" height="18" rx="4" fill="#2f9e6c"/>
+  <text x="261.64" y="204" font-size="12" font-weight="700" fill="#0f3d30">32.05</text>
+  <text x="20" y="228" font-size="12" fill="#0f3d30">20 GiB deleted and trimmed: left out of the snapshot. 2.05 GiB above the files is ext4 metadata.</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">7. Cost: 100 GB stored on a 1000 GB volume</title>
+  <desc id="d">Monthly cost for 100 GB stored on 1000 GB: gp3 $80, gp3a $28 ($8 storage plus $20 for IOPS and throughput).</desc>
+  <rect width="720" height="262" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">7. Cost: 100 GB stored on a 1000 GB volume</text>
+  <text x="700" y="32" font-size="13" font-weight="700" text-anchor="end" fill="#2f9e6c">list price, us-east-1</text>
+  <rect x="144" y="52" width="564" height="74" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="20" y="86" font-size="14" font-weight="700" fill="#0f3d30">Volume</text>
+  <text x="20" y="104" font-size="12" fill="#2f9e6c">1000 GB, 100 stored</text>
+  <ellipse cx="176" cy="109" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="148,74 172,86 172,106 148,94" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="172,86 196,74 196,94 172,106" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="172,62 196,74 172,86 148,74" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="172" y="78" font-size="12" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">A</text>
+  <polygon points="226,82 250,94 226,106 202,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="280,82 304,94 280,106 256,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="334,82 358,94 334,106 310,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="388,82 412,94 388,106 364,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="442,82 466,94 442,106 418,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="496,82 520,94 496,106 472,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="550,82 574,94 550,106 526,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="604,82 628,94 604,106 580,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="658,82 682,94 658,106 634,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <text x="20" y="159" font-size="13" font-weight="700" fill="#0f3d30">gp3</text>
+  <rect x="152" y="146" width="540" height="18" rx="4" fill="#fbf8f1" stroke="#c9f3d6"/>
+  <rect x="152" y="146" width="540" height="18" rx="4" fill="#0b4a3a"/>
+  <text x="422" y="159" font-size="11" font-weight="700" text-anchor="middle" fill="#fbf8f1">$80 / month: 1000 GB x $0.08</text>
+  <text x="20" y="189" font-size="13" font-weight="700" fill="#0f3d30">gp3a</text>
+  <rect x="152" y="176" width="540" height="18" rx="4" fill="#fbf8f1" stroke="#c9f3d6"/>
+  <rect x="152" y="176" width="54" height="18" rx="4" fill="#2f9e6c"/>
+  <rect x="206" y="176" width="135" height="18" rx="4" fill="#5cc58a"/>
+  <text x="273.5" y="189" font-size="11" font-weight="700" text-anchor="middle" fill="#fbf8f1">+$20 IOPS, MB/s</text>
+  <text x="349" y="189" font-size="13" font-weight="700" fill="#2f9e6c">$28 / month</text>
+  <text x="20" y="222" font-size="13" fill="#0f3d30">gp3a: $8 for 100 GB stored, plus $20 for 3,000 IOPS and 125 MB/s.</text>
+  <text x="20" y="240" font-size="13" fill="#0f3d30">gp3 includes those for free. Here gp3a costs 65% less.</text>
+</svg>

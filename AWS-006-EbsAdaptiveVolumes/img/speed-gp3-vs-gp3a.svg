@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 346" width="680" height="346" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">gp3 vs gp3a speed</title>
+  <desc id="d">Round 1. Random read QD64: 16,147 vs 16,135 IOPS. Random write QD64: 16,267 both. Sequential read: 1,063 vs 1,062 MB/s. Sequential write: 1,063 both. QD1 read p99: 716 vs 774 µs. QD1 write p99: 1,011 vs 1,003 µs.</desc>
+  <rect width="680" height="346" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#0f3d30">gp3 vs gp3a speed, round 1 (500 GiB, 16,000 IOPS, 1,000 MiB/s)</text>
+  <rect x="470" y="40" width="14" height="14" rx="2" fill="#0b4a3a"/>
+  <text x="492" y="52" font-size="12" fill="#0f3d30">gp3</text>
+  <rect x="540" y="40" width="14" height="14" rx="2" fill="#2f9e6c"/>
+  <text x="562" y="52" font-size="12" fill="#0f3d30">gp3a</text>
+  <text x="20" y="88" font-size="12" font-weight="700" fill="#0f3d30">4 KiB random read, QD 64</text>
+  <rect x="250" y="70" width="300" height="12" rx="4" fill="#0b4a3a"/>
+  <text x="556" y="80" font-size="11" fill="#0f3d30">16,147 IOPS</text>
+  <rect x="250" y="85" width="299.777" height="12" rx="4" fill="#2f9e6c"/>
+  <text x="555.777" y="95" font-size="11" fill="#0f3d30">16,135 IOPS</text>
+  <text x="20" y="130" font-size="12" font-weight="700" fill="#0f3d30">4 KiB random write, QD 64</text>
+  <rect x="250" y="112" width="300" height="12" rx="4" fill="#0b4a3a"/>
+  <text x="556" y="122" font-size="11" fill="#0f3d30">16,267 IOPS</text>
+  <rect x="250" y="127" width="300" height="12" rx="4" fill="#2f9e6c"/>
+  <text x="556" y="137" font-size="11" fill="#0f3d30">16,267 IOPS</text>
+  <text x="20" y="172" font-size="12" font-weight="700" fill="#0f3d30">1 MiB sequential read, QD 32</text>
+  <rect x="250" y="154" width="300" height="12" rx="4" fill="#0b4a3a"/>
+  <text x="556" y="164" font-size="11" fill="#0f3d30">1,063 MB/s</text>
+  <rect x="250" y="169" width="299.718" height="12" rx="4" fill="#2f9e6c"/>
+  <text x="555.718" y="179" font-size="11" fill="#0f3d30">1,062 MB/s</text>
+  <text x="20" y="214" font-size="12" font-weight="700" fill="#0f3d30">1 MiB sequential write, QD 32</text>
+  <rect x="250" y="196" width="300" height="12" rx="4" fill="#0b4a3a"/>
+  <text x="556" y="206" font-size="11" fill="#0f3d30">1,063 MB/s</text>
+  <rect x="250" y="211" width="300" height="12" rx="4" fill="#2f9e6c"/>
+  <text x="556" y="221" font-size="11" fill="#0f3d30">1,063 MB/s</text>
+  <text x="20" y="256" font-size="12" font-weight="700" fill="#0f3d30">4 KiB read, QD 1, p99</text>
+  <rect x="250" y="238" width="277.519" height="12" rx="4" fill="#0b4a3a"/>
+  <text x="533.519" y="248" font-size="11" fill="#0f3d30">716 µs</text>
+  <rect x="250" y="253" width="300" height="12" rx="4" fill="#2f9e6c"/>
+  <text x="556" y="263" font-size="11" fill="#0f3d30">774 µs</text>
+  <text x="20" y="298" font-size="12" font-weight="700" fill="#0f3d30">4 KiB write, QD 1, p99</text>
+  <rect x="250" y="280" width="300" height="12" rx="4" fill="#0b4a3a"/>
+  <text x="556" y="290" font-size="11" fill="#0f3d30">1,011 µs</text>
+  <rect x="250" y="295" width="297.626" height="12" rx="4" fill="#2f9e6c"/>
+  <text x="553.626" y="305" font-size="11" fill="#0f3d30">1,003 µs</text>
+  <text x="20" y="330" font-size="12" fill="#0f3d30">Bars in each row share one scale. Throughput and IOPS within 1%; p99 lower is better.</text>
+</svg>

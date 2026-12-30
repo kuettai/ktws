@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">1. Set the size: 1000 GiB</title>
+  <desc id="d">A 1000 GiB volume with 10 empty slots of 100 GiB. gp3 bills 1000 GiB. gp3a bills only stored data.</desc>
+  <rect width="720" height="262" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">1. Set the size: 1000 GiB</text>
+  <rect x="144" y="52" width="564" height="74" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="20" y="86" font-size="14" font-weight="700" fill="#0f3d30">Volume</text>
+  <text x="20" y="104" font-size="12" fill="#2f9e6c">1000 GiB gp3a</text>
+  <polygon points="172,82 196,94 172,106 148,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="226,82 250,94 226,106 202,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="280,82 304,94 280,106 256,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="334,82 358,94 334,106 310,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="388,82 412,94 388,106 364,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="442,82 466,94 442,106 418,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="496,82 520,94 496,106 472,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="550,82 574,94 550,106 526,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="604,82 628,94 604,106 580,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="658,82 682,94 658,106 634,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <text x="20" y="159" font-size="13" font-weight="700" fill="#0f3d30">gp3 bills</text>
+  <rect x="152" y="146" width="540" height="18" rx="4" fill="#fbf8f1" stroke="#c9f3d6"/>
+  <rect x="152" y="146" width="540" height="18" rx="4" fill="#0b4a3a"/>
+  <text x="422" y="159" font-size="11" font-weight="700" text-anchor="middle" fill="#fbf8f1">1000 GiB: the size you set</text>
+  <text x="20" y="189" font-size="13" font-weight="700" fill="#0f3d30">gp3a bills</text>
+  <rect x="152" y="176" width="540" height="18" rx="4" fill="#fbf8f1" stroke="#c9f3d6"/>
+  <text x="160" y="189" font-size="13" font-weight="700" fill="#2f9e6c">only stored data</text>
+  <text x="20" y="222" font-size="13" fill="#0f3d30">gp3 bills every GiB you set. gp3a bills only blocks that hold data.</text>
+  <text x="20" y="240" font-size="13" fill="#0f3d30">Each slot is 100 GiB. The test volume: 16,000 IOPS, 1,000 MiB/s, ext4.</text>
+</svg>

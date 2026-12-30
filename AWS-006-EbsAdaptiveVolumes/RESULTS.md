@@ -8,6 +8,10 @@ Sizes are GiB unless a price says GB. How we measured: [METHOD.md](METHOD.md).
 
 gp3a, 1000 GiB, 16,000 IOPS, 1,000 MiB/s, ext4. `VolumeConsumedBytes` is what gp3a bills.
 
+![Billed GiB per hour (304.58, 116.88, 216.88) next to df used going 300, 100, 200 GiB](img/billed-vs-data.svg)
+
+*The bill follows the data, one hour late: each bar is the peak of its hour.*
+
 | Time (UTC) | What we did | `df` used | VolumeConsumedBytes, that hour |
 |---|---|---|---|
 | 09:17-09:22 | `mkfs.ext4`, write 300 GiB (30 x 10 GiB, 1,046 MB/s) | 300.0 | 09:00 hour: **304.58** |
@@ -26,6 +30,10 @@ gp3a, 1000 GiB, 16,000 IOPS, 1,000 MiB/s, ext4. `VolumeConsumedBytes` is what gp
 
 500 GiB, 16,000 IOPS, 1,000 MiB/s, 64 GiB written. A fixed load ran the whole time: 4 KiB random,
 2,800 reads + 1,200 writes a second, queue depth 16, on the raw device.
+
+![Timeline: gp3 to gp3a 40 min 54 s, back to gp3 5 min 8 s, gp3 to gp3a again 40 min 47 s, read p99 642, 668 and 739 µs, 0 I/O errors](img/live-change-timeline.svg)
+
+*Three live changes under steady load: no errors, reads a little slower while each ran.*
 
 | Change | Started (UTC) | `optimizing` after | `completed` after |
 |---|---|---|---|
@@ -56,6 +64,10 @@ Latency columns are per-second averages of completion latency.
 Both 500 GiB, 16,000 IOPS, 1,000 MiB/s. Raw device, 64 GiB range. Two rounds, the second in reverse
 order. Each cell is round 1 / round 2. Latency is completion latency in µs.
 
+![Paired bars, gp3 vs gp3a, round 1: random and sequential IOPS and MB/s match; QD 1 p99 716 vs 774 µs read, 1,011 vs 1,003 µs write](img/speed-gp3-vs-gp3a.svg)
+
+*Round 1, gp3 vs gp3a: the bars in each row are almost the same length.*
+
 | Test | gp3 IOPS | gp3a IOPS | gp3 MB/s | gp3a MB/s | gp3 p50 / p99 | gp3a p50 / p99 |
 |---|---|---|---|---|---|---|
 | 4 KiB random read, QD 64 | 16147 / 16126 | 16135 / 16151 | 66 | 66 | 4014 / 5079, 3915 / 4358 | 3981 / 5079, 3915 / 4358 |
@@ -74,6 +86,10 @@ order. Each cell is round 1 / round 2. Latency is completion latency in µs.
 ## 4. Snapshot of gp3a, restore to gp3a and gp3
 
 gp3a, 500 GiB, 3,000 IOPS, 125 MiB/s. ext4, 5 x 10 GiB written, 2 deleted, `fstrim`. 30 GiB of files left.
+
+![Bars: volume 500 GiB, written 50, files left 30.00, stored 32.05, snapshot 32.05, restored gp3a 32.05 GiB](img/snapshot-vs-stored.svg)
+
+*The snapshot is the size of the stored data, not the 500 GiB volume.*
 
 | Number | GiB |
 |---|---|
@@ -115,6 +131,10 @@ At $0.08 a GB, that is **250 GB** of empty space. That is where AWS's "more than
 comes from. It does not depend on how much you store, up to 500 GB stored.
 
 Monthly USD, 3,000 IOPS and 125 MB/s ([cost-model.py](scripts/cost-model.py)):
+
+![Lines: with 250 GB stored, gp3 costs $20 to $80 as the size grows from 250 to 1,000 GB, gp3a stays at $40; they cross at 500 GB](img/break-even.svg)
+
+*250 GB stored: gp3a is cheaper once the volume has more than 250 GB empty.*
 
 | Stored GB | Size GB | gp3 | gp3a | gp3a vs gp3 |
 |---|---|---|---|---|

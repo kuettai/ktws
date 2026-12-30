@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">3. Delete B and C. EBS is not told yet</title>
+  <desc id="d">B and C are deleted files but their blocks still count. The gp3a bill still includes them.</desc>
+  <rect width="720" height="262" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">3. Delete B and C. EBS is not told yet</text>
+  <text x="700" y="32" font-size="13" font-weight="700" text-anchor="end" fill="#2f9e6c">09:24 UTC</text>
+  <rect x="144" y="52" width="564" height="74" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="20" y="86" font-size="14" font-weight="700" fill="#0f3d30">Volume</text>
+  <text x="20" y="104" font-size="12" fill="#2f9e6c">100 GiB of files</text>
+  <ellipse cx="176" cy="109" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="148,74 172,86 172,106 148,94" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="172,86 196,74 196,94 172,106" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="172,62 196,74 172,86 148,74" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="172" y="78" font-size="12" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">A</text>
+  <ellipse cx="230" cy="109" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="202,74 226,86 226,106 202,94" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="226,86 250,74 250,94 226,106" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="226,62 250,74 226,86 202,74" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="205" y1="70" x2="215" y2="78" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="213" y1="70" x2="223" y2="78" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="221" y1="70" x2="231" y2="78" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="229" y1="70" x2="239" y2="78" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="237" y1="70" x2="247" y2="78" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <text x="226" y="78" font-size="12" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">B</text>
+  <ellipse cx="284" cy="109" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="256,74 280,86 280,106 256,94" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="280,86 304,74 304,94 280,106" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="280,62 304,74 280,86 256,74" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="259" y1="70" x2="269" y2="78" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="267" y1="70" x2="277" y2="78" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="275" y1="70" x2="285" y2="78" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="283" y1="70" x2="293" y2="78" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="291" y1="70" x2="301" y2="78" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <text x="280" y="78" font-size="12" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">C</text>
+  <ellipse cx="338" cy="109" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="310,88 334,100 334,106 310,94" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="334,100 358,88 358,94 334,106" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="334,76 358,88 334,100 310,88" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="334" y="92" font-size="12" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">fs</text>
+  <polygon points="388,82 412,94 388,106 364,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="442,82 466,94 442,106 418,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="496,82 520,94 496,106 472,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="550,82 574,94 550,106 526,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="604,82 628,94 604,106 580,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="658,82 682,94 658,106 634,94" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <text x="20" y="159" font-size="13" font-weight="700" fill="#0f3d30">gp3 bills</text>
+  <rect x="152" y="146" width="540" height="18" rx="4" fill="#fbf8f1" stroke="#c9f3d6"/>
+  <rect x="152" y="146" width="540" height="18" rx="4" fill="#0b4a3a"/>
+  <text x="422" y="159" font-size="11" font-weight="700" text-anchor="middle" fill="#fbf8f1">1000 GiB: the size you set</text>
+  <text x="20" y="189" font-size="13" font-weight="700" fill="#0f3d30">gp3a bills</text>
+  <rect x="152" y="176" width="540" height="18" rx="4" fill="#fbf8f1" stroke="#c9f3d6"/>
+  <rect x="152" y="176" width="162" height="18" rx="4" fill="#2f9e6c"/>
+  <text x="233" y="189" font-size="11" font-weight="700" text-anchor="middle" fill="#fbf8f1">A, B, C still stored</text>
+  <rect x="314" y="176" width="2.4732" height="18" rx="4" fill="#5cc58a"/>
+  <text x="324.473" y="189" font-size="13" font-weight="700" fill="#2f9e6c">304.58 GiB</text>
+  <text x="20" y="222" font-size="13" fill="#0f3d30">Linux removed the files, but the blocks still hold old data.</text>
+  <text x="20" y="240" font-size="13" fill="#0f3d30">Without TRIM, deleted data stays on the gp3a bill.</text>
+</svg>
