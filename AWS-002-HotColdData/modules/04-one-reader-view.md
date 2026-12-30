@@ -1,7 +1,5 @@
 # M04 — One reader view (60m)
 
-> **Preview** — the local lab is tested; the lake queries on Aurora are not yet run from this guide.
-
 ## Objectives
 - Query S3 Tables from Aurora PostgreSQL with lake queries (foreign tables).
 - Build one view per table: Aurora's hot days UNION ALL the lake's history.

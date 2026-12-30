@@ -18,13 +18,13 @@ Start with [learning-plan.md](learning-plan.md), then [prereqs.md](prereqs.md).
 
 ## Status
 
-**Preview: guides written, local tests pass, not yet deployed end to end.**
+**Tested end to end: local lab and AWS.**
 
 | Part | State |
 |---|---|
 | Local lab (M01-M04 on PostgreSQL 17 in Docker) | Tested: unit tests and the full local flow pass |
-| CDK stack (`infra/`) | `cdk synth` passes; **not deployed** from this repo yet |
-| AWS steps in M02-M04 | Preview: written from a working proof of concept with the same design; not yet run from these guides |
+| CDK stack (`infra/`) | Deployed and destroyed from this repo (us-east-1, Aurora PostgreSQL 18.6) |
+| AWS steps in M02-M05 | Tested: run from these guides, December 2026 |
 
 See [Status and known limitations](learning-plan.md#status-and-known-limitations).
 

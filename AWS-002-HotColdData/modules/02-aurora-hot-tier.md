@@ -1,7 +1,5 @@
 # M02 — Aurora hot tier (90m)
 
-> **Preview** — the local lab is tested; the AWS steps (deploy, setup, pull) are not yet run from this guide.
-
 ## Objectives
 - Start the AWS deploy (it runs while you work locally).
 - Keep the hot days in a table with **one partition per day**.

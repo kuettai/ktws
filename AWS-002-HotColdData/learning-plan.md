@@ -100,9 +100,8 @@ Target: 09:00–17:00 (6h15 content, 1h45 breaks).
 
 ## Status and known limitations
 
-**Preview: guides written, local tests pass, not yet deployed end to end.**
+**Tested end to end on AWS (us-east-1, Aurora PostgreSQL 18.6, December 2026).**
 
 - **Tested locally:** the data generator, the provider API, the rules in `plan.py`, the generated SQL, and the full flow on PostgreSQL 17 (setup, first load, replay, changes and soft deletes, run lock, tier move with verify and drop, late changes, re-run is a no-op, views match the truth). PyIceberg on a local catalog: a day-partitioned write and an in-place column add.
-- **Checked, not deployed:** `cdk synth` of `HcdStack`.
-- **Not yet run from these guides:** the AWS steps (deploy, `hcd.aws setup`, puller, Glue job, lake queries, `cdk destroy`). They follow a proof of concept that ran the same design end to end on AWS; the code here is a cleaned-up rewrite of it, so expect small fixes on the first real run.
+- **Run on AWS from these guides:** `cdk deploy` (about 17 minutes), `hcd.aws setup`, `pull` and `cycle` (Step Functions), the Glue tier move (about 2-3 minutes; a re-run moves nothing), lake queries and `EXPLAIN` on the reader, `hcd.aws check`, both schedule targets, stopping and starting Aurora, and `cdk destroy --all`.
 - **Design limits** (also in [M05](modules/05-wrap-up.md)): a late change to a row already in the lake shows its old version until the next tier move; `DETACH PARTITION` takes a short lock; the Glue job's TLS to Aurora is encrypted but does not check the server certificate; no alarms yet.
