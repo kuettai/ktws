@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Step 4: After: an agent outside a VPC mounts with an IAM role</title>
+  <desc id="d">An AgentCore Runtime in PUBLIC network mode, platform V2, mounts the same S3 Files access point at /mnt/data through S3 Files Endpoints over HTTPS 443, using an IAM role. No VPC. Setup: 2 steps, 230 s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="250" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">4. After: an agent outside a VPC mounts with an IAM role</text>
+  <rect x="16" y="48" width="688" height="164" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <ellipse cx="94" cy="141" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="60,98 90,113 90,139 60,124" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="90,113 120,98 120,124 90,139" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="90,83 120,98 90,113 60,98" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M93 118.0L117 106.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <path d="M93 124.5L117 112.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <path d="M93 131.0L117 119.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <text x="90" y="102" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&lt;/&gt;</text>
+  <text x="90" y="160" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">AgentCore</text>
+  <text x="90" y="175" font-size="12" text-anchor="middle" fill="#0b4a3a">PUBLIC, /mnt/data</text>
+  <path d="M130 112H230" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="180" y="103" font-size="11" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">IAM role, HTTPS</text>
+  <ellipse cx="274" cy="141" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="240,98 270,113 270,139 240,124" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="270,113 300,98 300,124 270,139" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="270,83 300,98 270,113 240,98" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M273 118.0L297 106.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M273 124.5L297 112.5" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M273 131.0L297 119.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <text x="270" y="102" font-size="11" font-weight="700" text-anchor="middle" fill="#fbf8f1" font-family="ui-monospace, Menlo, Consolas, monospace">443</text>
+  <text x="270" y="160" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">S3 Files</text>
+  <text x="270" y="175" font-size="12" text-anchor="middle" fill="#0b4a3a">Endpoints</text>
+  <path d="M310 112H410" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <ellipse cx="454" cy="126" rx="26" ry="8.3" fill="#2f9e6c" opacity="0.18"/>
+  <path d="M424 90V124A26 13 0 0 0 450 137V103A26 13 0 0 1 424 90z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+  <path d="M450 103V137A26 13 0 0 0 476 124V90A26 13 0 0 1 450 103z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+  <path d="M424 101.2A26 13 0 0 0 476 101.2" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+  <path d="M424 112.4A26 13 0 0 0 476 112.4" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+  <ellipse cx="450" cy="90" rx="26" ry="13" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="450" y="160" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">S3 Files</text>
+  <text x="450" y="175" font-size="12" text-anchor="middle" fill="#0b4a3a">same file system</text>
+  <path d="M490 112H590" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="540" y="103" font-size="11" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">sync</text>
+  <ellipse cx="634" cy="126" rx="26" ry="8.3" fill="#2f9e6c" opacity="0.18"/>
+  <path d="M604 90V124A26 13 0 0 0 630 137V103A26 13 0 0 1 604 90z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+  <path d="M630 103V137A26 13 0 0 0 656 124V90A26 13 0 0 1 630 103z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+  <path d="M604 101.2A26 13 0 0 0 656 101.2" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+  <path d="M604 112.4A26 13 0 0 0 656 112.4" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+  <ellipse cx="630" cy="90" rx="26" ry="13" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="630" y="160" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">S3 bucket</text>
+  <text x="630" y="175" font-size="12" text-anchor="middle" fill="#0b4a3a">same data</text>
+  <text x="20" y="228" font-size="13" font-weight="700" fill="#2f9e6c">Setup: 2 steps, 230 s, no network resources. 1 GiB read: 389 vs 49.0 MiB/s.</text>
+</svg>

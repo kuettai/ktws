@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 316" width="680" height="316" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">PutRows vs Firehose to Iceberg, 1M rows</title>
+  <desc id="d">Time from first send to all 1M rows queryable, median of 3: Firehose 49.0 s, PutRows 34.5 s. Ingest price per million rows: Firehose $0.0139, PutRows $0.0019.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="680" height="316" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="30" font-size="16" font-weight="700" fill="#0f3d30">1M rows into an Iceberg table</text>
+  <rect x="400" y="18" width="14" height="14" rx="2" fill="#c9f3d6" stroke="#5cc58a"/>
+  <text x="420" y="30" font-size="13" fill="#0f3d30">Firehose (before)</text>
+  <rect x="550" y="18" width="14" height="14" rx="2" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="570" y="30" font-size="13" fill="#0f3d30">PutRows</text>
+  <text x="20" y="66" font-size="13" font-weight="bold" fill="#0f3d30">Send to all rows queryable, seconds (median of 3, lower is better)</text>
+  <text x="20" y="96" font-size="12" fill="#0f3d30">Firehose</text>
+  <rect x="150" y="78" width="400.0" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="558" y="96" font-size="13" font-weight="bold" fill="#0f3d30">49.0 s</text>
+  <text x="20" y="128" font-size="12" fill="#0f3d30">PutRows</text>
+  <rect x="150" y="110" width="281.6" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="439.633" y="128" font-size="13" font-weight="bold" fill="#0f3d30">34.5 s</text>
+  <text x="20" y="156" font-size="12" font-weight="bold" fill="#2f9e6c">30% sooner</text>
+  <text x="20" y="194" font-size="13" font-weight="bold" fill="#0f3d30">Ingest price per million rows (~186 MB), US$ at list price</text>
+  <text x="20" y="224" font-size="12" fill="#0f3d30">Firehose</text>
+  <rect x="150" y="206" width="400.0" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="558" y="224" font-size="13" font-weight="bold" fill="#0f3d30">$0.0139</text>
+  <text x="20" y="256" font-size="12" fill="#0f3d30">PutRows</text>
+  <rect x="150" y="238" width="54.7" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="212.676" y="256" font-size="13" font-weight="bold" fill="#0f3d30">$0.0019</text>
+  <text x="20" y="284" font-size="12" font-weight="bold" fill="#2f9e6c">7.5x lower</text>
+</svg>

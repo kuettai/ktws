@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Step 7: Athena: the same tables, two engines</title>
+  <desc id="d">The same Glue tables over TPC-H Parquet at 10 GB and 100 GB run queries Q1-Q22, 2 rounds, on Athena engine v3 (paid per TB scanned) and on Athena powered by DuckDB (paid per DPU-hour).</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="262" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">7. Athena: the same tables, two engines</text>
+  <rect x="16" y="48" width="688" height="176" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <ellipse cx="114" cy="154" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+  <path d="M80 112V152A30 15 0 0 0 110 167V127A30 15 0 0 1 80 112z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+  <path d="M110 127V167A30 15 0 0 0 140 152V112A30 15 0 0 1 110 127z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+  <path d="M80 125.2A30 15 0 0 0 140 125.2" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+  <path d="M80 138.4A30 15 0 0 0 140 138.4" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+  <ellipse cx="110" cy="112" rx="30" ry="15" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="110" y="186" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">TPC-H Parquet</text>
+  <text x="110" y="201" font-size="12" text-anchor="middle" fill="#0b4a3a">10 GB and 100 GB</text>
+  <path d="M150 118L300 88" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M150 140L300 170" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <ellipse cx="344" cy="115" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="310,76 340,91 340,113 310,98" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="340,91 370,76 370,98 340,113" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="340,61 370,76 340,91 310,76" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M343 95.0L367 83.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <path d="M343 100.5L367 88.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <path d="M343 106.0L367 94.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <text x="340" y="80" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">v3</text>
+  <ellipse cx="344" cy="199" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="310,160 340,175 340,197 310,182" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="340,175 370,160 370,182 340,197" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="340,145 370,160 340,175 310,160" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M343 179.0L367 167.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M343 184.5L367 172.5" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M343 190.0L367 178.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <text x="340" y="164" font-size="11" font-weight="700" text-anchor="middle" fill="#fbf8f1" font-family="ui-monospace, Menlo, Consolas, monospace">duck</text>
+  <text x="390" y="86" font-size="13" font-weight="700" fill="#0f3d30">Athena engine v3</text>
+  <text x="390" y="102" font-size="12" fill="#0b4a3a">pays $5 per TB scanned</text>
+  <text x="390" y="170" font-size="13" font-weight="700" fill="#0f3d30">Athena powered by DuckDB (preview)</text>
+  <text x="390" y="186" font-size="12" fill="#0b4a3a">pays $0.35 per DPU-hour</text>
+  <text x="560" y="130" font-size="12" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">Q1-Q22, 2 rounds</text>
+  <text x="20" y="240" font-size="13" font-weight="700" fill="#2f9e6c">10 GB: 45.9 s vs 67.2 s. 100 GB: 123.6 s vs 119.5 s, but $0.16 vs $0.48.</text>
+</svg>

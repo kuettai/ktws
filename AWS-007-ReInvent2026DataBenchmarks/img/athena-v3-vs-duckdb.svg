@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 468" width="680" height="468" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Athena engine v3 vs Athena powered by DuckDB, TPC-H round 2</title>
+  <desc id="d">Runtime: 10 GB v3 67.2 s, DuckDB 45.9 s; 100 GB v3 119.5 s, DuckDB 123.6 s. Cost: 10 GB v3 $0.0451, DuckDB $0.0021; 100 GB v3 $0.4756, DuckDB $0.1636.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="680" height="468" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="30" font-size="16" font-weight="700" fill="#0f3d30">TPC-H Q1-Q22, round 2: Athena engine v3 vs DuckDB</text>
+  <rect x="400" y="44" width="14" height="14" rx="2" fill="#c9f3d6" stroke="#5cc58a"/>
+  <text x="420" y="56" font-size="13" fill="#0f3d30">Engine v3</text>
+  <rect x="550" y="44" width="14" height="14" rx="2" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="570" y="56" font-size="13" fill="#0f3d30">DuckDB</text>
+  <text x="20" y="90" font-size="13" font-weight="bold" fill="#0f3d30">Total runtime, seconds (lower is better)</text>
+  <text x="20" y="120" font-size="12" fill="#0f3d30">10 GB, v3</text>
+  <rect x="150" y="102" width="217.5" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="375.476" y="120" font-size="13" font-weight="bold" fill="#0f3d30">67.2 s</text>
+  <text x="20" y="152" font-size="12" fill="#0f3d30">10 GB, DuckDB</text>
+  <rect x="150" y="134" width="148.5" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="306.544" y="152" font-size="13" font-weight="bold" fill="#0f3d30">45.9 s</text>
+  <text x="20" y="184" font-size="12" fill="#0f3d30">100 GB, v3</text>
+  <rect x="150" y="166" width="386.7" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="544.731" y="184" font-size="13" font-weight="bold" fill="#0f3d30">119.5 s</text>
+  <text x="20" y="216" font-size="12" fill="#0f3d30">100 GB, DuckDB</text>
+  <rect x="150" y="198" width="400.0" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="558" y="216" font-size="13" font-weight="bold" fill="#0f3d30">123.6 s</text>
+  <text x="20" y="244" font-size="12" font-weight="bold" fill="#2f9e6c">Faster at 10 GB, not faster at 100 GB</text>
+  <text x="20" y="282" font-size="13" font-weight="bold" fill="#0f3d30">Query cost, US$ (lower is better)</text>
+  <text x="20" y="312" font-size="12" fill="#0f3d30">10 GB, v3</text>
+  <rect x="150" y="294" width="37.9" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="195.931" y="312" font-size="13" font-weight="bold" fill="#0f3d30">$0.0451</text>
+  <text x="20" y="344" font-size="12" fill="#0f3d30">10 GB, DuckDB</text>
+  <rect x="150" y="326" width="1.8" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="159.766" y="344" font-size="13" font-weight="bold" fill="#0f3d30">$0.0021</text>
+  <text x="20" y="376" font-size="12" fill="#0f3d30">100 GB, v3</text>
+  <rect x="150" y="358" width="400.0" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="558" y="376" font-size="13" font-weight="bold" fill="#0f3d30">$0.4756</text>
+  <text x="20" y="408" font-size="12" fill="#0f3d30">100 GB, DuckDB</text>
+  <rect x="150" y="390" width="137.6" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="295.595" y="408" font-size="13" font-weight="bold" fill="#0f3d30">$0.1636</text>
+  <text x="20" y="436" font-size="12" font-weight="bold" fill="#2f9e6c">Cheaper at both sizes</text>
+</svg>

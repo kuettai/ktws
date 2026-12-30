@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 308" width="680" height="308" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Aurora to lake lag: S3 Tables integration vs export</title>
+  <desc id="d">Lag from Aurora insert to visible in DuckDB. Integration probes: 95.4, 223.8 and 215.8 s, median 216 s. Export to S3 probes: 866.4 and 829.3 s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="680" height="308" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="30" font-size="16" font-weight="700" fill="#0f3d30">Aurora insert (1,000 rows) to visible in DuckDB, seconds</text>
+  <rect x="400" y="44" width="14" height="14" rx="2" fill="#c9f3d6" stroke="#5cc58a"/>
+  <text x="420" y="56" font-size="13" fill="#0f3d30">Export to S3</text>
+  <rect x="550" y="44" width="14" height="14" rx="2" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="570" y="56" font-size="13" fill="#0f3d30">Integration</text>
+  <text x="20" y="90" font-size="13" font-weight="bold" fill="#0f3d30">Each probe (lower is better)</text>
+  <text x="20" y="120" font-size="12" fill="#0f3d30">Probe 1</text>
+  <rect x="90" y="102" width="48.4" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="146.449" y="120" font-size="13" font-weight="bold" fill="#0f3d30">95.4 s</text>
+  <text x="20" y="152" font-size="12" fill="#0f3d30">Probe 2</text>
+  <rect x="90" y="134" width="113.7" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="211.657" y="152" font-size="13" font-weight="bold" fill="#0f3d30">223.8 s</text>
+  <text x="20" y="184" font-size="12" fill="#0f3d30">Probe 3</text>
+  <rect x="90" y="166" width="109.6" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="207.594" y="184" font-size="13" font-weight="bold" fill="#0f3d30">215.8 s</text>
+  <text x="20" y="216" font-size="12" fill="#0f3d30">Probe 4</text>
+  <rect x="90" y="198" width="440.0" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="538" y="216" font-size="13" font-weight="bold" fill="#0f3d30">866.4 s</text>
+  <text x="20" y="248" font-size="12" fill="#0f3d30">Probe 5</text>
+  <rect x="90" y="230" width="421.2" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="519.159" y="248" font-size="13" font-weight="bold" fill="#0f3d30">829.3 s</text>
+  <text x="20" y="276" font-size="12" font-weight="bold" fill="#2f9e6c">Integration: median 216 s. Export: ~11 min of the 866 s was queueing.</text>
+</svg>

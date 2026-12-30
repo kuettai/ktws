@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Step 2: After: PutRows writes straight into the table</title>
+  <desc id="d">The same Lambda sends the same rows with PutRows in 10 calls of 100,000 rows into an identical Iceberg table. No stream in between. All rows queryable after 34.5 s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="250" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">2. After: PutRows writes straight into the table</text>
+  <rect x="16" y="48" width="688" height="164" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <ellipse cx="94" cy="141" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="60,98 90,113 90,139 60,124" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="90,113 120,98 120,124 90,139" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="90,83 120,98 90,113 60,98" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M93 118.0L117 106.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <path d="M93 124.5L117 112.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <path d="M93 131.0L117 119.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <text x="90" y="102" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">λ</text>
+  <text x="90" y="160" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">Lambda</text>
+  <text x="90" y="175" font-size="12" text-anchor="middle" fill="#0b4a3a">same rows</text>
+  <path d="M130 112H230" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="180" y="103" font-size="11" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">10 x 100,000 rows</text>
+  <ellipse cx="274" cy="141" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="240,98 270,113 270,139 240,124" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="270,113 300,98 300,124 270,139" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="270,83 300,98 270,113 240,98" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M273 118.0L297 106.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M273 124.5L297 112.5" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M273 131.0L297 119.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <text x="270" y="102" font-size="11" font-weight="700" text-anchor="middle" fill="#fbf8f1" font-family="ui-monospace, Menlo, Consolas, monospace">put</text>
+  <text x="270" y="160" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">PutRows</text>
+  <text x="270" y="175" font-size="12" text-anchor="middle" fill="#0b4a3a">S3 Tables API</text>
+  <path d="M310 112H410" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <ellipse cx="454" cy="126" rx="26" ry="8.3" fill="#2f9e6c" opacity="0.18"/>
+  <path d="M424 90V124A26 13 0 0 0 450 137V103A26 13 0 0 1 424 90z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+  <path d="M450 103V137A26 13 0 0 0 476 124V90A26 13 0 0 1 450 103z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+  <path d="M424 101.2A26 13 0 0 0 476 101.2" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+  <path d="M424 112.4A26 13 0 0 0 476 112.4" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+  <ellipse cx="450" cy="90" rx="26" ry="13" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="450" y="160" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">Iceberg table</text>
+  <text x="450" y="175" font-size="12" text-anchor="middle" fill="#0b4a3a">same bucket</text>
+  <path d="M490 112H590" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <ellipse cx="634" cy="141" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="600,98 630,113 630,139 600,124" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="630,113 660,98 660,124 630,139" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="630,83 660,98 630,113 600,98" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M633 118.0L657 106.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <path d="M633 124.5L657 112.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <path d="M633 131.0L657 119.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <text x="630" y="102" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+  <text x="630" y="160" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">DuckDB</text>
+  <text x="630" y="175" font-size="12" text-anchor="middle" fill="#0b4a3a">counts rows</text>
+  <text x="20" y="228" font-size="13" font-weight="700" fill="#2f9e6c">Queryable after 34.5 s, 14.5 s sooner. Ingest: $0.0019 per million rows.</text>
+</svg>

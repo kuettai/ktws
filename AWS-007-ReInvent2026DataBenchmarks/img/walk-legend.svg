@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 166" width="720" height="166" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Legend for the walkthrough steps</title>
+  <desc id="d">Light block: a part you build or run. Dark block: the new launch. Cylinder: where the data sits. Solid arrow: data moves this way. Dashed arrow: you start it again for every refresh.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="166" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="30" font-size="15" font-weight="700" fill="#0f3d30">How to read the steps</text>
+  <ellipse cx="54" cy="102" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="26,68 50,80 50,100 26,88" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="50,80 74,68 74,88 50,100" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="50,56 74,68 50,80 26,68" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M53 83.5L71 74.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <path d="M53 88.5L71 79.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <path d="M53 93.5L71 84.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+  <text x="86" y="80" font-size="13" fill="#0f3d30">A part you build or run</text>
+  <ellipse cx="294" cy="102" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="266,68 290,80 290,100 266,88" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="290,80 314,68 314,88 290,100" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="290,56 314,68 290,80 266,68" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M293 83.5L311 74.5" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M293 88.5L311 79.5" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M293 93.5L311 84.5" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <text x="326" y="80" font-size="13" fill="#0f3d30">The new launch</text>
+  <ellipse cx="524" cy="90" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+  <path d="M498 62V88A22 11 0 0 0 520 99V73A22 11 0 0 1 498 62z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+  <path d="M520 73V99A22 11 0 0 0 542 88V62A22 11 0 0 1 520 73z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+  <path d="M498 70.6A22 11 0 0 0 542 70.6" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+  <path d="M498 79.2A22 11 0 0 0 542 79.2" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+  <ellipse cx="520" cy="62" rx="22" ry="11" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="554" y="80" font-size="13" fill="#0f3d30">Where the data sits</text>
+  <path d="M28 136H76" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="86" y="141" font-size="13" fill="#0f3d30">Data moves this way</text>
+  <path d="M268 136H316" stroke="#2f9e6c" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+  <text x="326" y="141" font-size="13" fill="#0f3d30">You start it again for every refresh</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Step 8: What the results mean</title>
+  <desc id="d">PutRows: rows queryable 14.5 s sooner, ingest 7.5x cheaper at list price. S3 Files outside a VPC: no network resources, big reads up to 8x faster in our test. Aurora integration: about 4x quicker than export, nothing to run per refresh. Athena on DuckDB: cheaper at both sizes, faster at 10 GB only.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="268" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">8. What the results mean</text>
+  <rect x="16" y="48" width="688" height="182" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <ellipse cx="60" cy="94" rx="16" ry="5.1" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="40,74 56,82 56,92 40,84" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="56,82 72,74 72,84 56,92" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="56,66 72,74 56,82 40,74" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M59 83.0L69 78.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M59 85.5L69 80.5" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M59 88.0L69 83.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <text x="90" y="84" font-size="13" font-weight="700" fill="#0f3d30">PutRows</text>
+  <text x="270" y="84" font-size="13" fill="#0b4a3a">rows queryable 14.5 s sooner, ingest 7.5x cheaper at list price</text>
+  <ellipse cx="60" cy="134" rx="16" ry="5.1" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="40,114 56,122 56,132 40,124" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="56,122 72,114 72,124 56,132" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="56,106 72,114 56,122 40,114" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M59 123.0L69 118.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M59 125.5L69 120.5" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M59 128.0L69 123.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <text x="90" y="124" font-size="13" font-weight="700" fill="#0f3d30">S3 Files outside a VPC</text>
+  <text x="270" y="124" font-size="13" fill="#0b4a3a">no network resources; big reads up to 8x faster in our test</text>
+  <ellipse cx="60" cy="174" rx="16" ry="5.1" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="40,154 56,162 56,172 40,164" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="56,162 72,154 72,164 56,172" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="56,146 72,154 56,162 40,154" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M59 163.0L69 158.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M59 165.5L69 160.5" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M59 168.0L69 163.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <text x="90" y="164" font-size="13" font-weight="700" fill="#0f3d30">Aurora integration</text>
+  <text x="270" y="164" font-size="13" fill="#0b4a3a">about 4x quicker than export, nothing to run per refresh</text>
+  <ellipse cx="60" cy="214" rx="16" ry="5.1" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="40,194 56,202 56,212 40,204" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="56,202 72,194 72,204 56,212" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="56,186 72,194 56,202 40,194" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M59 203.0L69 198.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M59 205.5L69 200.5" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <path d="M59 208.0L69 203.0" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+  <text x="90" y="204" font-size="13" font-weight="700" fill="#0f3d30">Athena on DuckDB</text>
+  <text x="270" y="204" font-size="13" fill="#0b4a3a">cheaper at both sizes; faster at 10 GB only</text>
+  <text x="20" y="246" font-size="13" font-weight="700" fill="#2f9e6c">One Region, 3 runs or fewer each, preview services: see the caveats in RESULTS.md.</text>
+</svg>

@@ -36,6 +36,10 @@ New path: `PutRows`, 100,000 rows per call, 10 threads.
 | 2 | 16.94 s | 49.9 s | 1.71 s | 34.5 s |
 | 3 | 16.17 s | 48.0 s | 1.48 s | 33.9 s |
 
+![Bar chart: 1M rows queryable after 49.0 s with Firehose vs 34.5 s with PutRows; ingest price per million rows $0.0139 vs $0.0019](img/putrows-vs-firehose.svg)
+
+*`PutRows` made the rows queryable 30% sooner, at 7.5x lower ingest price.*
+
 - **Before:** 49.0 s to queryable, 2,000 API calls, $0.0139 per million rows.
 - **After:** 34.5 s to queryable, 10 API calls, $0.0019 per million rows (7.5x lower at list price).
 - **Queryable** = from the first send call until local DuckDB 2.0.1 (`iceberg` extension, S3 Tables Iceberg REST endpoint, a new connection each poll) counts all new rows. It polls every ~5 s, and each count takes ~2 s, so each time is within ±7 s.
@@ -65,6 +69,10 @@ at `/mnt/data` through S3 Files Endpoints.
 | IAM role with `s3files:CreateMountSession` and the client actions under `s3files:` and `s3files-endpoint:` | 19.4 |
 | AgentCore Runtime (`networkMode: PUBLIC`, `platformVersion: V2`, access point at `/mnt/data`), create to READY | 210.6 |
 
+![Stacked bars: in a VPC 522 s of setup, mostly 2 mount targets 277.7 s and the VPC Lambda 227.2 s; outside a VPC 230 s, IAM role 19.4 s and AgentCore Runtime 210.6 s](img/s3files-setup.svg)
+
+*Path-specific setup: 522 s in a VPC vs 230 s outside it; the network part drops from 295 s to 19 s.*
+
 Back-to-back runs, 12:48-12:52 UTC, both paths reading the same synced data:
 
 | Run | Old: cold call | Old: 1 GiB read | Old: small files | New: cold call | New: 1 GiB read | New: small files |
@@ -72,6 +80,10 @@ Back-to-back runs, 12:48-12:52 UTC, both paths reading the same synced data:
 | 1 | 4,344 ms | 49.0 MiB/s | 146.7 files/s | 17,911 ms | 224.1 MiB/s | 147.3 files/s |
 | 2 | 3,082 ms | 49.6 MiB/s | 156.1 files/s | 6,215 ms | 389.3 MiB/s | 143.4 files/s |
 | 3 | 3,799 ms | 48.8 MiB/s | 126.7 files/s | 7,312 ms | 401.5 MiB/s | 141.6 files/s |
+
+![Bar chart, medians of 3: 1 GiB read 49.0 MiB/s in a VPC vs 389 MiB/s outside; small files 147 vs 143 files/s; cold first call 3.8 s vs 7.3 s](img/s3files-read.svg)
+
+*Outside a VPC: big reads up to 8x faster in our test, small files the same, cold call slower.*
 
 An earlier old-path run (09:39-09:41 UTC) read 90 s after the test data was written, before
 S3 Files had synced it:
@@ -104,6 +116,10 @@ replicate `benchdb.public.*` and drop the `customer_email` column. Integration c
 | 4 | export to S3 | 866.4 s (task queued ~11 min, ran 3 min) |
 | 5 | export to S3 | 829.3 s |
 
+![Bar chart: integration probes 95.4, 223.8 and 215.8 s; export probes 866.4 and 829.3 s, from Aurora insert to visible in DuckDB](img/aurora-lag.svg)
+
+*The integration showed new rows in 95-224 s; an export took 829-866 s.*
+
 - **Before:** 829-866 s per refresh, and each refresh is a new export task you must start. The result is Parquet files, not an Iceberg table.
 - **After:** 95-224 s (median 216 s), with nothing to run per refresh. The result is an Iceberg table.
 - **Lag** = from the `INSERT` call until local DuckDB counts all 1,000 marker rows (S3 Tables Iceberg REST for the integration; `read_parquet` on the export folder for the old path). Polling adds up to ±7.5 s.
@@ -121,6 +137,10 @@ Glue tables for both engines. Q1-Q22, one at a time, 2 rounds.
 | 10 GB | 2 | 67.2 s | 45.9 s | 9.90 GB | 9.86 GB | 0.0451 | 0.0021 |
 | 100 GB | 1 | 108.5 s | 124.4 s | 104.58 GB | 89.35 GB | 0.4756 | 0.1103 |
 | 100 GB | 2 | 119.5 s | 123.6 s | 104.58 GB | 85.71 GB | 0.4756 | 0.1636 |
+
+![Bar chart, round 2: runtime 10 GB v3 67.2 s vs DuckDB 45.9 s, 100 GB 119.5 s vs 123.6 s; cost 10 GB $0.0451 vs $0.0021, 100 GB $0.4756 vs $0.1636](img/athena-v3-vs-duckdb.svg)
+
+*DuckDB was cheaper at both sizes, but faster only at 10 GB.*
 
 - **10 GB:** DuckDB 46 s / $0.002 vs v3 67 s / $0.045. DuckDB was faster on 17-19 of the 22 queries (median 1.36x faster).
 - **100 GB:** DuckDB 124 s / $0.11-0.16 vs v3 109-120 s / $0.48. **Not faster**: DuckDB was faster on only 8-9 of 22 queries (median 0.82-0.96x). It cost about a third as much (2.9-4.3x cheaper).

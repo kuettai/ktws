@@ -34,6 +34,45 @@ and how to repeat the runs in your own account.
 - **Getting Aurora data into the lake was a pipeline.** You ran DMS, Glue jobs, or export tasks on a schedule, then turned the files into tables. The integration replicates chosen tables into Iceberg in S3 Tables and keeps them current, with column filters for PII ([Aurora + S3 Tables](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/s3tables-integration.html)).
 - **Athena was one engine with one price model.** Engine v3 bills by bytes scanned. The DuckDB engine bills by compute used, and AWS says it is up to 2x faster and up to 50% cheaper on large data sets ([Athena DuckDB](https://docs.aws.amazon.com/athena/latest/ug/use-duckdb.html)).
 
+## How the four tests work
+
+Each step shows one path we built, old then new, with what we measured.
+Steps 1-2 are `PutRows`, 3-4 S3 Files, 5-6 Aurora, 7 Athena. Step 8 sums up.
+
+![Legend: light block is a part you build or run, dark block is the new launch, cylinder is where the data sits, solid arrow is data flow, dashed arrow is started again for every refresh](img/walk-legend.svg)
+
+**1.** Before: Firehose sits between the producer and the Iceberg table.
+
+![Step 1: a Lambda sends 1M rows to Firehose in 2,000 calls, Firehose writes the Iceberg table, DuckDB counts rows; queryable after 49.0 s](img/walk-step-1.svg)
+
+**2.** After: `PutRows` writes the same rows straight into the table.
+
+![Step 2: the Lambda sends the rows with PutRows in 10 calls into the Iceberg table; queryable after 34.5 s](img/walk-step-2.svg)
+
+**3.** Before: S3 Files needs a VPC, mount targets and security groups.
+
+![Step 3: a Lambda in a VPC reaches S3 Files over NFS 2049 through mount targets in 2 AZs; setup 4 steps, 522 s, 5 network resources](img/walk-step-3.svg)
+
+**4.** After: an agent outside a VPC mounts the same files with an IAM role.
+
+![Step 4: an AgentCore Runtime in PUBLIC mode mounts S3 Files through S3 Files Endpoints with an IAM role; setup 2 steps, 230 s, no network resources](img/walk-step-4.svg)
+
+**5.** Before: every refresh is a new Aurora export task.
+
+![Step 5: an export task per refresh writes Parquet files to S3, DuckDB reads them with read_parquet; 829-866 s from insert to visible](img/walk-step-5.svg)
+
+**6.** After: one integration keeps an Iceberg table current.
+
+![Step 6: an integration set up once replicates Aurora into an Iceberg table and drops customer_email; 95-224 s from insert to visible](img/walk-step-6.svg)
+
+**7.** Athena: the same TPC-H tables run on both engines.
+
+![Step 7: TPC-H Parquet at 10 GB and 100 GB runs Q1-Q22 on Athena engine v3 and on Athena powered by DuckDB](img/walk-step-7.svg)
+
+**8.** What it means: three clear wins, one mixed.
+
+![Step 8: PutRows sooner and cheaper, S3 Files with no network resources, Aurora integration about 4x quicker, Athena on DuckDB cheaper but faster only at 10 GB](img/walk-step-8.svg)
+
 ## Results
 
 | # | Measure | Before | After |

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 272" width="680" height="272" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">S3 Files path-specific setup time, in a VPC vs outside a VPC</title>
+  <desc id="d">In a VPC: 4 steps, 522 s: security groups and NFS rule 12.0 s, 2 mount targets 277.7 s, S3 gateway endpoint 5.4 s, VPC Lambda 227.2 s. Network part 295 s. Outside a VPC: 2 steps, 230 s: IAM role 19.4 s, AgentCore Runtime 210.6 s. Network part 19 s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="680" height="272" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="30" font-size="16" font-weight="700" fill="#0f3d30">S3 Files: path-specific setup, seconds (lower is better)</text>
+  <text x="20" y="66" font-size="13" font-weight="bold" fill="#0f3d30">In a VPC (Lambda + mount targets): 4 steps</text>
+  <rect x="20.0" y="76" width="11.0" height="34" fill="#8de8a6" stroke="#5cc58a" stroke-width="0.9"/>
+  <rect x="31.0" y="76" width="255.2" height="34" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="158.633" y="98" font-size="13" text-anchor="middle" fill="#0f3d30">2 mount targets 277.7</text>
+  <rect x="286.2" y="76" width="5.0" height="34" fill="#8de8a6" stroke="#5cc58a" stroke-width="0.9"/>
+  <rect x="291.2" y="76" width="208.8" height="34" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="395.6" y="98" font-size="13" text-anchor="middle" fill="#0f3d30">VPC Lambda 227.2</text>
+  <text x="508" y="98" font-size="13" font-weight="bold" fill="#0f3d30">522 s</text>
+  <text x="20" y="128" font-size="12" fill="#0b4a3a">Thin parts: 2 security groups + NFS rule 12.0 s, S3 gateway endpoint 5.4 s. Network part: 295 s.</text>
+  <text x="20" y="168" font-size="13" font-weight="bold" fill="#0f3d30">Outside a VPC (AgentCore Runtime, PUBLIC): 2 steps</text>
+  <rect x="20.0" y="178" width="17.8" height="34" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+  <rect x="37.8" y="178" width="193.5" height="34" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="134.601" y="200" font-size="13" text-anchor="middle" fill="#fbf8f1">AgentCore Runtime 210.6</text>
+  <text x="239.373" y="200" font-size="13" font-weight="bold" fill="#0f3d30">230 s</text>
+  <text x="20" y="230" font-size="12" fill="#0b4a3a">Thin part: IAM role 19.4 s. Network part: 19 s, no network resources.</text>
+  <text x="20" y="254" font-size="12" fill="#0b4a3a">File system (10.7 s) and access point (3.7 s) are shared by both paths and left out.</text>
+</svg>

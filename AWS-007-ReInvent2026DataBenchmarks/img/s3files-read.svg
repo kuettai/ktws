@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 450" width="680" height="450" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">S3 Files read speed, in a VPC vs outside a VPC</title>
+  <desc id="d">Medians of 3 runs. 1 GiB read: Lambda in a VPC 49.0 MiB/s, AgentCore outside a VPC 389 MiB/s. Small files: 147 vs 143 files/s. Cold first call: 3.8 s vs 7.3 s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="680" height="450" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="30" font-size="16" font-weight="700" fill="#0f3d30">S3 Files reads, median of 3 back-to-back runs</text>
+  <rect x="400" y="18" width="14" height="14" rx="2" fill="#c9f3d6" stroke="#5cc58a"/>
+  <text x="420" y="30" font-size="13" fill="#0f3d30">In a VPC</text>
+  <rect x="550" y="18" width="14" height="14" rx="2" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="570" y="30" font-size="13" fill="#0f3d30">Outside a VPC</text>
+  <text x="20" y="66" font-size="13" font-weight="bold" fill="#0f3d30">1 GiB sequential read, MiB/s (higher is better)</text>
+  <text x="20" y="96" font-size="12" fill="#0f3d30">Lambda in VPC</text>
+  <rect x="150" y="78" width="50.4" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="208.386" y="96" font-size="13" font-weight="bold" fill="#0f3d30">49.0 MiB/s</text>
+  <text x="20" y="128" font-size="12" fill="#0f3d30">AgentCore</text>
+  <rect x="150" y="110" width="400.0" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="558" y="128" font-size="13" font-weight="bold" fill="#0f3d30">389 MiB/s</text>
+  <text x="20" y="156" font-size="12" font-weight="bold" fill="#2f9e6c">up to 8x faster in our test</text>
+  <text x="20" y="194" font-size="13" font-weight="bold" fill="#0f3d30">1,000 x 64 KiB files, files/s (higher is better)</text>
+  <text x="20" y="224" font-size="12" fill="#0f3d30">Lambda in VPC</text>
+  <rect x="150" y="206" width="400.0" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="558" y="224" font-size="13" font-weight="bold" fill="#0f3d30">147 files/s</text>
+  <text x="20" y="256" font-size="12" fill="#0f3d30">AgentCore</text>
+  <rect x="150" y="238" width="389.1" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="547.116" y="256" font-size="13" font-weight="bold" fill="#0f3d30">143 files/s</text>
+  <text x="20" y="284" font-size="12" font-weight="bold" fill="#2f9e6c">about the same</text>
+  <text x="20" y="322" font-size="13" font-weight="bold" fill="#0f3d30">Cold first call, seconds (lower is better)</text>
+  <text x="20" y="352" font-size="12" fill="#0f3d30">Lambda in VPC</text>
+  <rect x="150" y="334" width="208.2" height="26" rx="3" fill="#c9f3d6" stroke="#5cc58a" stroke-width="0.9"/>
+  <text x="366.219" y="352" font-size="13" font-weight="bold" fill="#0f3d30">3.8 s</text>
+  <text x="20" y="384" font-size="12" fill="#0f3d30">AgentCore</text>
+  <rect x="150" y="366" width="400.0" height="26" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="558" y="384" font-size="13" font-weight="bold" fill="#0f3d30">7.3 s</text>
+  <text x="20" y="412" font-size="12" font-weight="bold" fill="#2f9e6c">slower: includes a new agent session</text>
+  <text x="20" y="436" font-size="12" fill="#0b4a3a">Compute is not the same size (Lambda 2048 MB, AgentCore V2 default).</text>
+</svg>
