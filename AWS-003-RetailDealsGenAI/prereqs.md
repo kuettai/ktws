@@ -71,4 +71,6 @@ Only for the live Bedrock steps and Module 07. Use a **sandbox** account, never 
 
     Expected: a JSON reply with `"stopReason": "end_turn"`.
 
+    The app (Python) and the AWS CLI can pick different credentials: Python reads `AWS_DEFAULT_PROFILE` before `AWS_PROFILE`. If `AWS_DEFAULT_PROFILE` is set in your shell, set it to the same profile, or unset it.
+
 The app needs only `bedrock:InvokeModel` on that model. It does not need admin rights.

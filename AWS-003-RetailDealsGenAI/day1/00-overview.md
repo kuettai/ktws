@@ -1,6 +1,6 @@
 # D1 M00: Overview (30m)
 
-> **Preview** - guides written and local tests pass; the AWS deployment has not been tested end to end yet.
+> Run end to end on AWS once (2026-12-30, us-east-1, Amazon Nova Lite): every module, the deploy and the teardown.
 
 ## Objectives
 - Know the story: Sunbird Mart, 40 stores, app in 15% of baskets, goal 40%.

@@ -1,6 +1,6 @@
-# D2 M07: Deploy and Wrap-up (45m)
+# D2 M07: Deploy and Wrap-up (45m, 65m with the optional deploy)
 
-> **Preview** - `npx cdk synth` passes, but this stack has not been deployed end to end yet. Expect to fix things if you deploy.
+> Deployed, tested end to end and destroyed once (2026-12-30, us-east-1). The deploy is optional: sandbox accounts only.
 
 ## Objectives
 - Read the AWS architecture for the same app, and run `cdk synth`.
@@ -50,7 +50,7 @@ Details: [docs/infra.md](../docs/infra.md).
 
 2. **Read `aws_lambda.py` (15m).** In `solutions/deals-app/src/retail_deals/`. Find `authorize()`: members and managers get different routes, and identity fields are overwritten from the token. The tests in `tests/test_server_and_lambda.py` check that a member cannot approve and that a manager cannot approve for another store.
 
-3. **Optional: deploy to a sandbox (preview).** Only in a sandbox account, with Bedrock model access in that Region.
+3. **Optional: deploy to a sandbox (10m).** Only in a sandbox account, with Bedrock model access in that Region. Cost: cents (no VPC, no NAT, pay per request).
 
     ```bash
     export AWS_PROFILE=workshop
@@ -64,21 +64,62 @@ Details: [docs/infra.md](../docs/infra.md).
     npx cdk deploy -c region=<region> -c modelId=<model id>
     ```
 
-    Shared account: add `-c participant=<name>` so your stack and resources get their own names. Test users are made by an admin in the Cognito console (groups `members` or `managers`, attributes `custom:store_id` / `custom:customer_id`). A sign-in helper and an end-to-end test are not part of this preview.
+    Shared account: add `-c participant=<name>` to every `cdk` command, so your stack and resources get their own names (`RdgDealsStack-<name>`, `rdg-<name>-*`). It takes about 80 seconds and ends with three outputs: `ApiUrl`, `UserPoolId`, `AppClientId`.
 
-4. **Clean up (5m).** If you deployed:
+4. **Sign in and call the API end to end (10m).** `infra/scripts/try_api.py` makes two synthetic test users, `member-c0001` (group `members`, customer C0001) and `manager-s01` (group `managers`, store S01), signs them in with your AWS credentials, and calls the API with their ID tokens. No password is printed or saved. From the workshop folder:
 
     ```bash
-    npx cdk destroy -c region=<region>
+    cd ..
+    uv run --project solutions/deals-app python infra/scripts/try_api.py --region <region> e2e
+    uv run --project solutions/deals-app python infra/scripts/try_api.py --region <region> call manager-s01 /rules
     ```
 
     ```powershell
-    npx cdk destroy -c region=<region>
+    cd ..
+    uv run --project solutions/deals-app python infra/scripts/try_api.py --region <region> e2e
+    uv run --project solutions/deals-app python infra/scripts/try_api.py --region <region> call manager-s01 /rules
     ```
 
-    This deletes the tables, the user pool and the function. There is no undo.
+    Shared account: add `--stack RdgDealsStack-<name>` after `--region <region>`. A real run (bodies cut short):
 
-5. **From demo to pilot (15m).** Discuss as a group, using the table:
+    ```text
+    PASS no token is refused: 401 {"message": "Unauthorized"}
+    PASS member cannot list rules: 403 {"error": "managers only"}
+    PASS manager cannot open the home page: 403 {"error": "members only"}
+    PASS member home page (Bedrock ranks): 200 {"store_id": "S01", "time_band": "morning", "segment": "mixed", "source": "model", ...
+    PASS seed rules are in DynamoDB: 200 {"rules": [{"rule_id": "r-S01-001", ...
+    PASS manager AI drafts a rule (Bedrock + tools): 200 {"reply": "Draft combo deal with rule ID r-S01-002 waits for the manager's approval.", "drafts": ["r-S01-002"], ...
+    PASS draft gives no deal yet: 200 ...
+    PASS member cannot approve: 403 {"error": "managers only"}
+    PASS manager approves (approver from token): 200 ...
+    PASS rule is active in DynamoDB: 200 ...
+    PASS deal now applies at checkout: 200 ...
+    PASS confirm takes one daily use (conditional update): 200 ...
+    PASS nearby deals include the new rule: 200 ...
+    PASS approving twice is refused: 409 {"error": "r-S01-002 is active, only a draft can be approved"}
+    PASS another store's rule is hidden: 404 {"error": "no such rule at your store"}
+    e2e: PASS
+    ```
+
+    Read two of them closely. "manager approves" sends `"approver": "ai"` in the body, and the rule is still approved by `manager-s01`: the approver comes from the token. "seed rules" asks for store S09 and gets only S01 rules: the store comes from the token too.
+
+5. **Clean up (5m).** If you deployed, from `infra/` (add the same `-c participant=<name>` if you used one):
+
+    ```bash
+    cd infra
+    npx cdk destroy -c region=<region>
+    aws cloudformation describe-stacks --region <region> --stack-name RdgDealsStack   # "does not exist"
+    ```
+
+    ```powershell
+    cd infra
+    npx cdk destroy -c region=<region>
+    aws cloudformation describe-stacks --region <region> --stack-name RdgDealsStack   # "does not exist"
+    ```
+
+    This deletes the tables, the user pool (and the test users), the function and its log group. There is no undo.
+
+6. **From demo to pilot (15m).** Discuss as a group, using the table:
 
     | Before a real pilot | Owner |
     |---|---|

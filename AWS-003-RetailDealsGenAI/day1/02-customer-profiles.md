@@ -9,11 +9,11 @@
 
 ```json
 {
-  "customer_id": "C0001", "home_store": "S38", "visits": 23,
-  "app_share": 0.7, "avg_items": 2.96, "avg_spend": 6.09,
-  "top_categories": ["coffee", "drinks", "bakery"],
-  "top_skus": ["K004", "K003", "K006", "K005", "K008"],
-  "usual_time": "midday", "deal_rate": 0.09, "segment": "mixed"
+  "customer_id": "C0001", "home_store": "S38", "visits": 17,
+  "app_share": 0.71, "avg_items": 3.53, "avg_spend": 7.45,
+  "top_categories": ["coffee", "bakery", "drinks"],
+  "top_skus": ["K003", "K004", "K006", "K001", "K002"],
+  "usual_time": "morning", "deal_rate": 0.18, "segment": "mixed"
 }
 ```
 
@@ -76,10 +76,15 @@ No name, phone, email or address. No exact location. A profile is counts and sha
     w = data.load()
     ps = profiles.build_all(w)
     Counter(p["segment"] for p in ps.values())
-    [p["customer_id"] for p in ps.values() if p["segment"] == "coffee_regular" and p["app_share"] < 0.5][:10]
+    [p["customer_id"] for p in ps.values() if p["segment"] == "coffee_regular" and p["app_share"] < 0.6][:10]
     ```
 
-    The last line is a real campaign list: coffee regulars who mostly pay at the till. A "2nd coffee 50% off in the app" offer is aimed at them.
+    ```text
+    Counter({'mixed': 327, 'coffee_regular': 215, 'new': 47, 'deal_seeker': 11})
+    ['C0102', 'C0205', 'C0405', 'C0554', 'C0560', 'C0600']
+    ```
+
+    The last line is a real campaign list: coffee regulars who pay at the till more often than the others (most coffee regulars use the app for about 70% of visits). A "2nd coffee 50% off in the app" offer is aimed at them.
 
 4. **What the model may see (10m).** Read `for_model()`. Discuss why `customer_id` and `home_store` are left out, even though the model is in your own AWS account.
 

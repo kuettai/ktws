@@ -1,6 +1,6 @@
 """Module 07: the same app behind Amazon API Gateway (HTTP API) and AWS Lambda.
 
-PREVIEW: `npx cdk synth` passes, but this has not been deployed end to end yet.
+Tested end to end on AWS with infra/scripts/try_api.py e2e.
 
 - API Gateway checks the Amazon Cognito token before Lambda runs (JWT authorizer).
 - Who you are comes from the token, never from the request body:
@@ -23,9 +23,13 @@ class DynamoRuleStore(RuleStore):
     """RuleStore on two DynamoDB tables. Rules are kept as one JSON string per item, so
     numbers stay int/float (DynamoDB would turn them into Decimal).
 
-    shortcut: every read scans the rules table and every write puts all rules; fine for a
-    workshop with a few dozen rules. Upgrade to per-store queries and one-item writes with a
-    version condition before real use.
+    Several Lambda copies can run at once, each with its own copy of the rules. So every
+    write first reads the table again, and then writes only the rules it changed: a copy
+    never puts back an old version of a rule that another copy approved.
+
+    shortcut: every read scans the rules table, and two writes at the same moment can still
+    race; fine for a workshop with a few dozen rules. Upgrade to per-store queries and
+    one-item writes with a version condition before real use.
     """
 
     def __init__(self, rules_table, uses_table):
@@ -42,6 +46,7 @@ class DynamoRuleStore(RuleStore):
                 break
             kw["ExclusiveStartKey"] = page["LastEvaluatedKey"]
         self._rules = {i["rule_id"]: json.loads(i["body"]) for i in items}
+        self._stored = {rid: json.dumps(r, sort_keys=True) for rid, r in self._rules.items()}
 
     def all(self, store_id=None, status=None):
         self._refresh()
@@ -51,10 +56,25 @@ class DynamoRuleStore(RuleStore):
         self._refresh()
         return super().get(rule_id)
 
+    def save_draft(self, *a, **kw):
+        self._refresh()
+        return super().save_draft(*a, **kw)
+
+    def approve(self, *a, **kw):
+        self._refresh()
+        return super().approve(*a, **kw)
+
+    def reject(self, *a, **kw):
+        self._refresh()
+        return super().reject(*a, **kw)
+
     def _persist(self):
+        """Write only the rules that differ from what the table held at the last read."""
+        changed = [r for rid, r in self._rules.items() if self._stored.get(rid) != json.dumps(r, sort_keys=True)]
         with self.rules_table.batch_writer() as w:
-            for r in self._rules.values():
+            for r in changed:
                 w.put_item(Item={"rule_id": r["rule_id"], "store_id": r["store_id"], "body": json.dumps(r)})
+        self._stored.update({r["rule_id"]: json.dumps(r, sort_keys=True) for r in changed})
 
     def uses_today(self, day):
         from boto3.dynamodb.conditions import Key
