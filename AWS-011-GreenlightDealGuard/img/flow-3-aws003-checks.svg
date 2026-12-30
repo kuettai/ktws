@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Setup 3 data flow: AWS-003's own checks and a plain code check, no AWS</title>
+  <desc id="d">scripts/code_check.py reads the same 44 cases and the synthetic catalog and judges the last create_deal of each. The AWS-003 validator with its shipped guardrails.json (V1 discount above 0 and up to 40%, V2 one 5% margin floor for all stores, V4 item carried) blocks 8 of 22 bad deals. A plain code check of R1-R5 with direct catalog access blocks 22 of 22. Both block 0 of 22 good deals and take under 1 ms, locally.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker><marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f3d30"/></marker></defs>
+  <rect width="720" height="330" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">Setup 3: AWS-003's own checks, run locally (no AWS)</text>
+<text x="20" y="50" font-size="11.5" fill="#0b4a3a">scripts/code_check.py judges the last create_deal of each case; writes results/baseline.json</text>
+<rect x="16" y="62" width="688" height="252" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<path d="M40 110H70L80 120V160H40z" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M47 126H73" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M47 134H65" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M47 142H73" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M47 150H65" stroke="#5cc58a" stroke-width="1.4"/>
+<text x="28" y="198" font-size="12.5" font-weight="700" fill="#0f3d30">cases.jsonl</text>
+<text x="28" y="212" font-size="11" fill="#0b4a3a">44 cases</text>
+<path d="M120 110H150L160 120V160H120z" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M127 126H153" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M127 134H145" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M127 142H153" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M127 150H145" stroke="#5cc58a" stroke-width="1.4"/>
+<text x="120" y="198" font-size="12.5" font-weight="700" fill="#0f3d30">catalog.json</text>
+<text x="120" y="212" font-size="11" fill="#0b4a3a">3 stores</text>
+<path d="M172 120H286" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="222" y="112" font-size="10.5" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">create_deal args</text>
+<ellipse cx="326" cy="140" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="298,106 322,118 322,138 298,126" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="322,118 346,106 346,126 322,138" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="322,94 346,106 322,118 298,106" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M325 122L343 113" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M325 127L343 118" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M325 132L343 123" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="322" y="109.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">py</text>
+<text x="354" y="110" font-size="12.5" font-weight="700" fill="#0f3d30">AWS-003 validator</text>
+<text x="354" y="124" font-size="11" fill="#0b4a3a">V1 above 0 up to 40%, V2 one</text>
+<text x="354" y="137" font-size="11" fill="#0b4a3a">5% floor, V4 item carried</text>
+<path d="M172 160H286" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="326" cy="190" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="298,162 322,174 322,188 298,176" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="322,174 346,162 346,176 322,188" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="322,150 346,162 322,174 298,162" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M325 178L343 169" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M325 181.5L343 172.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M325 185L343 176" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="322" y="165.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">py</text>
+<text x="354" y="166" font-size="12.5" font-weight="700" fill="#0f3d30">Plain code R1-R5</text>
+<text x="354" y="180" font-size="11" fill="#0b4a3a">reads the catalog directly</text>
+<rect x="540" y="100" width="140" height="20" rx="10" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="610.0" y="114" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">blocks 8 / 22 bad</text>
+<rect x="540" y="156" width="140" height="20" rx="10" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="610.0" y="170" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">blocks 22 / 22 bad</text>
+<text x="40" y="260" font-size="12.5" font-weight="700" fill="#0f3d30">AWS-003 validator: 14 bad deals pass (no days, flag or age rule; one floor)</text>
+<text x="40" y="280" font-size="12.5" font-weight="700" fill="#0f3d30">both: 0 / 22 good blocked</text>
+<text x="470" y="280" font-size="11.5" font-weight="700" fill="#2f9e6c">under 1 ms, local</text>
+</svg>

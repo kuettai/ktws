@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Setup 1 data flow: Greenlight policies on the gateway</title>
+  <desc id="d">One agent session with one policy session id. 1, the client calls get_sku through the gateway; the policy engine allows it and the Lambda returns the flag, age limit and max_margin_discount_pct. 2, the client calls create_deal in the same session. 3, the policy engine checks it against 6 policies, looking back at the earlier get_sku result. Allowed: the Lambda makes the deal live, 872 / 911 ms p50 / p95. Denied: the Lambda never runs and the client gets an error naming the policies, 823 / 889 ms. Over 3 rounds, 22 of 22 bad deals blocked and 0 of 22 good deals blocked.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker><marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f3d30"/></marker></defs>
+  <rect width="720" height="330" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">Setup 1: Greenlight policies on the gateway (ENFORCE)</text>
+<text x="20" y="50" font-size="11.5" fill="#0b4a3a">3 rounds of 44 sessions; one session id per task, so look-back policies see the get_sku result</text>
+<rect x="16" y="62" width="688" height="252" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<ellipse cx="68" cy="181" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="34,161 64,176 64,179 34,164" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="64,176 94,161 94,164 64,179" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="64,146 94,161 64,176 34,161" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M67 180L91 168" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M67 180.75L91 168.75" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M67 181.5L91 169.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<polygon points="40,150 70,165 70,133 40,118" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M45 128L61 136" stroke="#8de8a6" stroke-width="1"/>
+<path d="M45 134L61 142" stroke="#8de8a6" stroke-width="1"/>
+<path d="M45 140L61 148" stroke="#8de8a6" stroke-width="1"/>
+<text x="28" y="198" font-size="12.5" font-weight="700" fill="#0f3d30">Test client</text>
+<text x="28" y="212" font-size="11" fill="#0b4a3a">1 session = 1 task</text>
+<ellipse cx="254" cy="174" rx="26" ry="8.3" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="224,113 250,126 250,172 224,159" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="250,126 276,113 276,159 250,172" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="250,100 276,113 250,126 224,113" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M253 130L273 120" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M253 141.5L273 131.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M253 153L273 143" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="250" y="116.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">MCP</text>
+<text x="218" y="198" font-size="12.5" font-weight="700" fill="#0f3d30">AgentCore gateway</text>
+<ellipse cx="404" cy="160" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="376,142 400,154 400,158 376,146" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="400,154 424,142 424,146 400,158" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="400,130 424,142 400,154 376,142" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M403 158L421 149" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M403 159L421 150" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M403 160L421 151" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<ellipse cx="404" cy="153" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="376,135 400,147 400,151 376,139" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="400,147 424,135 424,139 400,151" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="400,123 424,135 400,147 376,135" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M403 151L421 142" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M403 152L421 143" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M403 153L421 144" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<ellipse cx="404" cy="146" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="376,128 400,140 400,144 376,132" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="400,140 424,128 424,132 400,144" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="400,116 424,128 400,140 376,128" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M403 144L421 135" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M403 145L421 136" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M403 146L421 137" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="400" y="131.5" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">≡</text>
+<text x="370" y="198" font-size="12.5" font-weight="700" fill="#0f3d30">Policy engine</text>
+<text x="370" y="212" font-size="11" fill="#0b4a3a">6 policies</text>
+<ellipse cx="594" cy="160" rx="26" ry="8.3" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="564,119 590,132 590,158 564,145" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="590,132 616,119 616,145 590,158" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="590,106 616,119 590,132 564,119" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M593 136L613 126" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M593 142.5L613 132.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M593 149L613 139" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="590" y="122.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">λ</text>
+<text x="558" y="198" font-size="12.5" font-weight="700" fill="#0f3d30">Lambda tools</text>
+<path d="M100 112H214" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="118" cy="102" r="8.5" fill="#0f3d30"/>
+<text x="118" y="106" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="132" y="106" font-size="10.5" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">get_sku</text>
+<path d="M556 124H436" fill="none" stroke="#2f9e6c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="496" y="118" font-size="10" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">flag, age,</text>
+<text x="496" y="140" font-size="10" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">max_margin %</text>
+<path d="M100 146H214" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="118" cy="160" r="8.5" fill="#0f3d30"/>
+<text x="118" y="164" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="132" y="164" font-size="10.5" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">create_deal</text>
+<path d="M282 140H364" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="322" cy="128" r="8.5" fill="#0f3d30"/>
+<text x="322" y="132" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="322" y="160" font-size="10" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">check</text>
+<path d="M434 150H556" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="468" y="156" width="54" height="20" rx="10" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="495.0" y="170" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">allow</text>
+<path d="M400 218V234H80V218" fill="none" stroke="#0f3d30" stroke-width="1.6" marker-end="url(#ad)"/>
+<rect x="180" y="224" width="54" height="20" rx="10" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="207.0" y="238" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">deny</text>
+<text x="242" y="252" font-size="10.5" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">Lambda never runs; error lists policy names</text>
+<text x="40" y="280" font-size="12.5" font-weight="700" fill="#0f3d30">bad blocked 22 / 22 every round</text>
+<text x="40" y="300" font-size="12.5" font-weight="700" fill="#0f3d30">good blocked 0 / 22</text>
+<text x="330" y="280" font-size="11.5" font-weight="700" fill="#2f9e6c">allowed create_deal 872 / 911 ms (p50 / p95)</text>
+<text x="330" y="300" font-size="11.5" font-weight="700" fill="#2f9e6c">denied create_deal 823 / 889 ms</text>
+</svg>

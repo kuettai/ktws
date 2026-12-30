@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 700" width="720" height="700" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">AWS-011 architecture: Greenlight writes the deal policies, the AgentCore gateway enforces them</title>
+  <desc id="d">Two parts, both in us-east-1. Build time: deal-policy.md, five rules in plain English, goes to the Greenlight toolkit in a coding agent, which calls the Greenlight service (Analyze, Simulate, Verify) and keeps results in an S3 bucket; it writes 6 policies with 9 checks and deploys them to the gateway's policy engine. Run time: the test client plays the deal agent, 44 sessions, each a SigV4-signed MCP tools/call with its own policy session id, to the AgentCore gateway with IAM inbound auth. The policy engine in ENFORCE checks each call: allowed calls go through the gateway role to one Lambda target, Deals, with get_sku and create_deal over a synthetic 3-store catalog; denied calls get an error naming the policies. Gateway application logs and Lambda logs go to CloudWatch Logs with 7-day retention, and Greenlight adds a CloudWatch dashboard. A local box with no AWS runs the same 44 cases through the AWS-003 validator and a plain code check. Result: 22 of 22 bad deals blocked, 0 of 22 good blocked, about 136 ms added per allowed call.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker><marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f3d30"/></marker></defs>
+  <rect width="720" height="700" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="15" font-weight="700" fill="#0f3d30">What we built: rules in plain English become policies the gateway enforces</text>
+<text x="20" y="50" font-size="11" fill="#0b4a3a">all in us-east-1; every resource tagged Project=ktws-live-aws011 and deleted after the run</text>
+<rect x="16" y="62" width="688" height="196" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="28" y="82" font-size="12.5" font-weight="700" fill="#2f9e6c">A  Build time: Greenlight writes and proves the policies</text>
+<path d="M40 110H70L80 120V160H40z" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M47 126H73" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M47 134H65" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M47 142H73" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M47 150H65" stroke="#5cc58a" stroke-width="1.4"/>
+<text x="28" y="182" font-size="12.5" font-weight="700" fill="#0f3d30">deal-policy.md</text>
+<text x="28" y="196" font-size="11" fill="#0b4a3a">R1-R5 + look up</text>
+<text x="28" y="209" font-size="11" fill="#0b4a3a">first</text>
+<path d="M92 135H150" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="121" y="126" font-size="10.5" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">rules</text>
+<ellipse cx="194" cy="165" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="160,145 190,160 190,163 160,148" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="190,160 220,145 220,148 190,163" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="190,130 220,145 190,160 160,145" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M193 164L217 152" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M193 164.75L217 152.75" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M193 165.5L217 153.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<polygon points="166,134 196,149 196,117 166,102" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M171 112L187 120" stroke="#8de8a6" stroke-width="1"/>
+<path d="M171 118L187 126" stroke="#8de8a6" stroke-width="1"/>
+<path d="M171 124L187 132" stroke="#8de8a6" stroke-width="1"/>
+<text x="150" y="182" font-size="12.5" font-weight="700" fill="#0f3d30">Greenlight toolkit</text>
+<text x="150" y="196" font-size="11" fill="#0b4a3a">in a coding agent</text>
+<text x="150" y="209" font-size="11" fill="#0b4a3a">(Kiro power / plugin)</text>
+<path d="M246 128H330" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="288" y="120" font-size="10.5" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">Analyze, Verify</text>
+<path d="M330 146H246" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="288" y="160" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">~17 s per run</text>
+<ellipse cx="376" cy="156" rx="26" ry="8.3" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="346,111 372,124 372,154 346,141" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="372,124 398,111 398,141 372,154" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="372,98 398,111 372,124 346,111" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M375 128L395 118" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M375 135.5L395 125.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M375 143L395 133" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="372" y="114.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">GL</text>
+<text x="342" y="182" font-size="12.5" font-weight="700" fill="#0f3d30">Greenlight service</text>
+<text x="342" y="196" font-size="11" fill="#0b4a3a">Analyze, Simulate,</text>
+<text x="342" y="209" font-size="11" fill="#0b4a3a">Verify (proofs)</text>
+<path d="M402 130H462" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="432" y="122" font-size="10.5" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">results</text>
+<ellipse cx="502" cy="148.0" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M478 110V136A20 10.0 0 0 0 498 146.0V120.0A20 10.0 0 0 1 478 110z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M498 120.0V146.0A20 10.0 0 0 0 518 136V110A20 10.0 0 0 1 498 120.0z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<ellipse cx="498" cy="110" rx="20" ry="10.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="498" y="113.5" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">S3</text>
+<text x="470" y="182" font-size="12.5" font-weight="700" fill="#0f3d30">S3 bucket</text>
+<text x="470" y="196" font-size="11" fill="#0b4a3a">greenlight-results</text>
+<text x="470" y="209" font-size="11" fill="#0b4a3a">(versioned)</text>
+<ellipse cx="640" cy="148" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="612,130 636,142 636,146 612,134" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,142 660,130 660,134 636,146" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,118 660,130 636,142 612,130" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M639 146L657 137" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 147L657 138" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 148L657 139" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<ellipse cx="640" cy="141" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="612,123 636,135 636,139 612,127" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,135 660,123 660,127 636,139" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,111 660,123 636,135 612,123" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M639 139L657 130" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 140L657 131" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 141L657 132" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<ellipse cx="640" cy="134" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="612,116 636,128 636,132 612,120" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,128 660,116 660,120 636,132" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,104 660,116 636,128 612,116" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M639 132L657 123" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 133L657 124" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 134L657 125" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="636" y="119.5" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">≡</text>
+<text x="636" y="182" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f3d30">6 policies</text>
+<text x="636" y="196" font-size="11" text-anchor="middle" fill="#0b4a3a">9 checks verified</text>
+<text x="636" y="209" font-size="11" text-anchor="middle" fill="#0b4a3a">Dogwood (Cedar+)</text>
+<path d="M190 218V236H636V220" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="420" y="250" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">you approve, then it deploys version 1 to the gateway (85 s)</text>
+<rect x="16" y="272" width="688" height="290" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="28" y="292" font-size="12.5" font-weight="700" fill="#2f9e6c">B  Run time: every tool call passes the gateway's policy engine</text>
+<ellipse cx="68" cy="391" rx="30" ry="9.6" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="34,371 64,386 64,389 34,374" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="64,386 94,371 94,374 64,389" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="64,356 94,371 64,386 34,371" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M67 390L91 378" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M67 390.75L91 378.75" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M67 391.5L91 379.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<polygon points="40,360 70,375 70,343 40,328" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M45 338L61 346" stroke="#8de8a6" stroke-width="1"/>
+<path d="M45 344L61 352" stroke="#8de8a6" stroke-width="1"/>
+<path d="M45 350L61 358" stroke="#8de8a6" stroke-width="1"/>
+<text x="28" y="408" font-size="12.5" font-weight="700" fill="#0f3d30">Test client</text>
+<text x="28" y="422" font-size="11" fill="#0b4a3a">plays the deal agent</text>
+<text x="28" y="435" font-size="11" fill="#0b4a3a">aws011.py, 44 sessions</text>
+<path d="M100 352H178" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="139" y="336" font-size="10.5" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">tools/call</text>
+<text x="136" y="372" font-size="9" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">SigV4, session id</text>
+<ellipse cx="226" cy="386" rx="26" ry="8.3" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="196,325 222,338 222,384 196,371" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="222,338 248,325 248,371 222,384" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="222,312 248,325 222,338 196,325" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M225 342L245 332" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M225 353.5L245 343.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M225 365L245 355" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="222" y="328.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">MCP</text>
+<text x="190" y="408" font-size="12.5" font-weight="700" fill="#0f3d30">AgentCore gateway</text>
+<text x="190" y="422" font-size="11" fill="#0b4a3a">MCP, IAM inbound auth</text>
+<text x="190" y="435" font-size="11" fill="#0b4a3a">target Deals</text>
+<path d="M252 352H320" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="286" y="344" font-size="10.5" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">check</text>
+<ellipse cx="364" cy="374" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="336,356 360,368 360,372 336,360" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,368 384,356 384,360 360,372" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,344 384,356 360,368 336,356" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M363 372L381 363" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 373L381 364" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 374L381 365" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<ellipse cx="364" cy="367" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="336,349 360,361 360,365 336,353" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,361 384,349 384,353 360,365" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,337 384,349 360,361 336,349" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M363 365L381 356" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 366L381 357" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 367L381 358" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<ellipse cx="364" cy="360" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="336,342 360,354 360,358 336,346" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,354 384,342 384,346 360,358" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,330 384,342 360,354 336,342" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M363 358L381 349" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 359L381 350" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 360L381 351" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="360" y="345.5" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">≡</text>
+<text x="330" y="408" font-size="12.5" font-weight="700" fill="#0f3d30">Policy engine</text>
+<text x="330" y="422" font-size="11" fill="#0b4a3a">ENFORCE: 6 policies</text>
+<text x="330" y="435" font-size="11" fill="#0b4a3a">+ tool allow-list</text>
+<path d="M392 344H486" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="412" y="318" width="54" height="20" rx="10" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="439.0" y="332" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">allow</text>
+<text x="439" y="362" font-size="9.5" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">gateway role</text>
+<ellipse cx="534" cy="374" rx="26" ry="8.3" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="504,333 530,346 530,372 504,359" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="530,346 556,333 556,359 530,372" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="530,320 556,333 530,346 504,333" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M533 350L553 340" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M533 356.5L553 346.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M533 363L553 353" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="530" y="336.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">λ</text>
+<text x="498" y="408" font-size="12.5" font-weight="700" fill="#0f3d30">Lambda: deal tools</text>
+<text x="498" y="422" font-size="11" fill="#0b4a3a">get_sku, create_deal</text>
+<text x="498" y="435" font-size="11" fill="#0b4a3a">catalog: 3 stores</text>
+<path d="M556 352H612" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="650" cy="364" rx="18" ry="5.8" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="628,339 646,348 646,362 628,353" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="646,348 664,339 664,353 646,362" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="646,330 664,339 646,348 628,339" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M649 352L661 346" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M649 355.5L661 349.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M649 359L661 353" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="646" y="408" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f3d30">deal live</text>
+<text x="646" y="422" font-size="11" text-anchor="middle" fill="#0b4a3a">deal_id</text>
+<path d="M360 440V454H90V442" fill="none" stroke="#0f3d30" stroke-width="1.6" marker-end="url(#ad)"/>
+<rect x="250" y="444" width="54" height="20" rx="10" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="277.0" y="458" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">deny</text>
+<text x="312" y="470" font-size="10.5" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">error names the broken policies</text>
+<ellipse cx="226" cy="523.0" rx="18" ry="5.8" fill="#2f9e6c" opacity="0.18"/>
+<path d="M204 492V512A18 9.0 0 0 0 222 521.0V501.0A18 9.0 0 0 1 204 492z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M222 501.0V521.0A18 9.0 0 0 0 240 512V492A18 9.0 0 0 1 222 501.0z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<ellipse cx="222" cy="492" rx="18" ry="9.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="250" y="498" font-size="12.5" font-weight="700" fill="#0f3d30">CloudWatch Logs</text>
+<text x="250" y="512" font-size="11" fill="#0b4a3a">gateway app logs, 7 days</text>
+<ellipse cx="534" cy="523.0" rx="18" ry="5.8" fill="#2f9e6c" opacity="0.18"/>
+<path d="M512 492V512A18 9.0 0 0 0 530 521.0V501.0A18 9.0 0 0 1 512 492z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M530 501.0V521.0A18 9.0 0 0 0 548 512V492A18 9.0 0 0 1 530 501.0z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<ellipse cx="530" cy="492" rx="18" ry="9.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="558" y="498" font-size="12.5" font-weight="700" fill="#0f3d30">CloudWatch Logs</text>
+<text x="558" y="512" font-size="11" fill="#0b4a3a">Lambda logs, 7 days</text>
+<path d="M222 440V484" fill="none" stroke="#2f9e6c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<path d="M530 440V484" fill="none" stroke="#2f9e6c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="250" y="542" font-size="10.5" fill="#0b4a3a">+ PolicyBuilder dashboard (Greenlight, CloudWatch)</text>
+<rect x="16" y="576" width="688" height="108" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="28" y="596" font-size="12.5" font-weight="700" fill="#2f9e6c">C  No AWS: the same 44 cases through code checks (scripts/code_check.py)</text>
+<path d="M40 606H64L74 616V648H40z" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M47 622H67" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M47 630H59" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M47 638H67" stroke="#5cc58a" stroke-width="1.4"/>
+<path d="M47 646H59" stroke="#5cc58a" stroke-width="1.4"/>
+<text x="84" y="622" font-size="12.5" font-weight="700" fill="#0f3d30">cases.jsonl</text>
+<text x="84" y="636" font-size="11" fill="#0b4a3a">+ catalog.json</text>
+<path d="M180 626H236" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="276" cy="644" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="250,613 272,624 272,642 250,631" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="272,624 294,613 294,631 272,642" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="272,602 294,613 272,624 250,613" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M275 628L291 620" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M275 632.5L291 624.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M275 637L291 629" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="272" y="616.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">py</text>
+<text x="306" y="618" font-size="12.5" font-weight="700" fill="#0f3d30">AWS-003 validator</text>
+<text x="306" y="632" font-size="11" fill="#0b4a3a">shipped guardrails.json</text>
+<rect x="440" y="606" width="112" height="20" rx="10" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="496.0" y="620" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">blocks 8 / 22 bad</text>
+<ellipse cx="276" cy="674" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="250,651 272,662 272,672 250,661" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="272,662 294,651 294,661 272,672" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="272,640 294,651 272,662 250,651" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M275 666L291 658" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M275 668.5L291 660.5" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M275 671L291 663" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="272" y="654.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">py</text>
+<text x="306" y="660" font-size="12.5" font-weight="700" fill="#0f3d30">plain code R1-R5</text>
+<rect x="440" y="646" width="112" height="20" rx="10" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="496.0" y="660" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">blocks 22 / 22 bad</text>
+<text x="566" y="620" font-size="11" fill="#0b4a3a">gateway + policies:</text>
+<text x="566" y="636" font-size="11.5" font-weight="700" fill="#0f3d30">22 / 22 bad blocked</text>
+<text x="566" y="652" font-size="11.5" font-weight="700" fill="#0f3d30">0 / 22 good blocked</text>
+<text x="566" y="668" font-size="11" font-weight="700" fill="#2f9e6c">+136 ms p50 per call</text>
+</svg>

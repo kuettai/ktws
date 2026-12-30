@@ -11,6 +11,12 @@ prove them, put them on the gateway, and threw 44 proposed deals at it: 22 good,
 > Results: [RESULTS.md](RESULTS.md). Method and rerun: [METHOD.md](METHOD.md). Cleanup:
 > [CLEANUP.md](CLEANUP.md).
 
+## Architecture
+
+![Architecture in us-east-1. A, build time: deal-policy.md (rules R1-R5 and look up first) goes to the Greenlight toolkit in a coding agent, which calls the Greenlight service (Analyze, Simulate, Verify, about 17 s per run) and keeps results in an S3 bucket; after approval it deploys 6 policies with 9 verified checks to the gateway in 85 s. B, run time: the test client plays the deal agent, 44 sessions of SigV4-signed tools/call with a policy session id, to the AgentCore gateway (MCP, IAM inbound auth, target Deals). The policy engine in ENFORCE checks each call; allowed calls reach the Lambda with get_sku and create_deal over a 3-store catalog and the deal goes live; denied calls return an error naming the broken policies. Gateway app logs and Lambda logs go to CloudWatch Logs for 7 days, plus Greenlight's PolicyBuilder dashboard. C, no AWS: scripts/code_check.py runs the same cases through the AWS-003 validator (blocks 8 of 22 bad) and plain code R1-R5 (22 of 22). Gateway with policies: 22 of 22 bad blocked, 0 of 22 good blocked, about 136 ms added at p50](img/arch-overview.svg)
+
+*What we built: Greenlight writes the policies once (A), the gateway enforces them on every tool call (B), and two code checks score the same cases with no AWS (C).*
+
 ## The struggle without it
 
 In AWS-003 the model drafts a deal rule, plain code checks it, and a person approves it. That is
@@ -94,6 +100,20 @@ agent ──tools/call──▶ AgentCore gateway ──▶ policy engine (Green
                                               ▼                ▼
                                    Lambda: get_sku, create_deal   error naming the policies
 ```
+
+We ran the same 44 sessions through three setups. Results for each are in [The answer](#the-answer).
+
+![Setup 1 data flow: in one session the client calls get_sku through the gateway, the policy engine allows it and the Lambda returns flag, age and max_margin_discount_pct; then create_deal, which the engine checks against 6 policies. Allowed: the Lambda makes the deal live, 872 / 911 ms p50 / p95. Denied: the Lambda never runs and the error lists policy names, 823 / 889 ms. 22 of 22 bad blocked every round, 0 of 22 good blocked](img/flow-1-greenlight-gateway.svg)
+
+*Setup 1: Greenlight's policies on the gateway, in ENFORCE.*
+
+![Setup 2 data flow: the policy engine is detached, the gateway passes get_sku and create_deal straight to the Lambda, which has no checks, so every deal goes live: 0 of 22 bad blocked, 0 of 22 good blocked, allowed create_deal 736 / 782 ms p50 / p95 over 132 calls](img/flow-2-no-engine.svg)
+
+*Setup 2: the same gateway with no policy engine, to measure the engine's cost.*
+
+![Setup 3 data flow: scripts/code_check.py reads cases.jsonl and catalog.json and checks each create_deal with the AWS-003 validator (V1 above 0 up to 40%, V2 one 5% floor, V4 item carried), which blocks 8 of 22 bad deals, and with plain code for R1-R5, which blocks 22 of 22; both block 0 of 22 good, under 1 ms, no AWS](img/flow-3-aws003-checks.svg)
+
+*Setup 3: AWS-003's own checks, and a plain code check, run locally on the same cases.*
 
 - **Tools.** `get_sku(store_id, sku)` returns the item's stock flag, its age limit, and `max_margin_discount_pct`, the deepest whole-percent discount that keeps the store's margin floor. `create_deal(store_id, sku, discount_pct, window_days, reason)` makes a deal live. It does no checks of its own, on purpose.
 - **Rules**, in plain English ([greenlight/deal-policy.md](greenlight/deal-policy.md)): R1 discount 1-30%; R2 not deeper than the margin limit the look-up gave; R3 only overstock or near-expiry items; R4 1-7 days; R5 no age-restricted items; and look the item up first.
