@@ -7,6 +7,10 @@
 - Know what changes on AWS: sign-in, where identity comes from, where rules live.
 - Plan a real-store pilot.
 
+![Data flow on AWS. Member member-c0001: 1, signs in to Cognito, group members, custom:customer_id C0001; 2, API Gateway checks the JWT, no token gives 401; 3, authorize() in the Lambda allows member routes only and takes customer_id from the token, POST /home has Bedrock rank the picks; 4, /checkout/confirm takes one daily use with a conditional ADD in DynamoDB; a member calling /rules gets 403. Manager manager-s01: 5, signs in, group managers, custom:store_id S01; 6, API Gateway JWT check, 10 requests per second, burst 20; 7, authorize() overwrites store_id and approver from the token; 8, /manager/chat drafts with Bedrock and tools, and /rules/approve stores the rule approved by manager-s01 even when the body says ai; another store's rule gives 404. The e2e script passed 15 checks; deploy took about 80 s](../img/flow-3-deploy.svg)
+
+*What changes on AWS: who you are and which store you manage come from the Cognito token (real `try_api.py e2e` run).*
+
 ## The stack (`infra/`, `RdgDealsStack`)
 
 ```mermaid

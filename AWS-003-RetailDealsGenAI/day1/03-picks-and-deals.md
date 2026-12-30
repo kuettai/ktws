@@ -5,6 +5,10 @@
 - Use Amazon Bedrock to rank a candidate list that code built, and check the answer in code.
 - Run checkout deals with a pure rule engine, and see why the model never sets a price.
 
+![Data flow, home page picks. Customer with history: 1, code builds the profile and up to 12 in-stock candidates; 2, Amazon Bedrock gets a summary with no ids and the candidates (sku and name); 3, it answers JSON picks and check_picks drops unknown skus and repeats and keeps why to 80 characters; 4, prices come from stock and the page shows 5 picks, up to 3 pushed clearance items and up to 2 combo teasers, source model; bad JSON or a model error gives the candidate order, source fallback. New customer: no model call; the store's popular items for this time band, source popular](../img/flow-1-home-picks.svg)
+
+*Where the model sits on the home page: it ranks a list code built, and code checks the answer.*
+
 ## Two jobs, two tools
 
 | | Home page picks | Checkout deals |

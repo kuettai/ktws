@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 624" width="720" height="624" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">M03 data flow: home page picks ranked by Bedrock and checked by code</title>
+  <desc id="d">Customer with history: 1, code builds the profile and up to 12 in-stock candidates (own top items, then popular items); 2, Amazon Bedrock gets a summary with no ids and the 12 candidates, and answers JSON picks with a why; 3, check_picks drops unknown skus and repeats and cleans why to 80 characters; 4, prices come from stock data and the page shows 5 picks, up to 3 pushed clearance items and up to 2 combo teasers; bad JSON or a model error falls back to the candidate order. New customer: no model call, the store's popular items for this time band.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="624" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">M03 Home page: code builds the list, the model only ranks it</text>
+<rect x="16" y="46" width="336" height="562" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/><text x="32" y="70" font-size="14" font-weight="700" fill="#0b4a3a">Customer with history</text>
+<rect x="368" y="46" width="336" height="562" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/><text x="384" y="70" font-size="14" font-weight="700" fill="#0b4a3a">New customer (or no id)</text>
+<ellipse cx="76" cy="150" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,110 72,124 72,148 44,134" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,124 100,110 100,134 72,148" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,96 100,110 72,124 44,110" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 128.8L97 117.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 134.8L97 123.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 140.8L97 129.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="114" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">M02</text>
+<text x="116" y="126" font-size="13" font-weight="700" fill="#0f3d30">Profile (code)</text>
+<text x="116" y="141" font-size="11.5" fill="#0b4a3a">top items, categories, time band</text>
+<ellipse cx="76" cy="246" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,206 72,220 72,244 44,230" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,220 100,206 100,230 72,244" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,192 100,206 72,220 44,206" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 224.8L97 213.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 230.8L97 219.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 236.8L97 225.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="210" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">≤12</text>
+<text x="116" y="222" font-size="13" font-weight="700" fill="#0f3d30">Candidates (code)</text>
+<text x="116" y="237" font-size="11.5" fill="#0b4a3a">own items, then popular</text>
+<text x="116" y="250" font-size="11.5" fill="#0b4a3a">only in stock at this store</text>
+<ellipse cx="76" cy="342" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,302 72,316 72,340 44,326" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,316 100,302 100,326 72,340" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,288 100,302 72,316 44,302" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 320.8L97 309.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 326.8L97 315.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 332.8L97 321.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="306" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">AI</text>
+<text x="116" y="318" font-size="13" font-weight="700" fill="#0f3d30">Amazon Bedrock</text>
+<text x="116" y="333" font-size="11.5" fill="#0b4a3a">Converse, ranks + short why</text>
+<ellipse cx="76" cy="438" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,398 72,412 72,436 44,422" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,412 100,398 100,422 72,436" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,384 100,398 72,412 44,398" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 416.8L97 405.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 422.8L97 411.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 428.8L97 417.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="402" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">✓</text>
+<text x="116" y="414" font-size="13" font-weight="700" fill="#0f3d30">check_picks (code)</text>
+<text x="116" y="429" font-size="11.5" fill="#0b4a3a">drop unknown, repeats</text>
+<text x="116" y="442" font-size="11.5" fill="#0b4a3a">why ≤ 80 chars, no &lt; &gt;</text>
+<ellipse cx="76" cy="534" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,494 72,508 72,532 44,518" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,508 100,494 100,518 72,532" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,480 100,494 72,508 44,494" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 512.8L97 501.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 518.8L97 507.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 524.8L97 513.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="498" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">app</text>
+<text x="116" y="510" font-size="13" font-weight="700" fill="#0f3d30">Home page</text>
+<text x="116" y="525" font-size="11.5" fill="#0b4a3a">5 picks + 3 pushed</text>
+<text x="116" y="538" font-size="11.5" fill="#0b4a3a">+ 2 combo teasers</text>
+<path d="M72 156V188" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="171" r="8.5" fill="#0f3d30"/><text x="94" y="175" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="108" y="169" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">build list</text>
+<path d="M72 252V284" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="267" r="8.5" fill="#0f3d30"/><text x="94" y="271" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="108" y="265" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">summary, no ids</text>
+<text x="108" y="277" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">12 sku + name</text>
+<path d="M72 348V380" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="363" r="8.5" fill="#0f3d30"/><text x="94" y="367" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="108" y="361" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">JSON {picks}</text>
+<path d="M72 444V476" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="459" r="8.5" fill="#0f3d30"/><text x="94" y="463" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="108" y="457" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">prices from stock</text>
+<text x="32" y="572" font-size="13" font-weight="700" fill="#2f9e6c">source: "model"</text>
+<text x="32" y="589" font-size="11.5" fill="#0b4a3a">Bad JSON or model error: candidate order, "fallback"</text>
+<ellipse cx="428" cy="150" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,110 424,124 424,148 396,134" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,124 452,110 452,134 424,148" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,96 452,110 424,124 396,110" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 128.8L449 117.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 134.8L449 123.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 140.8L449 129.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="114" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">?</text>
+<text x="468" y="126" font-size="13" font-weight="700" fill="#0f3d30">No profile</text>
+<text x="468" y="141" font-size="11.5" fill="#0b4a3a">segment "new" or unknown id</text>
+<ellipse cx="428" cy="246" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,206 424,220 424,244 396,230" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,220 452,206 452,230 424,244" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,192 452,206 424,220 396,206" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 224.8L449 213.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 230.8L449 219.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 236.8L449 225.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="210" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">top</text>
+<text x="468" y="222" font-size="13" font-weight="700" fill="#0f3d30">Popular now (code)</text>
+<text x="468" y="237" font-size="11.5" fill="#0b4a3a">store best sellers</text>
+<text x="468" y="250" font-size="11.5" fill="#0b4a3a">this time band, in stock</text>
+<ellipse cx="428" cy="342" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,302 424,316 424,340 396,326" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,316 452,302 452,326 424,340" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,288 452,302 424,316 396,302" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 320.8L449 309.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 326.8L449 315.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 332.8L449 321.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="306" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">app</text>
+<text x="468" y="318" font-size="13" font-weight="700" fill="#0f3d30">Home page</text>
+<text x="468" y="333" font-size="11.5" fill="#0b4a3a">5 picks, why "Popular</text>
+<text x="468" y="346" font-size="11.5" fill="#0b4a3a">at this store"</text>
+<path d="M424 156V188" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="171" r="8.5" fill="#0f3d30"/><text x="446" y="175" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="460" y="169" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">no model call</text>
+<path d="M424 252V284" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="267" r="8.5" fill="#0f3d30"/><text x="446" y="271" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="460" y="265" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">first 5</text>
+<text x="384" y="404" font-size="11.5" font-weight="700" fill="#0b4a3a">Both pages add the same engine parts:</text>
+<rect x="384" y="414" width="304" height="24" rx="6" fill="#ffffff" stroke="#2f9e6c" stroke-width="0.9"/><text x="392" y="430" font-size="11" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">pushed: live clearance rules (up to 3)</text>
+<rect x="384" y="444" width="304" height="24" rx="6" fill="#ffffff" stroke="#2f9e6c" stroke-width="0.9"/><text x="392" y="460" font-size="11" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">teasers: live combo rules (up to 2)</text>
+<text x="384" y="572" font-size="13" font-weight="700" fill="#2f9e6c">source: "popular"</text>
+<text x="384" y="589" font-size="11.5" fill="#0b4a3a">No Bedrock call, no customer data sent</text>
+</svg>

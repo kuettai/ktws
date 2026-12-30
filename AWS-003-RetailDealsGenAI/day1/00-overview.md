@@ -7,6 +7,12 @@
 - See the parts you will build, and where the model is and is not used.
 - Know the one rule of this workshop: **the model suggests, code decides, a person approves.**
 
+## Architecture
+
+![Architecture of the deals API on AWS (RdgDealsStack). 1: the customer app (Cognito group members) and the manager console (group managers) sign in to a Cognito user pool with no self sign-up. 2: they POST with the ID token to an API Gateway HTTP API that checks the JWT on all 8 routes and throttles at 10 requests per second, burst 20. 3: one Lambda (Python 3.13, arm64, 512 MB, at most 5 at once, synthetic data bundled, logs kept 2 weeks) runs the app. 4: it reads and saves rules in a DynamoDB rules table. 5: it takes one daily cap use with a conditional ADD in a DynamoDB uses table. 6: it calls Amazon Bedrock Converse with InvokeModel only. Only /home (ranks 12 candidates) and /manager/chat (5 tools, drafts only) use the model; checkout, nearby and rule approval are plain code](../img/arch-overview.svg)
+
+*What M07 deploys, and which route uses the model (dark chips). Locally the same app runs on 127.0.0.1:8770 with no sign-in.*
+
 ## The story
 
 Sunbird Mart is a fictional convenience-store chain. Customers buy coffee in the morning, a sandwich at lunch, drinks and snacks in the evening. Most pay at the till without the app. When they use the app, the chain knows who they are and can make offers that fit.

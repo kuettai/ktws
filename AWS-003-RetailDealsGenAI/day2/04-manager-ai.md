@@ -5,6 +5,10 @@
 - Keep every number in tools, every limit in a validator, and going live in a person's hands.
 - Test the agent with scripted model replies, including a model that misbehaves.
 
+![Data flow, manager AI, from a real run at store S01 with Amazon Nova Lite. AI drafts: 1, the manager says the storeroom is full of snacks; 2, the Bedrock Converse loop (5 tool specs, at most 8 tool calls) asks tools for every number; 3, tools give K037 with 120 on hand, room for 60, price 2.32, max 40% off, and save_draft_rule goes to the validator; 4, the validator refuses cap 100 (V3), the retry with cap 80 per day at 25% off is stored as draft r-S01-002. A person decides: 5, the draft gives no deal yet; 6, the manager approves, as a person, not the AI; 7, the validator runs again; 8, the active rule applies at checkout, with the validator and the daily cap on every cart. Approving twice returns 409](../img/flow-2-manager-ai.svg)
+
+*The real M04 run: the AI drafts with tool numbers, the validator refuses a bad cap, and only the manager makes the rule live.*
+
 ## Three controls, three questions
 
 | Control | Question | Where | Decided by |
