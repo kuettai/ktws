@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">AWS-006 test rig: one instance, five EBS volumes, metrics and prices read from the laptop</title>
+  <desc id="d">A laptop with AWS CLI runs the scripts. It reaches one c7g.12xlarge instance with no inbound ports through SSM Run Command and three VPC interface endpoints, plus an S3 gateway endpoint for dnf. On the instance, fio and ext4 write to five test volumes picked by NVMe serial: t1 gp3a 1000 GiB (bill), t2 500 GiB changed gp3 to gp3a under load, t3 gp3 and t3 gp3a 500 GiB (speed), t4 gp3a 500 GiB (snapshot). From the laptop the scripts call the EC2 API (create, attach, modify-volume, create-snapshot), read VolumeConsumedBytes from CloudWatch once an hour (the peak of the hour, what gp3a bills: 304.58, 116.88, 216.88 GiB in test 1), count snapshot blocks with the EBS direct API (32.05 GiB) and read list prices from the Price List API for cost-model.py.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="800" height="600" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" text-anchor="start" fill="#0f3d30">Test rig: one instance, five fresh volumes, us-east-1a</text>
+<rect x="16" y="48" width="172" height="476" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="30" y="70" font-size="14" font-weight="700" text-anchor="start" fill="#0b4a3a">Your laptop</text>
+<ellipse cx="64" cy="144.07999999999998" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="32,104.0 60,118 60,142.07999999999998 32,128.07999999999998" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="60,118 88,104.0 88,128.07999999999998 60,142.07999999999998" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="60,90 88,104.0 60,118 32,104.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M63 123L85 113.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M63 129L85 119.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M63 135L85 125.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="60" y="108.0" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="28" y="160" font-size="13" font-weight="700" text-anchor="start" fill="#0f3d30">AWS CLI v2</text>
+<text x="28" y="176.5" font-size="11" text-anchor="start" fill="#0b4a3a">2.43.7, jq</text>
+<text x="28" y="214" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">scripts/</text>
+<text x="36" y="234" font-size="11" text-anchor="start" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">setup.sh</text>
+<text x="36" y="251" font-size="11" text-anchor="start" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">ssm-run.sh</text>
+<text x="36" y="268" font-size="11" text-anchor="start" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">t2-modify.sh</text>
+<text x="36" y="285" font-size="11" text-anchor="start" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">snap-blocks.sh</text>
+<text x="36" y="302" font-size="11" text-anchor="start" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">consumed-bytes.sh</text>
+<text x="36" y="319" font-size="11" text-anchor="start" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">cost-model.py</text>
+<text x="36" y="336" font-size="11" text-anchor="start" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">teardown.sh</text>
+<text x="28" y="380" font-size="11" text-anchor="start" fill="#0b4a3a">No inbound ports.</text>
+<text x="28" y="395" font-size="11" text-anchor="start" fill="#0b4a3a">All tagged</text>
+<text x="28" y="410" font-size="10" text-anchor="start" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">Project=ktws-live-aws006</text>
+<rect x="204" y="48" width="376" height="476" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="218" y="70" font-size="14" font-weight="700" text-anchor="start" fill="#0b4a3a">Default VPC, us-east-1a</text>
+<ellipse cx="254" cy="138.07999999999998" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="222,98.0 250,112 250,136.07999999999998 222,122.07999999999998" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="250,112 278,98.0 278,122.07999999999998 250,136.07999999999998" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="250,84 278,98.0 250,112 222,98.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M253 117L275 107.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M253 123L275 113.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M253 129L275 119.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="250" y="102.0" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">⇄</text>
+<text x="290" y="98" font-size="13" font-weight="700" text-anchor="start" fill="#0f3d30">VPC endpoints</text>
+<text x="290" y="114.5" font-size="11" text-anchor="start" fill="#0b4a3a">ssm, ssmmessages, ec2messages</text>
+<text x="290" y="129.0" font-size="11" text-anchor="start" fill="#0b4a3a">+ s3 gateway (dnf install fio)</text>
+<path d="M188 104 L218 104" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="196" y="96" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c">443</text>
+<path d="M250 140 L250 186" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="258" y="168" font-size="10.5" font-weight="700" text-anchor="start" fill="#2f9e6c">SSM agent</text>
+<ellipse cx="254" cy="244.07999999999998" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="222,204.0 250,218 250,242.07999999999998 222,228.07999999999998" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="250,218 278,204.0 278,228.07999999999998 250,242.07999999999998" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="250,190 278,204.0 250,218 222,204.0" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M253 223L275 213.0" stroke="#8de8a6" stroke-width="0.5" opacity="0.7"/>
+<path d="M253 229L275 219.0" stroke="#8de8a6" stroke-width="0.5" opacity="0.7"/>
+<path d="M253 235L275 225.0" stroke="#8de8a6" stroke-width="0.5" opacity="0.7"/>
+<text x="250" y="208.0" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">▦</text>
+<text x="290" y="198" font-size="13" font-weight="700" text-anchor="start" fill="#0f3d30">EC2 c7g.12xlarge</text>
+<text x="290" y="214.5" font-size="11" text-anchor="start" fill="#0b4a3a">AL2023 arm64, kernel 6.18.65</text>
+<text x="290" y="229.0" font-size="11" text-anchor="start" fill="#0b4a3a">fio 3.32 = load generator</text>
+<text x="290" y="243.5" font-size="11" text-anchor="start" fill="#0b4a3a">EBS limit 60,000 IOPS, ~1,875 MB/s</text>
+<text x="290" y="258.0" font-size="11" text-anchor="start" fill="#0b4a3a">root: gp3 30 GiB</text>
+<path d="M250 252 L250 318" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M242 318H528" stroke="#2f9e6c" stroke-width="1.6" fill="none"/>
+<text x="258" y="296" font-size="10.5" font-weight="700" text-anchor="start" fill="#2f9e6c">fio raw / ext4, device found by NVMe serial = volume ID</text>
+<path d="M242 318 L242 346" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="246" cy="404.0" rx="24" ry="7.8" fill="#2f9e6c" opacity="0.18"/>
+<path d="M218 360V392A24 12.0 0 0 0 242 404.0V372.0A24 12.0 0 0 1 218 360z" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M242 372.0V404.0A24 12.0 0 0 0 266 392V360A24 12.0 0 0 1 242 372.0z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M218 370.6A24 12.0 0 0 0 266 370.6" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<path d="M218 381.1A24 12.0 0 0 0 266 381.1" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<ellipse cx="242" cy="360" rx="24" ry="12.0" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="242" y="364" font-size="10" font-weight="700" text-anchor="middle" fill="#fbf8f1" font-family="ui-monospace, Menlo, Consolas, monospace">t1</text>
+<text x="242" y="424" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">gp3a</text>
+<text x="242" y="438" font-size="10.5" text-anchor="middle" fill="#0b4a3a">1000 GiB</text>
+<text x="242" y="452" font-size="10.5" text-anchor="middle" fill="#0b4a3a">bill</text>
+<path d="M313 318 L313 346" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="317" cy="404.0" rx="24" ry="7.8" fill="#2f9e6c" opacity="0.18"/>
+<path d="M289 360V392A24 12.0 0 0 0 313 404.0V372.0A24 12.0 0 0 1 289 360z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M313 372.0V404.0A24 12.0 0 0 0 337 392V360A24 12.0 0 0 1 313 372.0z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M289 370.6A24 12.0 0 0 0 337 370.6" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M289 381.1A24 12.0 0 0 0 337 381.1" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="313" cy="360" rx="24" ry="12.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="313" y="364" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">t2</text>
+<text x="313" y="424" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">gp3 → gp3a</text>
+<text x="313" y="438" font-size="10.5" text-anchor="middle" fill="#0b4a3a">500 GiB</text>
+<text x="313" y="452" font-size="10.5" text-anchor="middle" fill="#0b4a3a">live change</text>
+<path d="M385 318 L385 346" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="389" cy="404.0" rx="24" ry="7.8" fill="#2f9e6c" opacity="0.18"/>
+<path d="M361 360V392A24 12.0 0 0 0 385 404.0V372.0A24 12.0 0 0 1 361 360z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M385 372.0V404.0A24 12.0 0 0 0 409 392V360A24 12.0 0 0 1 385 372.0z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M361 370.6A24 12.0 0 0 0 409 370.6" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M361 381.1A24 12.0 0 0 0 409 381.1" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="385" cy="360" rx="24" ry="12.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="385" y="364" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">t3</text>
+<text x="385" y="424" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">gp3</text>
+<text x="385" y="438" font-size="10.5" text-anchor="middle" fill="#0b4a3a">500 GiB</text>
+<text x="385" y="452" font-size="10.5" text-anchor="middle" fill="#0b4a3a">speed</text>
+<path d="M457 318 L457 346" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="461" cy="404.0" rx="24" ry="7.8" fill="#2f9e6c" opacity="0.18"/>
+<path d="M433 360V392A24 12.0 0 0 0 457 404.0V372.0A24 12.0 0 0 1 433 360z" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M457 372.0V404.0A24 12.0 0 0 0 481 392V360A24 12.0 0 0 1 457 372.0z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M433 370.6A24 12.0 0 0 0 481 370.6" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<path d="M433 381.1A24 12.0 0 0 0 481 381.1" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<ellipse cx="457" cy="360" rx="24" ry="12.0" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="457" y="364" font-size="10" font-weight="700" text-anchor="middle" fill="#fbf8f1" font-family="ui-monospace, Menlo, Consolas, monospace">t3</text>
+<text x="457" y="424" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">gp3a</text>
+<text x="457" y="438" font-size="10.5" text-anchor="middle" fill="#0b4a3a">500 GiB</text>
+<text x="457" y="452" font-size="10.5" text-anchor="middle" fill="#0b4a3a">speed</text>
+<path d="M528 318 L528 346" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="532" cy="404.0" rx="24" ry="7.8" fill="#2f9e6c" opacity="0.18"/>
+<path d="M504 360V392A24 12.0 0 0 0 528 404.0V372.0A24 12.0 0 0 1 504 360z" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M528 372.0V404.0A24 12.0 0 0 0 552 392V360A24 12.0 0 0 1 528 372.0z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M504 370.6A24 12.0 0 0 0 552 370.6" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<path d="M504 381.1A24 12.0 0 0 0 552 381.1" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<ellipse cx="528" cy="360" rx="24" ry="12.0" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="528" y="364" font-size="10" font-weight="700" text-anchor="middle" fill="#fbf8f1" font-family="ui-monospace, Menlo, Consolas, monospace">t4</text>
+<text x="528" y="424" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">gp3a</text>
+<text x="528" y="438" font-size="10.5" text-anchor="middle" fill="#0b4a3a">500 GiB</text>
+<text x="528" y="452" font-size="10.5" text-anchor="middle" fill="#0b4a3a">snapshot</text>
+<text x="392" y="480" font-size="10.5" text-anchor="middle" fill="#0b4a3a">16,000 IOPS, 1,000 MiB/s each; t4: 3,000 IOPS, 125 MiB/s</text>
+<text x="392" y="498" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c">dark = gp3a (billed on data stored)</text>
+<rect x="596" y="48" width="188" height="476" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="610" y="70" font-size="14" font-weight="700" text-anchor="start" fill="#0b4a3a">AWS APIs</text>
+<ellipse cx="640" cy="142.07999999999998" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="608,102.0 636,116 636,140.07999999999998 608,126.07999999999998" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,116 664,102.0 664,126.07999999999998 636,140.07999999999998" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,88 664,102.0 636,116 608,102.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M639 121L661 111.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 127L661 117.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 133L661 123.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="636" y="106.0" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">⚙</text>
+<text x="674" y="100" font-size="13" font-weight="700" text-anchor="start" fill="#0f3d30">EC2 API</text>
+<text x="674" y="116.5" font-size="11" text-anchor="start" fill="#0b4a3a">create, attach,</text>
+<text x="674" y="131.0" font-size="11" text-anchor="start" fill="#0b4a3a">modify-volume,</text>
+<text x="674" y="145.5" font-size="11" text-anchor="start" fill="#0b4a3a">create-snapshot</text>
+<ellipse cx="640" cy="244.07999999999998" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="608,204.0 636,218 636,242.07999999999998 608,228.07999999999998" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,218 664,204.0 664,228.07999999999998 636,242.07999999999998" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,190 664,204.0 636,218 608,204.0" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M639 223L661 213.0" stroke="#8de8a6" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 229L661 219.0" stroke="#8de8a6" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 235L661 225.0" stroke="#8de8a6" stroke-width="0.5" opacity="0.7"/>
+<text x="636" y="208.0" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">~</text>
+<text x="674" y="200" font-size="13" font-weight="700" text-anchor="start" fill="#0f3d30">CloudWatch</text>
+<text x="674" y="216.5" font-size="11" text-anchor="start" fill="#0b4a3a">VolumeConsumed-</text>
+<text x="674" y="231.0" font-size="11" text-anchor="start" fill="#0b4a3a">Bytes, hourly peak</text>
+<text x="674" y="245.5" font-size="11" text-anchor="start" fill="#0b4a3a">= what gp3a bills</text>
+<ellipse cx="640" cy="336.0" rx="20" ry="6.5" fill="#2f9e6c" opacity="0.18"/>
+<path d="M616 300V326A20 10.0 0 0 0 636 336.0V310.0A20 10.0 0 0 1 616 300z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M636 310.0V336.0A20 10.0 0 0 0 656 326V300A20 10.0 0 0 1 636 310.0z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M616 308.6A20 10.0 0 0 0 656 308.6" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M616 317.2A20 10.0 0 0 0 656 317.2" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="636" cy="300" rx="20" ry="10.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="674" y="304" font-size="13" font-weight="700" text-anchor="start" fill="#0f3d30">EBS snapshot</text>
+<text x="674" y="320.5" font-size="11" text-anchor="start" fill="#0b4a3a">direct API:</text>
+<text x="674" y="335.0" font-size="11" text-anchor="start" fill="#0b4a3a">ListSnapshotBlocks</text>
+<ellipse cx="640" cy="446.08" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="608,406.0 636,420 636,444.08 608,430.08" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,420 664,406.0 664,430.08 636,444.08" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,392 664,406.0 636,420 608,406.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M639 425L661 415.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 431L661 421.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M639 437L661 427.0" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="636" y="410.0" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">$</text>
+<text x="674" y="404" font-size="13" font-weight="700" text-anchor="start" fill="#0f3d30">Price List API</text>
+<text x="674" y="420.5" font-size="11" text-anchor="start" fill="#0b4a3a">us-east-1 list</text>
+<text x="674" y="435.0" font-size="11" text-anchor="start" fill="#0b4a3a">prices → cost-model</text>
+<path d="M552 372 L566 372 L566 240 L600 240" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="562" y="270" font-size="10" font-weight="700" text-anchor="end" fill="#2f9e6c">metric</text>
+<path d="M552 386 L580 386 L580 330 L610 330" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="584" y="352" font-size="10" font-weight="700" text-anchor="start" fill="#2f9e6c">snap</text>
+<path d="M102 524 L102 556 L690 556 L690 528" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="396" y="548" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c">laptop calls the APIs: modify-volume, get-metric-statistics, list-snapshot-blocks, get-products</text>
+<text x="396" y="584" font-size="11" text-anchor="middle" fill="#0b4a3a">Test 1 bill (VolumeConsumedBytes): 304.58 → 116.88 → 216.88 GiB. Snapshot of t4: 32.05 GiB.</text>
+</svg>

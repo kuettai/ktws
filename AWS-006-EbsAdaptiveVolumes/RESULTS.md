@@ -28,6 +28,10 @@ gp3a, 1000 GiB, 16,000 IOPS, 1,000 MiB/s, ext4. `VolumeConsumedBytes` is what gp
 
 ## 2. Live change gp3 to gp3a, under load
 
+![Data flow, test 2. 1: on the instance, fio runs a steady load on the raw t2 device, 4 KiB random, 2,800 reads and 1,200 writes a second, queue depth 16. 2: from the laptop, t2-modify.sh calls modify-volume and polls the state every 10 s: gp3 to gp3a 40 min 54 s, back to gp3 5 min 8 s, gp3 to gp3a again 40 min 47 s. 3: one detach and reattach turns TRIM on, TrimState enabled, DISC-MAX 2T. 0 I/O errors; read p99 571 µs before, 642, 668 and 739 µs during the changes](img/flow-2-live-change.svg)
+
+*fio loads the volume from the instance while the laptop changes its type through the EC2 API.*
+
 500 GiB, 16,000 IOPS, 1,000 MiB/s, 64 GiB written. A fixed load ran the whole time: 4 KiB random,
 2,800 reads + 1,200 writes a second, queue depth 16, on the raw device.
 
@@ -84,6 +88,10 @@ order. Each cell is round 1 / round 2. Latency is completion latency in µs.
 - At QD 1 the latency is the real per-I/O cost: about 0.55 ms read, 0.86 ms write, on both.
 
 ## 4. Snapshot of gp3a, restore to gp3a and gp3
+
+![Data flow, test 4. 1: t4-prep.sh writes 5 x 10 GiB on ext4 on the t4 gp3a volume, deletes 2 and runs fstrim: 30.00 GiB files, 32.05 GiB stored. 2: create-snapshot takes 15 min 16 s; the snapshot is 32.05 GiB, 65,631 blocks of 512 KiB. 3: it is restored to a gp3a and a gp3 volume, both 3,000 IOPS and 125 MiB/s; the restored gp3a starts at 32.05 GiB. 4: t4-verify.sh on the same instance reads the files, first read about 31 MiB/s on gp3a and 29 MiB/s on gp3, second read 125 MiB/s, all checksums match](img/flow-4-snapshot.svg)
+
+*Source volume to snapshot to two restored volumes, read back on the same instance.*
 
 gp3a, 500 GiB, 3,000 IOPS, 125 MiB/s. ext4, 5 x 10 GiB written, 2 deleted, `fstrim`. 30 GiB of files left.
 

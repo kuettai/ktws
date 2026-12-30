@@ -11,6 +11,12 @@ MB/s you provision, because gp3a has no free baseline. You can change gp3 to gp3
 
 We asked five questions and tested each one live in us-east-1 on 30 December 2026.
 
+## Architecture
+
+![Test rig in us-east-1a. A laptop with AWS CLI 2.43.7 runs the scripts and reaches one c7g.12xlarge (Amazon Linux 2023 arm64, no inbound ports) through SSM Run Command and VPC endpoints for ssm, ssmmessages and ec2messages, plus an S3 gateway endpoint for dnf. On the instance, fio and ext4 write to five fresh test volumes picked by NVMe serial: t1 gp3a 1000 GiB for the bill, t2 500 GiB changed live from gp3 to gp3a, t3 gp3 and t3 gp3a 500 GiB for speed, t4 gp3a 500 GiB for the snapshot. From the laptop the scripts call the EC2 API (create, attach, modify-volume, create-snapshot), read VolumeConsumedBytes from CloudWatch once an hour (what gp3a bills: 304.58, 116.88, 216.88 GiB in test 1), count snapshot blocks with the EBS direct API (32.05 GiB) and read list prices from the Price List API for cost-model.py](img/arch-overview.svg)
+
+*One instance and five fresh volumes; the bill is read from CloudWatch and the prices from the Price List API.*
+
 ## How gp3a works
 
 Each cube is 100 GiB of data. Steps 1 to 6 follow our test 1 volume (1000 GiB gp3a) through one
