@@ -76,6 +76,10 @@ The script does this. No discard at `mkfs` time, so both volumes start the same:
 | XFS | `mkfs.xfs -f -K` |
 
 `lazy_itable_init=0` makes ext4 write its inode tables now, not in the background later.
+
+Use a new blank volume for each run. Because `mkfs` sends no discard, data from an earlier run stays
+in the blocks and lands in snapshot A. In our re-run, a 10 GiB test on a reused volume gave a
+43.6 GiB snapshot A. The GiB freed were still right (4.00 of 4), but the full sizes were not.
 Mount with `noatime`, plus `discard` for the online-discard test.
 
 ## S4. Fill the disk
