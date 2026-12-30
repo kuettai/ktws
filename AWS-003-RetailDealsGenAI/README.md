@@ -11,6 +11,12 @@ One idea runs through every module: **the model suggests, code decides, a person
 
 Start with [learning-plan.md](learning-plan.md), then [prereqs.md](prereqs.md).
 
+## Architecture
+
+![Architecture of the deals API on AWS (RdgDealsStack): the customer app and the manager console sign in to a Cognito user pool, call an API Gateway HTTP API that checks the JWT, and one Lambda runs the app. The Lambda reads and saves rules in DynamoDB, takes daily cap uses with a conditional write, and calls Amazon Bedrock Converse only for home page picks and the manager chat; checkout, nearby and rule approval are plain code](img/arch-overview.svg)
+
+*What you deploy in M07. Each module page has its own data-flow picture: [M03 picks](day1/03-picks-and-deals.md), [M04 manager AI](day2/04-manager-ai.md), [M07 deploy](day2/07-deploy-and-wrap-up.md).*
+
 ## The struggle without it
 
 Without customer profiles, a model to rank picks and a manager AI, a convenience-store app treats
