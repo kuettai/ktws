@@ -165,3 +165,24 @@ nav:
           - Overview: AWS-006-EbsAdaptiveVolumes/index.md
           - Results: AWS-006-EbsAdaptiveVolumes/RESULTS.md
           - Method: AWS-006-EbsAdaptiveVolumes/METHOD.md
+      - AWS-007 re:Invent 2026 data benchmarks:
+          - Overview: AWS-007-ReInvent2026DataBenchmarks/index.md
+          - Results: AWS-007-ReInvent2026DataBenchmarks/RESULTS.md
+          - Method: AWS-007-ReInvent2026DataBenchmarks/METHOD.md
+          - Cleanup: AWS-007-ReInvent2026DataBenchmarks/CLEANUP.md
+      - AWS-008 EBS multi-AZ volumes:
+          - Overview: AWS-008-EbsMultiAzVolumes/index.md
+          - Results: AWS-008-EbsMultiAzVolumes/RESULTS.md
+          - Method: AWS-008-EbsMultiAzVolumes/METHOD.md
+          - Cleanup: AWS-008-EbsMultiAzVolumes/CLEANUP.md
+      - AWS-009 Aurora PG branching:
+          - Overview: AWS-009-AuroraPgBranching/index.md
+          - Results: AWS-009-AuroraPgBranching/RESULTS.md
+          - Method: AWS-009-AuroraPgBranching/METHOD.md
+          - Rerun: AWS-009-AuroraPgBranching/RERUN.md
+          - Cleanup: AWS-009-AuroraPgBranching/CLEANUP.md
+      - AWS-011 Greenlight deal guard:
+          - Overview: AWS-011-GreenlightDealGuard/index.md
+          - Results: AWS-011-GreenlightDealGuard/RESULTS.md
+          - Method: AWS-011-GreenlightDealGuard/METHOD.md
+          - Cleanup: AWS-011-GreenlightDealGuard/CLEANUP.md
