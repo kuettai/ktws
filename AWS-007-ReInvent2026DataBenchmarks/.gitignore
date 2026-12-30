@@ -1,0 +1,8 @@
+# Made by the scripts when you rerun them
+scripts/.work/
+scripts/*/state.env
+scripts/*/state.env.timings
+scripts/*/results.csv
+scripts/*/setup_steps.csv
+scripts/4-athena-duckdb/raw.csv
+scripts/4-athena-duckdb/summary.csv
