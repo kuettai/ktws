@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" width="680" height="270" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">PostgreSQL: snapshot size at each step (GiB), TRIM on vs off</title>
+  <desc id="d">Load 500 GiB: 1,164.8 vs 1,164.9, same. DELETE 40% plus VACUUM: 1,406.8 vs 1,407.1, same. Archive cleanup, table rewrite and DROP old: 684.5 vs 1,512.4, 55% smaller. Chain after deleting two old snapshots: 922.8 vs 1,749.5, 47% smaller. Chain at the end: 1,571.5 vs 2,393.0, 34% smaller.</desc>
+  <rect width="680" height="270" rx="8" fill="#ffffff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#0f3d30">PostgreSQL: size at each step (GiB)</text>
+  <rect x="400" y="16" width="14" height="14" rx="2" fill="#2f9e6c"/>
+  <text x="420" y="28" fill="#0f3d30">TRIM on</text>
+  <rect x="490" y="16" width="14" height="14" rx="2" fill="#8de8a6"/>
+  <text x="510" y="28" fill="#0f3d30">TRIM off</text>
+  <!-- scale: 2,393 GiB = 300 px, bars start at x=240; row top = 56 + 40*i -->
+  <g fill="#0f3d30">
+    <text x="20" y="74">Load 500 GiB</text>
+    <text x="20" y="114">DELETE 40% + VACUUM</text>
+    <text x="20" y="154">Rewrite + DROP old</text>
+    <text x="20" y="194">Chain, 2 old snaps deleted</text>
+    <text x="20" y="234">Chain at the end</text>
+  </g>
+  <g fill="#2f9e6c">
+    <rect x="240" y="56" width="146.0" height="13" rx="2"/>
+    <rect x="240" y="96" width="176.4" height="13" rx="2"/>
+    <rect x="240" y="136" width="85.8" height="13" rx="2"/>
+    <rect x="240" y="176" width="115.7" height="13" rx="2"/>
+    <rect x="240" y="216" width="197.0" height="13" rx="2"/>
+  </g>
+  <g fill="#8de8a6">
+    <rect x="240" y="71" width="146.0" height="13" rx="2"/>
+    <rect x="240" y="111" width="176.4" height="13" rx="2"/>
+    <rect x="240" y="151" width="189.6" height="13" rx="2"/>
+    <rect x="240" y="191" width="219.3" height="13" rx="2"/>
+    <rect x="240" y="231" width="300" height="13" rx="2"/>
+  </g>
+  <g fill="#0f3d30" font-size="11">
+    <text x="392" y="67">1,164.8</text>
+    <text x="392" y="82">1,164.9</text>
+    <text x="422" y="107">1,406.8</text>
+    <text x="422" y="122">1,407.1</text>
+    <text x="332" y="147">684.5</text>
+    <text x="436" y="162">1,512.4</text>
+    <text x="362" y="187">922.8</text>
+    <text x="465" y="202">1,749.5</text>
+    <text x="443" y="227">1,571.5</text>
+    <text x="546" y="242">2,393.0</text>
+  </g>
+  <g font-weight="bold" text-anchor="end">
+    <text x="660" y="76" fill="#2f9e6c">same</text>
+    <text x="660" y="116" fill="#2f9e6c">same</text>
+    <text x="660" y="156" fill="#0f3d30">-55%</text>
+    <text x="660" y="196" fill="#0f3d30">-47%</text>
+    <text x="660" y="236" fill="#0f3d30">-34%</text>
+  </g>
+  <text x="20" y="260" fill="#2f9e6c" font-size="11">First three rows: full snapshot size. Last two: snapshot chain. One 2 TB root volume (XFS) per arm.</text>
+</svg>

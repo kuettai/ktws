@@ -6,6 +6,38 @@ compresses. Sizes are GiB. Every test had two arms, the same in every way except
 
 How we measured: [METHOD.md](METHOD.md).
 
+## How TRIM works, step by step
+
+Each cube is one 512 KiB block of the volume. Each dark plate in a stack is one block a snapshot stores.
+
+![Step 1: ten blocks hold data, snapshot A stores ten plates](img/trim-step-1.svg)
+
+*1. EBS keeps a volume, and each snapshot, as 512 KiB blocks. We wrote about 500 GiB, then took snapshot A.*
+
+![Step 2: four blocks are deleted but still hold data, snapshot B still stores ten plates](img/trim-step-2.svg)
+
+*2. Linux marks the space free, but EBS is not told. With TRIM off, snapshot B still held 503 GiB.*
+
+![Step 3: fstrim runs and the four deleted blocks become empty](img/trim-step-3.svg)
+
+*3. Turn TRIM on for the volume and reattach it. Then `fstrim` or `mount -o discard` tells EBS which blocks are free.*
+
+![Step 4: the TRIM off stack keeps ten plates, the TRIM on stack has six](img/trim-step-4.svg)
+
+*4. The next snapshot leaves the trimmed blocks out. ext4: snapshot B held 303 GiB with TRIM, 503 GiB without.*
+
+![Step 5: a fully trimmed block is freed, a block with every other 64 KiB slice trimmed is stored again](img/trim-step-5.svg)
+
+*5. A block leaves the snapshot only if all of it was trimmed. Windows: deleting every other 64 KiB file freed 0 of 1.22 GiB.*
+
+![Step 6: on ext4 the deleted file covers whole blocks, on XFS with 8 writers it covers half blocks](img/trim-step-6.svg)
+
+*6. ext4 freed 200 of 200 GiB. Default XFS with 8 writers mixed files in 1 MiB pieces and freed 24.7.*
+
+![Step 7: on Windows all deleted blocks are empty right after the delete, the TRIM on stack is empty](img/trim-step-7.svg)
+
+*7. Windows NTFS sends TRIM when a file is deleted: 10.00 of 10 GiB freed, `-ReTrim` added 0.*
+
 ## 1. Delete 200 GiB, then snapshot
 
 Each arm wrote about 500 GiB, took snapshot A, deleted 200 GiB, trimmed (or not), and took snapshot B.
@@ -44,6 +76,10 @@ Each run had more steps after the delete (add files, overwrite, delete old snaps
 | XFS default + `fstrim`, 8 writers | 724.9 | 733.0 | 1% |
 | PostgreSQL (2 TB root volume, XFS) | 1,571.5 | 2,393.0 | 34% |
 
+![Snapshot chain at the end per setup, TRIM on vs off, with the share saved](img/chain-by-setup.svg)
+
+*The setups that freed all 200 GiB saved 30% on the chain; default XFS with 8 writers saved 1%.*
+
 ## 3. PostgreSQL steps
 
 One 2 TB root volume per arm, holding the OS, PostgreSQL, data, `pg_wal` and the WAL archive.
@@ -56,6 +92,10 @@ The load was 500 GiB of 8 KiB random rows.
 | Archive cleanup + table rewrite + `DROP` old | 684.5 | 1,512.4 | 55% smaller |
 | Chain after deleting two old snapshots | 922.8 | 1,749.5 | 47% smaller |
 | Chain at the end | 1,571.5 | 2,393.0 | 34% smaller |
+
+![PostgreSQL snapshot size at each step, TRIM on vs off](img/pg-steps.svg)
+
+*The two arms stay equal through `DELETE` and `VACUUM`, and split once a rewrite and `DROP` free whole files.*
 
 Plain `DELETE` and `VACUUM` keep the space inside the table files. Linux never sees it as free,
 so there is nothing to trim. A rewrite or `DROP` frees whole files, and TRIM then drops them.
@@ -70,6 +110,10 @@ Run after the first write and again after the 200 GiB delete.
 | 4 KiB random write | 16,000 IOPS | 16,000 IOPS |
 | 4 KiB random read | 16,000 IOPS | 16,000 IOPS |
 | 1 MiB sequential write | 1,006 MiB/s | 1,006 MiB/s |
+
+![fio speed, TRIM on vs off: equal bars at the provisioned limit](img/speed.svg)
+
+*TRIM on and off ran at the same speed: both hit the provisioned 16,000 IOPS and 1,000 MiB/s.*
 
 Both arms hit the provisioned limits. Caution on the read row: the script then did not write the
 test file in full first, so the first read test could read never-written space, which ext4 answers
@@ -141,6 +185,10 @@ Then `Optimize-Volume -ReTrim`, snapshot B2.
 | GiB freed in B1 (of 10 deleted) | **10.00** | 0.00 |
 | Extra freed by `-ReTrim` (B1 to B2) | 0.00 | 0.00 |
 
+![Windows, delete 10 GiB: snapshot size A, B1 and B2, TRIM on vs off](img/windows-big-files.svg)
+
+*With TRIM on, the delete alone took the snapshot from 10.05 to 0.05 GiB; `-ReTrim` changed nothing.*
+
 - The delete alone freed it all. NTFS sends TRIM when a file is deleted, so no `-ReTrim` was needed. We turned off the weekly Optimize Drives task (`ScheduledDefrag`) first, so it could not run in between.
 - `FullSnapshotSizeInBytes` matched the block count on every snapshot (B1 on: 56,623,104 bytes).
 
@@ -156,6 +204,10 @@ On the same volumes: 40,000 files of 64 KiB (2.44 GiB), snapshot C. Delete every
 | GiB freed in D (of 1.22 deleted) | **0.00** | 0.00 |
 | New data stored in D | **2.50** | 0.08 |
 | GiB freed by `-ReTrim` (D to E) | 0.00 | 0.00 |
+
+![Windows, delete every other 64 KiB file: GiB freed and new data stored, TRIM on vs off](img/windows-small-files.svg)
+
+*Scattered 64 KiB deletes freed nothing, and with TRIM on the next snapshot stored 2.50 GiB of new blocks instead of 0.08.*
 
 \* The TRIM-off volume still holds the 10 GiB of big files deleted earlier: without TRIM, EBS never learns they are gone.
 

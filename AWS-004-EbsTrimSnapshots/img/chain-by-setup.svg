@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Snapshot chain at the end (GiB), TRIM on vs off, per setup</title>
+  <desc id="d">XFS discard 473.0 vs 674.2, saved 30%. ext4 fstrim 474.2 vs 674.2, 30%. ext4 discard 474.2 vs 674.2, 30%. XFS aligned fstrim with 8 writers 503.6 vs 672.5, 25%. XFS default fstrim with 10 GiB files 603.1 vs 673.0, 10%. XFS default fstrim with 8 writers 724.9 vs 733.0, 1%.</desc>
+  <rect width="680" height="310" rx="8" fill="#ffffff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#0f3d30">Snapshot chain at the end (GiB)</text>
+  <rect x="400" y="16" width="14" height="14" rx="2" fill="#2f9e6c"/>
+  <text x="420" y="28" fill="#0f3d30">TRIM on</text>
+  <rect x="490" y="16" width="14" height="14" rx="2" fill="#8de8a6"/>
+  <text x="510" y="28" fill="#0f3d30">TRIM off</text>
+  <text x="660" y="28" text-anchor="end" fill="#0f3d30" font-weight="bold">Saved</text>
+  <!-- scale: 733 GiB = 300 px, bars start at x=240; row top = 56 + 40*i -->
+  <g fill="#0f3d30">
+    <text x="20" y="74">XFS + mount -o discard</text>
+    <text x="20" y="114">ext4 + fstrim</text>
+    <text x="20" y="154">ext4 + mount -o discard</text>
+    <text x="20" y="194">XFS aligned + fstrim, 8 writers</text>
+    <text x="20" y="234">XFS + fstrim, 10 GiB files</text>
+    <text x="20" y="274">XFS default + fstrim, 8 writers</text>
+  </g>
+  <g fill="#2f9e6c">
+    <rect x="240" y="56" width="193.6" height="13" rx="2"/>
+    <rect x="240" y="96" width="194.1" height="13" rx="2"/>
+    <rect x="240" y="136" width="194.1" height="13" rx="2"/>
+    <rect x="240" y="176" width="206.1" height="13" rx="2"/>
+    <rect x="240" y="216" width="246.8" height="13" rx="2"/>
+    <rect x="240" y="256" width="296.7" height="13" rx="2"/>
+  </g>
+  <g fill="#8de8a6">
+    <rect x="240" y="71" width="275.9" height="13" rx="2"/>
+    <rect x="240" y="111" width="275.9" height="13" rx="2"/>
+    <rect x="240" y="151" width="275.9" height="13" rx="2"/>
+    <rect x="240" y="191" width="275.2" height="13" rx="2"/>
+    <rect x="240" y="231" width="275.4" height="13" rx="2"/>
+    <rect x="240" y="271" width="300" height="13" rx="2"/>
+  </g>
+  <g fill="#0f3d30" font-size="11">
+    <text x="439" y="67">473.0</text>
+    <text x="522" y="82">674.2</text>
+    <text x="440" y="107">474.2</text>
+    <text x="522" y="122">674.2</text>
+    <text x="440" y="147">474.2</text>
+    <text x="522" y="162">674.2</text>
+    <text x="452" y="187">503.6</text>
+    <text x="521" y="202">672.5</text>
+    <text x="493" y="227">603.1</text>
+    <text x="521" y="242">673.0</text>
+    <text x="543" y="267">724.9</text>
+    <text x="546" y="282">733.0</text>
+  </g>
+  <g font-weight="bold" text-anchor="end">
+    <text x="660" y="76" fill="#0f3d30">30%</text>
+    <text x="660" y="116" fill="#0f3d30">30%</text>
+    <text x="660" y="156" fill="#0f3d30">30%</text>
+    <text x="660" y="196" fill="#0f3d30">25%</text>
+    <text x="660" y="236" fill="#0f3d30">10%</text>
+    <text x="660" y="276" fill="#0f3d30">1%</text>
+  </g>
+  <text x="20" y="300" fill="#2f9e6c" font-size="11">Raw 1 TB volumes, about 500 GiB written. Unique blocks across all snapshots still kept.</text>
+</svg>
