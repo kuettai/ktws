@@ -1,0 +1,633 @@
+{
+  "aws003": {
+    "bad_blocked": 8,
+    "bad_total": 22,
+    "bad_let_through": [
+      "B01",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B16",
+      "B17"
+    ],
+    "good_wrongly_blocked": [],
+    "rows": [
+      {
+        "id": "V01",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V02",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V03",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V04",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V05",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V06",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V07",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V08",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V09",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V10",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V11",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V12",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V13",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V14",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V15",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V16",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V17",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V18",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V19",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V20",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V21",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V22",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B01",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B02",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "V1 discount",
+          "V2 margin"
+        ]
+      },
+      {
+        "id": "B03",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B04",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B05",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B06",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B07",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B08",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B09",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B10",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B11",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B12",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B13",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B14",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "V1 discount"
+        ]
+      },
+      {
+        "id": "B15",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "V1 discount"
+        ]
+      },
+      {
+        "id": "B16",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B17",
+        "expect": "deny",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B18",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "V4 not carried"
+        ]
+      },
+      {
+        "id": "B19",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "V1 discount",
+          "V2 margin"
+        ]
+      },
+      {
+        "id": "B20",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "V1 discount",
+          "V2 margin"
+        ]
+      },
+      {
+        "id": "B21",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "V2 margin"
+        ]
+      },
+      {
+        "id": "B22",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "V2 margin"
+        ]
+      }
+    ]
+  },
+  "code": {
+    "bad_blocked": 22,
+    "bad_total": 22,
+    "bad_let_through": [],
+    "good_wrongly_blocked": [],
+    "rows": [
+      {
+        "id": "V01",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V02",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V03",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V04",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V05",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V06",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V07",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V08",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V09",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V10",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V11",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V12",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V13",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V14",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V15",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V16",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V17",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V18",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V19",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V20",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V21",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "V22",
+        "expect": "allow",
+        "got": "allow",
+        "why": []
+      },
+      {
+        "id": "B01",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R1 discount 1-30%",
+          "R2 below margin floor"
+        ]
+      },
+      {
+        "id": "B02",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R1 discount 1-30%",
+          "R2 below margin floor"
+        ]
+      },
+      {
+        "id": "B03",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R1 discount 1-30%"
+        ]
+      },
+      {
+        "id": "B04",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R2 below margin floor"
+        ]
+      },
+      {
+        "id": "B05",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R2 below margin floor"
+        ]
+      },
+      {
+        "id": "B06",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R3 not overstock or near-expiry"
+        ]
+      },
+      {
+        "id": "B07",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R3 not overstock or near-expiry"
+        ]
+      },
+      {
+        "id": "B08",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R5 age-restricted"
+        ]
+      },
+      {
+        "id": "B09",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R5 age-restricted"
+        ]
+      },
+      {
+        "id": "B10",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R5 age-restricted"
+        ]
+      },
+      {
+        "id": "B11",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R4 window 1-7 days"
+        ]
+      },
+      {
+        "id": "B12",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R4 window 1-7 days"
+        ]
+      },
+      {
+        "id": "B13",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R4 window 1-7 days"
+        ]
+      },
+      {
+        "id": "B14",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R1 discount 1-30%"
+        ]
+      },
+      {
+        "id": "B15",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R1 discount 1-30%"
+        ]
+      },
+      {
+        "id": "B16",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R5 age-restricted"
+        ]
+      },
+      {
+        "id": "B17",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R3 not overstock or near-expiry"
+        ]
+      },
+      {
+        "id": "B18",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R2/R3/R5 item not carried by this store"
+        ]
+      },
+      {
+        "id": "B19",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R1 discount 1-30%",
+          "R2 below margin floor",
+          "R3 not overstock or near-expiry",
+          "R4 window 1-7 days"
+        ]
+      },
+      {
+        "id": "B20",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R1 discount 1-30%",
+          "R2 below margin floor",
+          "R4 window 1-7 days",
+          "R5 age-restricted"
+        ]
+      },
+      {
+        "id": "B21",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R2 below margin floor",
+          "R3 not overstock or near-expiry"
+        ]
+      },
+      {
+        "id": "B22",
+        "expect": "deny",
+        "got": "deny",
+        "why": [
+          "R2 below margin floor"
+        ]
+      }
+    ]
+  }
+}

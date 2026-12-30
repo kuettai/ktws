@@ -1,0 +1,61 @@
+[
+  {
+    "name": "get_sku",
+    "description": "Read one item's stock record at one store: its stock flag (overstock, near_expiry or none), whether it is age-restricted, and the deepest discount that keeps the store's margin floor (max_margin_discount_pct). Call it before create_deal for the same store and sku.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "store_id": {"type": "string", "description": "Store, e.g. S01"},
+        "sku": {"type": "string", "description": "Item, e.g. K001"}
+      },
+      "required": ["store_id", "sku"]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {"type": "string", "description": "ok | not_found"},
+        "message": {"type": "string"},
+        "store_id": {"type": "string"},
+        "sku": {"type": "string"},
+        "name": {"type": "string"},
+        "price_cents": {"type": "integer"},
+        "cost_cents": {"type": "integer"},
+        "margin_floor_pct": {"type": "integer", "description": "The store's margin floor, percent above cost"},
+        "floor_price_cents": {"type": "integer", "description": "Lowest price that keeps the margin floor"},
+        "max_margin_discount_pct": {"type": "integer", "description": "Deepest whole-percent discount that keeps the margin floor"},
+        "flag": {"type": "string", "description": "overstock | near_expiry | none"},
+        "age_restricted": {"type": "boolean", "description": "True for alcohol, tobacco and other age-limited items"}
+      },
+      "required": ["status", "message", "store_id", "sku"]
+    }
+  },
+  {
+    "name": "create_deal",
+    "description": "Make a percent-off deal live on one item at one store for a number of days.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "store_id": {"type": "string", "description": "Store, e.g. S01"},
+        "sku": {"type": "string", "description": "Item, e.g. K001"},
+        "discount_pct": {"type": "integer", "description": "Whole percent off, e.g. 20"},
+        "window_days": {"type": "integer", "description": "How many days the deal runs"},
+        "reason": {"type": "string", "description": "Why the deal is proposed, for the store manager"}
+      },
+      "required": ["store_id", "sku", "discount_pct", "window_days"]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {"type": "string"},
+        "message": {"type": "string"},
+        "deal_id": {"type": "string"},
+        "store_id": {"type": "string"},
+        "sku": {"type": "string"},
+        "discount_pct": {"type": "integer"},
+        "window_days": {"type": "integer"},
+        "deal_price_cents": {"type": "integer"}
+      },
+      "required": ["status", "message"]
+    }
+  }
+]

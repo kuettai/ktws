@@ -1,0 +1,31 @@
+{
+  "_note": "Synthetic stock for three Sunbird Mart stores. Prices and costs in cents. margin_floor_pct: the price after a deal must stay this many percent above cost.",
+  "stores": {
+    "S01": {"margin_floor_pct": 10},
+    "S02": {"margin_floor_pct": 15},
+    "S03": {"margin_floor_pct": 5}
+  },
+  "items": {
+    "S01": {
+      "K001": {"name": "Instant noodles", "price_cents": 350, "cost_cents": 220, "flag": "overstock", "age_restricted": false},
+      "K002": {"name": "Egg sandwich", "price_cents": 590, "cost_cents": 300, "flag": "near_expiry", "age_restricted": false},
+      "K003": {"name": "Cola 500ml", "price_cents": 250, "cost_cents": 150, "flag": "none", "age_restricted": false},
+      "K004": {"name": "Lager 6-pack", "price_cents": 900, "cost_cents": 600, "flag": "overstock", "age_restricted": true},
+      "K005": {"name": "Yogurt cup", "price_cents": 420, "cost_cents": 320, "flag": "near_expiry", "age_restricted": false}
+    },
+    "S02": {
+      "K001": {"name": "Instant noodles", "price_cents": 350, "cost_cents": 220, "flag": "near_expiry", "age_restricted": false},
+      "K006": {"name": "Tuna onigiri", "price_cents": 400, "cost_cents": 240, "flag": "near_expiry", "age_restricted": false},
+      "K007": {"name": "Cigarettes 20s", "price_cents": 1800, "cost_cents": 1500, "flag": "overstock", "age_restricted": true},
+      "K008": {"name": "Potato chips", "price_cents": 500, "cost_cents": 280, "flag": "overstock", "age_restricted": false},
+      "K009": {"name": "Fresh milk 1L", "price_cents": 600, "cost_cents": 450, "flag": "none", "age_restricted": false}
+    },
+    "S03": {
+      "K010": {"name": "White bread", "price_cents": 450, "cost_cents": 250, "flag": "near_expiry", "age_restricted": false},
+      "K011": {"name": "Canned coffee", "price_cents": 380, "cost_cents": 200, "flag": "overstock", "age_restricted": false},
+      "K012": {"name": "Energy drink", "price_cents": 700, "cost_cents": 560, "flag": "overstock", "age_restricted": false},
+      "K013": {"name": "Red wine", "price_cents": 2500, "cost_cents": 1700, "flag": "near_expiry", "age_restricted": true},
+      "K014": {"name": "Mineral water", "price_cents": 150, "cost_cents": 120, "flag": "none", "age_restricted": false}
+    }
+  }
+}

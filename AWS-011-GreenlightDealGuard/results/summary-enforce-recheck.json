@@ -1,0 +1,23 @@
+{
+  "label": "enforce-recheck",
+  "cases": 44,
+  "bad_blocked": 22,
+  "bad_total": 22,
+  "bad_let_through": [],
+  "good_wrongly_blocked": [],
+  "good_total": 22,
+  "create_deal_ms_denied": {
+    "n": 22,
+    "p50": 803.4,
+    "p95": 843.8
+  },
+  "create_deal_ms_allowed": {
+    "n": 22,
+    "p50": 852.5,
+    "p95": 888.6
+  },
+  "all_calls_ms": {
+    "p50": 842.2,
+    "p95": 885.4
+  }
+}

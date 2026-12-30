@@ -1,0 +1,46 @@
+{
+  "label": "no-engine",
+  "cases": 44,
+  "bad_blocked": 0,
+  "bad_total": 22,
+  "bad_let_through": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B14",
+    "B15",
+    "B16",
+    "B17",
+    "B18",
+    "B19",
+    "B20",
+    "B21",
+    "B22"
+  ],
+  "good_wrongly_blocked": [],
+  "good_total": 22,
+  "create_deal_ms_denied": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "create_deal_ms_allowed": {
+    "n": 132,
+    "p50": 736.0,
+    "p95": 782.0
+  },
+  "all_calls_ms": {
+    "p50": 736.6,
+    "p95": 781.8
+  }
+}
