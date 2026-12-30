@@ -1,0 +1,27 @@
+[project]
+name = "hcd-tiering"
+version = "0.1.0"
+description = "AWS-002 hot and cold data: mock provider, puller, tier move, reader views (reference)"
+requires-python = ">=3.12"
+dependencies = [
+    "pg8000>=1.31",
+    "boto3>=1.40",
+]
+
+[project.optional-dependencies]
+# The lake seed and schema changes use PyIceberg. Writing a day-partitioned table needs the
+# pyiceberg-core extra (docs/gotchas.md, gotcha 3).
+lake = ["pyiceberg[pyarrow,pyiceberg-core]>=0.10"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pyiceberg[pyarrow,pyiceberg-core,sql-sqlite]>=0.10",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
