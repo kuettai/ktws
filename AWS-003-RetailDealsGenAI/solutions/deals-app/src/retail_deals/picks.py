@@ -10,6 +10,7 @@ Home page = 5 picks + up to 3 pushed items (live clearance rules) + up to 2 lock
 """
 import json
 import re
+import sys
 from collections import Counter
 
 from . import engine
@@ -102,7 +103,10 @@ def home_page(world, rules, store_id, now, model, customer_id=None, usage=None):
         msg = json.dumps({"customer": {**for_model(profile), "time_now": band}, "CANDIDATES": listing})
         try:
             text = reply_text(model.converse([{"role": "user", "content": [{"text": msg}]}], SYSTEM))
-        except Exception:  # model down or throttled: the page still works
+        except Exception as e:  # model down, throttled or no access: the page still works
+            # Say why on stderr (no customer data), so a "fallback" page is not a mystery.
+            print(f"home page: model call failed, using candidate order ({type(e).__name__}: {e})",
+                  file=sys.stderr)
             text = ""
         picks, source = check_picks(text, cands)
     for p in picks:
