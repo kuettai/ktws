@@ -11,6 +11,12 @@ and how to repeat the runs in your own account.
 | 3 | [Aurora PostgreSQL integration with S3 Tables](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/) (preview) | Aurora export to S3 |
 | 4 | [Amazon Athena powered by DuckDB](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb) (preview) | Athena engine version 3 |
 
+## Architecture
+
+![Architecture of the four tests in us-east-1, old path on the top line and new launch on the bottom line. 1: a Lambda producer writes to an Iceberg table in a table bucket through Firehose (2,000 calls) or with PutRows (10 calls), and DuckDB counts the rows: queryable after 49.0 s vs 34.5 s. 2: a Lambda in a VPC reads S3 Files through mount targets at 49.0 MiB/s, or an AgentCore Runtime outside a VPC reads it through S3 Files Endpoints at 389 MiB/s; the file system sits over an S3 bucket. 3: Aurora PostgreSQL rows reach DuckDB as Parquet from an export task per refresh (visible after 829-866 s) or as an Iceberg table kept current by the S3 Tables integration (95-224 s). 4: run.sh sends TPC-H Q1-Q22 to Athena engine v3 (67.2 s at 10 GB) or Athena powered by DuckDB (45.9 s), both over the same Glue tables and Parquet in S3](img/arch-overview.svg)
+
+*What we built for each test: the old path on top, the new launch (dark blocks) below.*
+
 ## Status
 
 | Part | State |

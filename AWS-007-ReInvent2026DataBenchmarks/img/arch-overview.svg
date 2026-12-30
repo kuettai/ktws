@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 868" width="720" height="868" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Architecture: the four tests and how data moves</title>
+  <desc id="d">Four rows, one per test, all in us-east-1. Light blocks are the old path, dark blocks the new launch. 1: a Lambda producer writes to an Iceberg table in a table bucket either through Firehose or with PutRows; DuckDB counts the rows. 2: a Lambda in a VPC reads S3 Files through mount targets, or an AgentCore Runtime outside a VPC reads it through S3 Files Endpoints; the file system sits over an S3 bucket. 3: Aurora PostgreSQL rows reach DuckDB either as Parquet from an export task per refresh or as an Iceberg table kept current by the S3 Tables integration. 4: the same Glue tables over TPC-H Parquet in S3 are queried by Athena engine v3 or by Athena powered by DuckDB.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="868" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="15" font-weight="700" fill="#0f3d30">The four tests at a glance: old path (top line) vs new launch (bottom line)</text>
+<rect x="16" y="52" width="688" height="184" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="28" y="72" font-size="12.5" font-weight="700" fill="#2f9e6c">1  Stream rows into Iceberg</text>
+<ellipse cx="96" cy="164" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="70,133 92,144 92,162 70,151" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,144 114,133 114,151 92,162" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,122 114,133 92,144 70,133" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M95 147.6L111 139.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M95 152.1L111 144.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M95 156.6L111 148.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="92" y="137" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">λ</text>
+<text x="92" y="178" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Lambda producer</text>
+<ellipse cx="266" cy="124" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="240,93 262,104 262,122 240,111" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,104 284,93 284,111 262,122" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,82 284,93 262,104 240,93" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M265 107.6L281 99.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 112.1L281 104.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 116.6L281 108.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="262" y="97" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">»</text>
+<text x="262" y="138" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Firehose</text>
+<text x="262" y="151" font-size="10.5" text-anchor="middle" fill="#0b4a3a">buffer 0 s</text>
+<ellipse cx="266" cy="204" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="240,173 262,184 262,202 240,191" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,184 284,173 284,191 262,202" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,162 284,173 262,184 240,173" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M265 187.6L281 179.6" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 192.1L281 184.1" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 196.6L281 188.6" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="262" y="177" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">{}</text>
+<text x="262" y="218" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">PutRows</text>
+<text x="262" y="231" font-size="10.5" text-anchor="middle" fill="#0b4a3a">S3 Tables API</text>
+<ellipse cx="456" cy="156" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M432 130V154A20 10 0 0 0 452 164V140A20 10 0 0 1 432 130z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M452 140V164A20 10 0 0 0 472 154V130A20 10 0 0 1 452 140z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M432 137.9A20 10 0 0 0 472 137.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M432 145.8A20 10 0 0 0 472 145.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="452" cy="130" rx="20" ry="10" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="452" y="178" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Iceberg table</text>
+<text x="452" y="191" font-size="10.5" text-anchor="middle" fill="#0b4a3a">table bucket</text>
+<ellipse cx="632" cy="164" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="606,133 628,144 628,162 606,151" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="628,144 650,133 650,151 628,162" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="628,122 650,133 628,144 606,133" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M631 147.6L647 139.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M631 152.1L647 144.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M631 156.6L647 148.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="628" y="137" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="628" y="178" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">DuckDB</text>
+<text x="628" y="191" font-size="10.5" text-anchor="middle" fill="#0b4a3a">queryable 49.0 / 34.5 s</text>
+<path d="M124 144C178.0 144 178.0 104 232 104" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="178" y="96" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">2,000 calls</text>
+<path d="M124 144C178.0 144 178.0 184 232 184" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="178" y="200" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">10 calls</text>
+<path d="M294 104C358.0 104 358.0 144 422 144" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M294 184C358.0 184 358.0 144 422 144" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M484 144C541.0 144 541.0 144 598 144" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="16" y="246" width="688" height="184" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="28" y="266" font-size="12.5" font-weight="700" fill="#2f9e6c">2  Mount S3 Files</text>
+<ellipse cx="96" cy="318" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="70,287 92,298 92,316 70,305" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,298 114,287 114,305 92,316" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,276 114,287 92,298 70,287" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M95 301.6L111 293.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M95 306.1L111 298.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M95 310.6L111 302.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="92" y="291" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">λ</text>
+<text x="92" y="332" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Lambda in VPC</text>
+<text x="92" y="345" font-size="10.5" text-anchor="middle" fill="#0b4a3a">2048 MB</text>
+<ellipse cx="96" cy="398" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="70,367 92,378 92,396 70,385" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,378 114,367 114,385 92,396" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,356 114,367 92,378 70,367" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M95 381.6L111 373.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M95 386.1L111 378.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M95 390.6L111 382.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="92" y="371" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">AC</text>
+<text x="92" y="412" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">AgentCore</text>
+<text x="92" y="425" font-size="10.5" text-anchor="middle" fill="#0b4a3a">PUBLIC mode</text>
+<ellipse cx="266" cy="318" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="240,287 262,298 262,316 240,305" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,298 284,287 284,305 262,316" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,276 284,287 262,298 240,287" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M265 301.6L281 293.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 306.1L281 298.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 310.6L281 302.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="262" y="291" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">NFS</text>
+<text x="262" y="332" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Mount targets</text>
+<text x="262" y="345" font-size="10.5" text-anchor="middle" fill="#0b4a3a">2 AZs, NFS 2049</text>
+<ellipse cx="266" cy="398" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="240,367 262,378 262,396 240,385" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,378 284,367 284,385 262,396" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,356 284,367 262,378 240,367" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M265 381.6L281 373.6" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 386.1L281 378.1" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 390.6L281 382.6" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="262" y="371" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">443</text>
+<text x="262" y="412" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">S3 Files Endpoints</text>
+<text x="262" y="425" font-size="10.5" text-anchor="middle" fill="#0b4a3a">IAM role</text>
+<ellipse cx="456" cy="350" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M432 324V348A20 10 0 0 0 452 358V334A20 10 0 0 1 432 324z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M452 334V358A20 10 0 0 0 472 348V324A20 10 0 0 1 452 334z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M432 331.9A20 10 0 0 0 472 331.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M432 339.8A20 10 0 0 0 472 339.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="452" cy="324" rx="20" ry="10" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="452" y="372" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">S3 Files</text>
+<text x="452" y="385" font-size="10.5" text-anchor="middle" fill="#0b4a3a">file system</text>
+<ellipse cx="632" cy="350" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M608 324V348A20 10 0 0 0 628 358V334A20 10 0 0 1 608 324z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M628 334V358A20 10 0 0 0 648 348V324A20 10 0 0 1 628 334z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M608 331.9A20 10 0 0 0 648 331.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M608 339.8A20 10 0 0 0 648 339.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="628" cy="324" rx="20" ry="10" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="628" y="372" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">S3 bucket</text>
+<text x="628" y="385" font-size="10.5" text-anchor="middle" fill="#0b4a3a">versioned</text>
+<path d="M232 298C178.0 298 178.0 298 124 298" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="178" y="290" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">1 GiB: 49.0 MiB/s</text>
+<path d="M232 378C178.0 378 178.0 378 124 378" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="178" y="394" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">1 GiB: 389 MiB/s</text>
+<path d="M422 338C358.0 338 358.0 298 294 298" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M422 338C358.0 338 358.0 378 294 378" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M598 338C541.0 338 541.0 338 484 338" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="16" y="440" width="688" height="184" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="28" y="460" font-size="12.5" font-weight="700" fill="#2f9e6c">3  Aurora rows to the lake</text>
+<ellipse cx="96" cy="552" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="70,521 92,532 92,550 70,539" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,532 114,521 114,539 92,550" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,510 114,521 92,532 70,521" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M95 535.6L111 527.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M95 540.1L111 532.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M95 544.6L111 536.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="92" y="525" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">PG</text>
+<text x="92" y="566" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Aurora PostgreSQL</text>
+<text x="92" y="579" font-size="10.5" text-anchor="middle" fill="#0b4a3a">Serverless v2</text>
+<ellipse cx="266" cy="512" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="240,481 262,492 262,510 240,499" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,492 284,481 284,499 262,510" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,470 284,481 262,492 240,481" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M265 495.6L281 487.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 500.1L281 492.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 504.6L281 496.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="262" y="485" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">↻</text>
+<text x="262" y="526" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Export task</text>
+<text x="262" y="539" font-size="10.5" text-anchor="middle" fill="#0b4a3a">per refresh</text>
+<ellipse cx="266" cy="592" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="240,561 262,572 262,590 240,579" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,572 284,561 284,579 262,590" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,550 284,561 262,572 240,561" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M265 575.6L281 567.6" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 580.1L281 572.1" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 584.6L281 576.6" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="262" y="565" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">⇄</text>
+<text x="262" y="606" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">S3 Tables integration</text>
+<text x="262" y="619" font-size="10.5" text-anchor="middle" fill="#0b4a3a">preview</text>
+<ellipse cx="456" cy="504" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M432 478V502A20 10 0 0 0 452 512V488A20 10 0 0 1 432 478z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M452 488V512A20 10 0 0 0 472 502V478A20 10 0 0 1 452 488z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M432 485.9A20 10 0 0 0 472 485.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M432 493.8A20 10 0 0 0 472 493.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="452" cy="478" rx="20" ry="10" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="452" y="526" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Parquet in S3</text>
+<text x="452" y="539" font-size="10.5" text-anchor="middle" fill="#0b4a3a">KMS key</text>
+<ellipse cx="456" cy="584" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M432 558V582A20 10 0 0 0 452 592V568A20 10 0 0 1 432 558z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M452 568V592A20 10 0 0 0 472 582V558A20 10 0 0 1 452 568z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M432 565.9A20 10 0 0 0 472 565.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M432 573.8A20 10 0 0 0 472 573.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="452" cy="558" rx="20" ry="10" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="452" y="606" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Iceberg table</text>
+<text x="452" y="619" font-size="10.5" text-anchor="middle" fill="#0b4a3a">table bucket</text>
+<ellipse cx="632" cy="552" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="606,521 628,532 628,550 606,539" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="628,532 650,521 650,539 628,550" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="628,510 650,521 628,532 606,521" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M631 535.6L647 527.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M631 540.1L647 532.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M631 544.6L647 536.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="628" y="525" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="628" y="566" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">DuckDB</text>
+<text x="628" y="579" font-size="10.5" text-anchor="middle" fill="#0b4a3a">local</text>
+<path d="M124 532C178.0 532 178.0 492 232 492" fill="none" stroke="#2f9e6c" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<path d="M124 532C178.0 532 178.0 572 232 572" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M294 492C358.0 492 358.0 492 422 492" fill="none" stroke="#2f9e6c" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<path d="M294 572C358.0 572 358.0 572 422 572" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M484 492C541.0 492 541.0 532 598 532" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="541" y="484" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">visible 829-866 s</text>
+<path d="M484 572C541.0 572 541.0 532 598 532" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="541" y="588" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">visible 95-224 s</text>
+<rect x="16" y="634" width="688" height="184" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="28" y="654" font-size="12.5" font-weight="700" fill="#2f9e6c">4  SQL on Parquet</text>
+<ellipse cx="96" cy="746" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="70,715 92,726 92,744 70,733" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,726 114,715 114,733 92,744" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,704 114,715 92,726 70,715" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M95 729.6L111 721.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M95 734.1L111 726.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M95 738.6L111 730.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="92" y="719" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="92" y="760" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">run.sh</text>
+<text x="92" y="773" font-size="10.5" text-anchor="middle" fill="#0b4a3a">TPC-H Q1-Q22</text>
+<ellipse cx="266" cy="706" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="240,675 262,686 262,704 240,693" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,686 284,675 284,693 262,704" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,664 284,675 262,686 240,675" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M265 689.6L281 681.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 694.1L281 686.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 698.6L281 690.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="262" y="679" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">v3</text>
+<text x="262" y="720" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Athena engine v3</text>
+<text x="262" y="733" font-size="10.5" text-anchor="middle" fill="#0b4a3a">$ per TB</text>
+<ellipse cx="266" cy="786" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="240,755 262,766 262,784 240,773" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,766 284,755 284,773 262,784" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="262,744 284,755 262,766 240,755" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M265 769.6L281 761.6" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 774.1L281 766.1" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M265 778.6L281 770.6" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="262" y="759" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">DK</text>
+<text x="262" y="800" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Athena DuckDB</text>
+<text x="262" y="813" font-size="10.5" text-anchor="middle" fill="#0b4a3a">$ per DPU-hour</text>
+<ellipse cx="456" cy="746" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="430,715 452,726 452,744 430,733" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="452,726 474,715 474,733 452,744" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="452,704 474,715 452,726 430,715" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M455 729.6L471 721.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M455 734.1L471 726.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M455 738.6L471 730.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="452" y="719" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">▦</text>
+<text x="452" y="760" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Glue tables</text>
+<text x="452" y="773" font-size="10.5" text-anchor="middle" fill="#0b4a3a">same for both</text>
+<ellipse cx="632" cy="738" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M608 712V736A20 10 0 0 0 628 746V722A20 10 0 0 1 608 712z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M628 722V746A20 10 0 0 0 648 736V712A20 10 0 0 1 628 722z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M608 719.9A20 10 0 0 0 648 719.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M608 727.8A20 10 0 0 0 648 727.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="628" cy="712" rx="20" ry="10" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="628" y="760" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">TPC-H Parquet</text>
+<text x="628" y="773" font-size="10.5" text-anchor="middle" fill="#0b4a3a">S3, ZSTD</text>
+<path d="M124 726C178.0 726 178.0 686 232 686" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="178" y="678" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">10 GB: 67.2 s</text>
+<path d="M124 726C178.0 726 178.0 766 232 766" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="178" y="782" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">10 GB: 45.9 s</text>
+<path d="M294 686C358.0 686 358.0 726 422 726" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M294 766C358.0 766 358.0 726 422 726" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M484 726C541.0 726 541.0 726 598 726" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="20" y="854" font-size="11.5" fill="#0b4a3a">Light block: old path. Dark block: the new launch. Cylinder: data at rest. Dashed: started again per refresh.</text>
+</svg>

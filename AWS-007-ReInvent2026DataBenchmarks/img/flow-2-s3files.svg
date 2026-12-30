@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 552" width="720" height="552" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Test 2 data flow: S3 Files from a Lambda in a VPC vs from an AgentCore Runtime outside a VPC</title>
+  <desc id="d">Before: an invoke reaches a Lambda in the default VPC (cold call 3.8 s), which reads over NFS port 2049 through security groups and mount targets in 2 AZs from the S3 Files file system and access point, backed by a versioned S3 bucket with an S3 gateway endpoint; 1 GiB read 49.0 MiB/s. After: an invoke reaches an AgentCore Runtime in PUBLIC mode (cold call 7.3 s), which reads over HTTPS 443 with an IAM role through S3 Files Endpoints from the same file system; 1 GiB read 389 MiB/s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="552" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">2. Reading S3 Files from compute</text>
+<rect x="16" y="46" width="336" height="466" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="32" y="70" font-size="14" font-weight="700" fill="#0b4a3a">Before: inside a VPC</text>
+<ellipse cx="76" cy="150" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,110 72,124 72,148 44,134" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,124 100,110 100,134 72,148" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,96 100,110 72,124 44,110" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 128.8L97 117.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 134.8L97 123.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 140.8L97 129.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="114" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">λ</text>
+<text x="116" y="126" font-size="13" font-weight="700" fill="#0f3d30">Lambda in a VPC</text>
+<text x="116" y="141" font-size="11.5" fill="#0b4a3a">2048 MB, 2 subnets</text>
+<ellipse cx="76" cy="246" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,206 72,220 72,244 44,230" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,220 100,206 100,230 72,244" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,192 100,206 72,220 44,206" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 224.8L97 213.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 230.8L97 219.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 236.8L97 225.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="210" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">NFS</text>
+<text x="116" y="222" font-size="13" font-weight="700" fill="#0f3d30">Mount targets</text>
+<text x="116" y="237" font-size="11.5" fill="#0b4a3a">2 AZs + security groups</text>
+<ellipse cx="76" cy="332" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M48 300V330A24 12 0 0 0 72 342V312A24 12 0 0 1 48 300z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M72 312V342A24 12 0 0 0 96 330V300A24 12 0 0 1 72 312z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M48 309.9A24 12 0 0 0 96 309.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M48 319.8A24 12 0 0 0 96 319.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="72" cy="300" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="116" y="318" font-size="13" font-weight="700" fill="#0f3d30">S3 Files file system</text>
+<text x="116" y="333" font-size="11.5" fill="#0b4a3a">access point /agent</text>
+<ellipse cx="76" cy="428" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M48 396V426A24 12 0 0 0 72 438V408A24 12 0 0 1 48 396z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M72 408V438A24 12 0 0 0 96 426V396A24 12 0 0 1 72 408z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M48 405.9A24 12 0 0 0 96 405.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M48 415.8A24 12 0 0 0 96 415.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="72" cy="396" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="116" y="414" font-size="13" font-weight="700" fill="#0f3d30">S3 bucket</text>
+<text x="116" y="429" font-size="11.5" fill="#0b4a3a">versioned, synced</text>
+<path d="M72 156V188" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="171" r="8.5" fill="#0f3d30"/><text x="94" y="175" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="108" y="169" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">invoke</text>
+<text x="108" y="181" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">cold call 3.8 s</text>
+<path d="M72 252V284" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="267" r="8.5" fill="#0f3d30"/><text x="94" y="271" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="108" y="265" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">NFS 2049</text>
+<text x="108" y="277" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">1 GiB at 49.0 MiB/s</text>
+<path d="M72 348V380" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="363" r="8.5" fill="#0f3d30"/><text x="94" y="367" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="108" y="367" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">synced with bucket</text>
+<text x="32" y="472" font-size="13" font-weight="700" fill="#2f9e6c">Setup: 4 steps, 522 s</text>
+<text x="32" y="489" font-size="12" fill="#0b4a3a">5 network resources (SGs, mounts, endpoint)</text>
+<rect x="368" y="46" width="336" height="466" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="384" y="70" font-size="14" font-weight="700" fill="#2f9e6c">After: outside a VPC</text>
+<ellipse cx="428" cy="150" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,110 424,124 424,148 396,134" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,124 452,110 452,134 424,148" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,96 452,110 424,124 396,110" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 128.8L449 117.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 134.8L449 123.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 140.8L449 129.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="114" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">AC</text>
+<text x="468" y="126" font-size="13" font-weight="700" fill="#0f3d30">AgentCore Runtime</text>
+<text x="468" y="141" font-size="11.5" fill="#0b4a3a">PUBLIC, V2, /mnt/data</text>
+<ellipse cx="428" cy="246" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,206 424,220 424,244 396,230" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,220 452,206 452,230 424,244" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,192 452,206 424,220 396,206" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 224.8L449 213.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 230.8L449 219.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 236.8L449 225.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="210" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">443</text>
+<text x="468" y="222" font-size="13" font-weight="700" fill="#0f3d30">S3 Files Endpoints</text>
+<text x="468" y="237" font-size="11.5" fill="#0b4a3a">IAM role, no VPC</text>
+<ellipse cx="428" cy="332" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M400 300V330A24 12 0 0 0 424 342V312A24 12 0 0 1 400 300z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M424 312V342A24 12 0 0 0 448 330V300A24 12 0 0 1 424 312z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M400 309.9A24 12 0 0 0 448 309.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M400 319.8A24 12 0 0 0 448 319.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="424" cy="300" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="468" y="318" font-size="13" font-weight="700" fill="#0f3d30">S3 Files file system</text>
+<text x="468" y="333" font-size="11.5" fill="#0b4a3a">access point /agent</text>
+<ellipse cx="428" cy="428" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M400 396V426A24 12 0 0 0 424 438V408A24 12 0 0 1 400 396z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M424 408V438A24 12 0 0 0 448 426V396A24 12 0 0 1 424 408z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M400 405.9A24 12 0 0 0 448 405.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M400 415.8A24 12 0 0 0 448 415.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="424" cy="396" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="468" y="414" font-size="13" font-weight="700" fill="#0f3d30">S3 bucket</text>
+<text x="468" y="429" font-size="11.5" fill="#0b4a3a">versioned, synced</text>
+<path d="M424 156V188" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="171" r="8.5" fill="#0f3d30"/><text x="446" y="175" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="460" y="169" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">invoke</text>
+<text x="460" y="181" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">cold call 7.3 s</text>
+<path d="M424 252V284" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="267" r="8.5" fill="#0f3d30"/><text x="446" y="271" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="460" y="265" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">HTTPS 443</text>
+<text x="460" y="277" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">1 GiB at 389 MiB/s</text>
+<path d="M424 348V380" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="363" r="8.5" fill="#0f3d30"/><text x="446" y="367" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="460" y="367" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">synced with bucket</text>
+<text x="384" y="472" font-size="13" font-weight="700" fill="#2f9e6c">Setup: 2 steps, 230 s</text>
+<text x="384" y="489" font-size="12" fill="#0b4a3a">0 network resources, 1 IAM role</text>
+<text x="20" y="536" font-size="11.5" fill="#0b4a3a">Medians of 3. Small files: 147 vs 143 files/s. Machine sizes differ, so part of the read gap may be the machine.</text>
+</svg>

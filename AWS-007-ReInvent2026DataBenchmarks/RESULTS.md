@@ -24,6 +24,10 @@ the public TPC-H files (`s3://redshift-downloads/TPC-H/2.18/`) are in us-east-1.
 
 ## 1. S3 Tables `PutRows` vs Firehose to Iceberg
 
+![Data flow, test 1. Before: 1, a Lambda producer sends 1M rows to Firehose in 2,000 calls of 500 rows (send 16.7 s); 2, Firehose with a 0 s buffer writes them through the Glue s3tablescatalog into an Iceberg table in a table bucket; 3, local DuckDB counts all rows, queryable after 49.0 s, $0.0139 per million rows. After: 1, the Lambda sends 10 PutRows calls of 100,000 rows (send 1.5 s); 2, S3 Tables writes Parquet into the Iceberg table; 3, DuckDB counts all rows, queryable after 34.5 s, $0.0019 per million rows](img/flow-1-putrows.svg)
+
+*The path one row takes, old and new: `PutRows` removes the stream in the middle.*
+
 **Setup.** One table bucket, two identical Iceberg tables (8 columns, including a decimal and a
 `timestamptz`). One producer Lambda in us-east-1 (3008 MB) sends the same rows to both paths. Rows
 are made before the clock starts. Old path: Firehose Direct PUT, "Apache Iceberg Tables"
@@ -49,6 +53,10 @@ New path: `PutRows`, 100,000 rows per call, 10 threads.
 - **Caveats:** Firehose with a normal buffer (for example 60-300 s) is slower than measured here. `PutRows` is at-least-once and append-only ([PutRows](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows.html)). These 3 runs had no retries.
 
 ## 2. S3 Files: mount inside a VPC vs from outside a VPC
+
+![Data flow, test 2. Before: 1, an invoke reaches a Lambda in a VPC, cold call 3.8 s; 2, it reads over NFS 2049 through mount targets in 2 AZs, 1 GiB at 49.0 MiB/s; 3, the S3 Files file system is synced with a versioned S3 bucket; setup 4 steps, 522 s, 5 network resources. After: 1, an invoke reaches an AgentCore Runtime in PUBLIC mode, cold call 7.3 s; 2, it reads over HTTPS 443 with an IAM role through S3 Files Endpoints, 1 GiB at 389 MiB/s; 3, the same file system and bucket; setup 2 steps, 230 s, 0 network resources](img/flow-2-s3files.svg)
+
+*The path one read takes: mount targets in a VPC, or S3 Files Endpoints with an IAM role.*
 
 **Setup.** One S3 Files file system over a versioned bucket, one access point (`/agent`).
 Old path: Lambda (Python 3.13, 2048 MB) in the default VPC, 2 subnets, mount targets in 2 AZs, NFS
@@ -103,6 +111,10 @@ S3 Files had synced it:
 
 ## 3. Aurora PostgreSQL to S3 Tables integration (preview) vs export
 
+![Data flow, test 3. Before: 1, an export task is started from Aurora PostgreSQL for every refresh and waits about 11 minutes in a queue; 2, it writes Parquet files to an S3 prefix with a KMS key; 3, local DuckDB reads them with read_parquet and sees 1,000 new rows after 829-866 s. After: 1, the S3 Tables integration replicates public.*; 2, it drops customer_email and writes an Iceberg table in a table bucket; 3, DuckDB reads it over Iceberg REST and sees the rows after 95-224 s, median 216 s](img/flow-3-aurora.svg)
+
+*The path one inserted row takes: a new export every refresh, or one integration set up once.*
+
 **Setup.** Aurora PostgreSQL 18.6 Serverless v2 (0.5-4 ACU), table `benchdb.public.orders`,
 100,000 synthetic seed rows, reached only through the RDS Data API. The integration's data rules
 replicate `benchdb.public.*` and drop the `customer_email` column. Integration create to `active`
@@ -126,6 +138,10 @@ replicate `benchdb.public.*` and drop the `customer_email` column. Integration c
 - **Caveats:** preview service. Only 3 probes, and they vary from 95 to 224 s. DMS and Glue JDBC jobs were not built: the old path is export only. Export time is mostly queueing in `STARTING`, so it does not shrink with smaller tables ([Aurora + S3 Tables](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/s3tables-integration.html)).
 
 ## 4. Athena engine v3 vs Athena powered by DuckDB (preview)
+
+![Data flow, test 4. Both paths: 1, run.sh sends TPC-H Q1-Q22 one at a time, 2 rounds, to an Athena workgroup; 2, the workgroup looks up the same Glue tables; 3, it scans the same ZSTD Parquet files in S3. Engine v3 scans 9.90 / 104.58 GB at $5 per TB: 10 GB 67.2 s, $0.0451; 100 GB 119.5 s, $0.4756. DuckDB scans 9.86 / 85.71 GB at $0.35 per DPU-hour: 10 GB 45.9 s, $0.0021; 100 GB 123.6 s, $0.1636](img/flow-4-athena.svg)
+
+*The path one query takes: only the engine and its price model change.*
 
 **Setup.** TPC-H at scale 10 (10 GB) and scale 100 (100 GB) from
 `s3://redshift-downloads/TPC-H/2.18/`, converted to Parquet (ZSTD): 2.4 GB and 24.8 GB. The same

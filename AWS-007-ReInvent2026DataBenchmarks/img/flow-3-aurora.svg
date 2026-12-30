@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 552" width="720" height="552" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Test 3 data flow: Aurora export to S3 vs Aurora PostgreSQL integration with S3 Tables</title>
+  <desc id="d">Before: 1,000 rows are inserted into Aurora PostgreSQL Serverless v2 through the RDS Data API, an export task is started for each refresh and writes KMS-encrypted Parquet files to an S3 prefix, and local DuckDB reads them with read_parquet; visible after 829-866 s. After: the integration, set up once, replicates the rows into an Iceberg table in a table bucket and drops customer_email, and DuckDB reads it over Iceberg REST; visible after 95-224 s, median 216 s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="552" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">3. Copying Aurora rows to the lake</text>
+<rect x="16" y="46" width="336" height="466" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="32" y="70" font-size="14" font-weight="700" fill="#0b4a3a">Before: an export per refresh</text>
+<ellipse cx="76" cy="150" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,110 72,124 72,148 44,134" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,124 100,110 100,134 72,148" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,96 100,110 72,124 44,110" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 128.8L97 117.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 134.8L97 123.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 140.8L97 129.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="114" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">PG</text>
+<text x="116" y="126" font-size="13" font-weight="700" fill="#0f3d30">Aurora PostgreSQL</text>
+<text x="116" y="141" font-size="11.5" fill="#0b4a3a">Serverless v2, Data API</text>
+<ellipse cx="76" cy="246" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,206 72,220 72,244 44,230" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,220 100,206 100,230 72,244" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,192 100,206 72,220 44,206" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 224.8L97 213.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 230.8L97 219.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 236.8L97 225.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="210" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">↻</text>
+<text x="116" y="222" font-size="13" font-weight="700" fill="#0f3d30">Export task</text>
+<text x="116" y="237" font-size="11.5" fill="#0b4a3a">started every refresh</text>
+<ellipse cx="76" cy="332" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M48 300V330A24 12 0 0 0 72 342V312A24 12 0 0 1 48 300z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M72 312V342A24 12 0 0 0 96 330V300A24 12 0 0 1 72 312z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M48 309.9A24 12 0 0 0 96 309.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M48 319.8A24 12 0 0 0 96 319.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="72" cy="300" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="116" y="318" font-size="13" font-weight="700" fill="#0f3d30">Parquet files</text>
+<text x="116" y="333" font-size="11.5" fill="#0b4a3a">S3 prefix, KMS key</text>
+<ellipse cx="76" cy="438" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,398 72,412 72,436 44,422" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,412 100,398 100,422 72,436" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,384 100,398 72,412 44,398" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 416.8L97 405.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 422.8L97 411.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 428.8L97 417.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="402" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="116" y="414" font-size="13" font-weight="700" fill="#0f3d30">DuckDB (local)</text>
+<text x="116" y="429" font-size="11.5" fill="#0b4a3a">read_parquet</text>
+<path d="M72 156V188" fill="none" stroke="#2f9e6c" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<circle cx="94" cy="171" r="8.5" fill="#0f3d30"/><text x="94" y="175" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="108" y="169" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">start-export-task</text>
+<text x="108" y="181" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">queued ~11 min</text>
+<path d="M72 252V284" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="267" r="8.5" fill="#0f3d30"/><text x="94" y="271" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="108" y="271" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">writes Parquet</text>
+<path d="M72 348V380" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="363" r="8.5" fill="#0f3d30"/><text x="94" y="367" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="108" y="361" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">1,000 new rows</text>
+<text x="108" y="373" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">seen after 829-866 s</text>
+<text x="32" y="472" font-size="13" font-weight="700" fill="#2f9e6c">Insert to visible: 829-866 s</text>
+<text x="32" y="489" font-size="12" fill="#0b4a3a">5 parts + a Parquet-to-Iceberg step</text>
+<rect x="368" y="46" width="336" height="466" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="384" y="70" font-size="14" font-weight="700" fill="#2f9e6c">After: integration, set up once</text>
+<ellipse cx="428" cy="150" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,110 424,124 424,148 396,134" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,124 452,110 452,134 424,148" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,96 452,110 424,124 396,110" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 128.8L449 117.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 134.8L449 123.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 140.8L449 129.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="114" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">PG</text>
+<text x="468" y="126" font-size="13" font-weight="700" fill="#0f3d30">Aurora PostgreSQL</text>
+<text x="468" y="141" font-size="11.5" fill="#0b4a3a">Serverless v2, Data API</text>
+<ellipse cx="428" cy="246" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,206 424,220 424,244 396,230" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,220 452,206 452,230 424,244" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,192 452,206 424,220 396,206" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 224.8L449 213.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 230.8L449 219.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 236.8L449 225.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="210" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">⇄</text>
+<text x="468" y="222" font-size="13" font-weight="700" fill="#0f3d30">S3 Tables integration</text>
+<text x="468" y="237" font-size="11.5" fill="#0b4a3a">preview, logical repl.</text>
+<ellipse cx="428" cy="332" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M400 300V330A24 12 0 0 0 424 342V312A24 12 0 0 1 400 300z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M424 312V342A24 12 0 0 0 448 330V300A24 12 0 0 1 424 312z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M400 309.9A24 12 0 0 0 448 309.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M400 319.8A24 12 0 0 0 448 319.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="424" cy="300" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="468" y="318" font-size="13" font-weight="700" fill="#0f3d30">Iceberg table</text>
+<text x="468" y="333" font-size="11.5" fill="#0b4a3a">table bucket</text>
+<ellipse cx="428" cy="438" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,398 424,412 424,436 396,422" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,412 452,398 452,422 424,436" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,384 452,398 424,412 396,398" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 416.8L449 405.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 422.8L449 411.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 428.8L449 417.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="402" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="468" y="414" font-size="13" font-weight="700" fill="#0f3d30">DuckDB (local)</text>
+<text x="468" y="429" font-size="11.5" fill="#0b4a3a">Iceberg REST</text>
+<path d="M424 156V188" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="171" r="8.5" fill="#0f3d30"/><text x="446" y="175" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="460" y="175" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">replicates public.*</text>
+<path d="M424 252V284" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="267" r="8.5" fill="#0f3d30"/><text x="446" y="271" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="460" y="271" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">drops customer_email</text>
+<path d="M424 348V380" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="363" r="8.5" fill="#0f3d30"/><text x="446" y="367" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="460" y="361" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">1,000 new rows</text>
+<text x="460" y="373" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">seen after 95-224 s</text>
+<text x="384" y="472" font-size="13" font-weight="700" fill="#2f9e6c">Insert to visible: 95-224 s (median 216)</text>
+<text x="384" y="489" font-size="12" fill="#0b4a3a">3 parts set up once, 0 per refresh</text>
+<text x="20" y="536" font-size="11.5" fill="#0b4a3a">Each probe inserts 1,000 rows. 3 integration probes, 2 export probes.</text>
+</svg>

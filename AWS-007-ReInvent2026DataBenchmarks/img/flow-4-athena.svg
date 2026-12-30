@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 552" width="720" height="552" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Test 4 data flow: Athena engine v3 vs Athena powered by DuckDB on the same TPC-H Parquet tables</title>
+  <desc id="d">Both paths run TPC-H Q1-Q22 one at a time in their own Athena workgroup, look up the same Glue tables, and scan the same ZSTD Parquet files in S3 (2.4 GB at 10 GB scale, 24.8 GB at 100 GB). Engine v3 scanned 9.90 and 104.58 GB and, in round 2, took 67.2 s and $0.0451 at 10 GB and 119.5 s and $0.4756 at 100 GB. DuckDB scanned 9.86 and 85.71 GB and took 45.9 s and $0.0021 at 10 GB and 123.6 s and $0.1636 at 100 GB.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="552" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">4. Running SQL on Parquet in S3</text>
+<rect x="16" y="46" width="336" height="466" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="32" y="70" font-size="14" font-weight="700" fill="#0b4a3a">Before: Athena engine v3</text>
+<ellipse cx="76" cy="150" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,110 72,124 72,148 44,134" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,124 100,110 100,134 72,148" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,96 100,110 72,124 44,110" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 128.8L97 117.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 134.8L97 123.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 140.8L97 129.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="114" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="116" y="126" font-size="13" font-weight="700" fill="#0f3d30">run.sh</text>
+<text x="116" y="141" font-size="11.5" fill="#0b4a3a">Q1-Q22, one at a time</text>
+<ellipse cx="76" cy="246" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,206 72,220 72,244 44,230" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,220 100,206 100,230 72,244" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,192 100,206 72,220 44,206" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 224.8L97 213.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 230.8L97 219.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 236.8L97 225.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="210" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">v3</text>
+<text x="116" y="222" font-size="13" font-weight="700" fill="#0f3d30">Athena workgroup</text>
+<text x="116" y="237" font-size="11.5" fill="#0b4a3a">engine version 3</text>
+<ellipse cx="76" cy="342" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,302 72,316 72,340 44,326" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,316 100,302 100,326 72,340" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,288 100,302 72,316 44,302" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 320.8L97 309.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 326.8L97 315.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 332.8L97 321.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="306" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">▦</text>
+<text x="116" y="318" font-size="13" font-weight="700" fill="#0f3d30">Glue tables</text>
+<text x="116" y="333" font-size="11.5" fill="#0b4a3a">same for both</text>
+<ellipse cx="76" cy="428" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M48 396V426A24 12 0 0 0 72 438V408A24 12 0 0 1 48 396z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M72 408V438A24 12 0 0 0 96 426V396A24 12 0 0 1 72 408z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M48 405.9A24 12 0 0 0 96 405.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M48 415.8A24 12 0 0 0 96 415.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="72" cy="396" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="116" y="414" font-size="13" font-weight="700" fill="#0f3d30">TPC-H Parquet</text>
+<text x="116" y="429" font-size="11.5" fill="#0b4a3a">ZSTD, 2.4 / 24.8 GB</text>
+<path d="M72 156V188" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="171" r="8.5" fill="#0f3d30"/><text x="94" y="175" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="108" y="175" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">22 queries x 2 rounds</text>
+<path d="M72 252V284" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="267" r="8.5" fill="#0f3d30"/><text x="94" y="271" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="108" y="271" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">look up tables</text>
+<path d="M72 348V380" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="94" cy="363" r="8.5" fill="#0f3d30"/><text x="94" y="367" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="108" y="361" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">scan 9.90 / 104.58 GB</text>
+<text x="108" y="373" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">$5 per TB scanned</text>
+<text x="32" y="472" font-size="13" font-weight="700" fill="#2f9e6c">10 GB: 67.2 s, $0.0451</text>
+<text x="32" y="489" font-size="12" fill="#0b4a3a">100 GB: 119.5 s, $0.4756</text>
+<rect x="368" y="46" width="336" height="466" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="384" y="70" font-size="14" font-weight="700" fill="#2f9e6c">After: Athena powered by DuckDB</text>
+<ellipse cx="428" cy="150" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,110 424,124 424,148 396,134" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,124 452,110 452,134 424,148" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,96 452,110 424,124 396,110" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 128.8L449 117.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 134.8L449 123.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 140.8L449 129.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="114" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="468" y="126" font-size="13" font-weight="700" fill="#0f3d30">run.sh</text>
+<text x="468" y="141" font-size="11.5" fill="#0b4a3a">Q1-Q22, one at a time</text>
+<ellipse cx="428" cy="246" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,206 424,220 424,244 396,230" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,220 452,206 452,230 424,244" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,192 452,206 424,220 396,206" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 224.8L449 213.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 230.8L449 219.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 236.8L449 225.8" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="210" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">DK</text>
+<text x="468" y="222" font-size="13" font-weight="700" fill="#0f3d30">Athena workgroup</text>
+<text x="468" y="237" font-size="11.5" fill="#0b4a3a">DuckDB engine, preview</text>
+<ellipse cx="428" cy="342" rx="28" ry="9.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="396,302 424,316 424,340 396,326" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,316 452,302 452,326 424,340" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="424,288 452,302 424,316 396,302" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M427 320.8L449 309.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 326.8L449 315.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M427 332.8L449 321.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="424" y="306" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">▦</text>
+<text x="468" y="318" font-size="13" font-weight="700" fill="#0f3d30">Glue tables</text>
+<text x="468" y="333" font-size="11.5" fill="#0b4a3a">same for both</text>
+<ellipse cx="428" cy="428" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M400 396V426A24 12 0 0 0 424 438V408A24 12 0 0 1 400 396z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M424 408V438A24 12 0 0 0 448 426V396A24 12 0 0 1 424 408z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M400 405.9A24 12 0 0 0 448 405.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M400 415.8A24 12 0 0 0 448 415.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="424" cy="396" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="468" y="414" font-size="13" font-weight="700" fill="#0f3d30">TPC-H Parquet</text>
+<text x="468" y="429" font-size="11.5" fill="#0b4a3a">ZSTD, 2.4 / 24.8 GB</text>
+<path d="M424 156V188" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="171" r="8.5" fill="#0f3d30"/><text x="446" y="175" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="460" y="175" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">22 queries x 2 rounds</text>
+<path d="M424 252V284" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="267" r="8.5" fill="#0f3d30"/><text x="446" y="271" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="460" y="271" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">look up tables</text>
+<path d="M424 348V380" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="446" cy="363" r="8.5" fill="#0f3d30"/><text x="446" y="367" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="460" y="361" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">scan 9.86 / 85.71 GB</text>
+<text x="460" y="373" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">$0.35 per DPU-hour</text>
+<text x="384" y="472" font-size="13" font-weight="700" fill="#2f9e6c">10 GB: 45.9 s, $0.0021</text>
+<text x="384" y="489" font-size="12" fill="#0b4a3a">100 GB: 123.6 s, $0.1636</text>
+<text x="20" y="536" font-size="11.5" fill="#0b4a3a">Round 2 shown. Parquet only: Iceberg tables were not tested here.</text>
+</svg>
