@@ -1,0 +1,26 @@
+[project]
+name = "retail-deals"
+version = "0.1.0"
+description = "Sunbird Mart workshop: profiles, personalized picks, checkout deals, manager AI with approval, nearby deals, pilot results (synthetic data)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Only the real model (llm.BedrockModel) and the Lambda handler use it. Tests do not call AWS.
+    "boto3>=1.40",
+]
+
+[project.scripts]
+retail-deals = "retail_deals.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.10.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]

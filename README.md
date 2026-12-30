@@ -6,6 +6,7 @@ deployment templates. Every workshop lives in its own folder, named `{CATEGORY}-
 | Workshop | Level | Duration | Status |
 |---|---|---|---|
 | [AWS-001 Agentic from Scratch](AWS-001-AgenticFromScratch/README.md) - build, secure and deploy MCP servers, then AI agents, on AWS | Beginner to intermediate (SQL background, no Python needed) | 3 days | Day 1 tested end to end; Days 2-3 preview |
+| [AWS-003 Retail Deals with GenAI](AWS-003-RetailDealsGenAI/README.md) - personalized app picks, manager-approved deals, nearby deals and test-vs-control results, with Amazon Bedrock | Intermediate (reads Python) | 1-2 days | Preview: guides written, local tests pass, not yet deployed end to end |
 
 ## Using a workshop
 

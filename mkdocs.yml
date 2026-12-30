@@ -108,3 +108,26 @@ nav:
           - Reference agent: AWS-001-AgenticFromScratch/solutions/agent/index.md
           - Starter agent: AWS-001-AgenticFromScratch/agent/index.md
           - Evaluation harness: AWS-001-AgenticFromScratch/evals/index.md
+  - AWS-003 Retail Deals with GenAI:
+      - Overview: AWS-003-RetailDealsGenAI/index.md
+      - Plan:
+          - Learning plan: AWS-003-RetailDealsGenAI/learning-plan.md
+          - Prerequisites: AWS-003-RetailDealsGenAI/prereqs.md
+      - Day 1 - Data, profiles, picks and deals:
+          - M00 Overview: AWS-003-RetailDealsGenAI/day1/00-overview.md
+          - M01 Synthetic data: AWS-003-RetailDealsGenAI/day1/01-synthetic-data.md
+          - M02 Customer profiles: AWS-003-RetailDealsGenAI/day1/02-customer-profiles.md
+          - M03 Picks and checkout deals: AWS-003-RetailDealsGenAI/day1/03-picks-and-deals.md
+      - Day 2 - Manager AI, nearby deals, results:
+          - M04 Manager AI with approval: AWS-003-RetailDealsGenAI/day2/04-manager-ai.md
+          - M05 Nearby-store deals: AWS-003-RetailDealsGenAI/day2/05-nearby-deals.md
+          - M06 Results, test vs control: AWS-003-RetailDealsGenAI/day2/06-results.md
+          - M07 Deploy and wrap-up: AWS-003-RetailDealsGenAI/day2/07-deploy-and-wrap-up.md
+      - Reference:
+          - Data dictionary: AWS-003-RetailDealsGenAI/docs/data-dictionary.md
+          - Deal rule format: AWS-003-RetailDealsGenAI/docs/rule-format.md
+          - CDK infrastructure: AWS-003-RetailDealsGenAI/docs/infra.md
+          - Glossary: AWS-003-RetailDealsGenAI/docs/glossary.md
+          - "Steering: deal rules": AWS-003-RetailDealsGenAI/kiro/steering/deal-rules.md
+          - Reference app: AWS-003-RetailDealsGenAI/solutions/deals-app/index.md
+          - Starter app: AWS-003-RetailDealsGenAI/deals-app/index.md

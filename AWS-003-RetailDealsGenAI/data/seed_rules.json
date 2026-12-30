@@ -1,0 +1,28 @@
+[
+  {
+    "rule_id": "r-S01-001",
+    "store_id": "S01",
+    "status": "active",
+    "kind": "combo",
+    "when": {"cart_has": [{"category": "coffee", "min_qty": 2}], "time_before": "11:00"},
+    "then": {"type": "percent_off", "sku": "K007", "value": 20},
+    "cap": {"per_day": 40},
+    "label": "Morning combo",
+    "reason": "Seed rule: two coffees before 11:00 unlock 20% off a bakery item.",
+    "created_by": "manager-S01",
+    "approved_by": "manager-S01"
+  },
+  {
+    "rule_id": "r-S03-001",
+    "store_id": "S03",
+    "status": "active",
+    "kind": "combo",
+    "when": {"cart_has": [{"category": "drinks", "min_qty": 1}]},
+    "then": {"type": "percent_off", "sku": "K038", "value": 10},
+    "cap": {"per_day": 50},
+    "label": "Drink + snack",
+    "reason": "Seed rule: any drink unlocks 10% off a snack.",
+    "created_by": "manager-S03",
+    "approved_by": "manager-S03"
+  }
+]

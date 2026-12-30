@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunbird Mart demo (synthetic)</title>
+<style>
+  body { font: 15px system-ui, sans-serif; margin: 1rem auto; max-width: 56rem; padding: 0 1rem; }
+  section { border: 1px solid #ccc; border-radius: .4rem; padding: .8rem; margin: .8rem 0; }
+  h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  label { margin-right: .6rem; }
+  pre { background: #f5f5f5; padding: .6rem; overflow: auto; max-height: 20rem; white-space: pre-wrap; }
+  .note { background: #fff4ce; padding: .5rem; border-radius: .3rem; }
+</style>
+</head>
+<body>
+<h1>Sunbird Mart demo</h1>
+<p class="note">Synthetic data. Local only (127.0.0.1). No sign-in: do not expose this server.</p>
+
+<section>
+  <h2>1. App home page</h2>
+  <label>Store <select id="store"></select></label>
+  <label>Customer <select id="customer"><option value="">(new / signed out)</option></select></label>
+  <label>Time <input id="now" size="16"></label>
+  <button id="home">Show home page</button>
+  <pre id="home-out"></pre>
+</section>
+
+<section>
+  <h2>2. Checkout</h2>
+  <label>Cart (sku=qty, comma separated) <input id="cart" size="30" value="K001=2,K007=1"></label>
+  <button id="checkout">Check deals</button>
+  <pre id="checkout-out"></pre>
+</section>
+
+<section>
+  <h2>3. Nearby deals</h2>
+  <label>Lat <input id="lat" size="8" value="10.05"></label>
+  <label>Lon <input id="lon" size="8" value="100.05"></label>
+  <button id="nearby">Find deals near me</button>
+  <pre id="nearby-out"></pre>
+</section>
+
+<section>
+  <h2>4. Manager console</h2>
+  <p><input id="msg" size="70" value="My storeroom is full of snacks, next delivery is soon. What should I do?"> <button id="chat">Ask the AI</button></p>
+  <pre id="chat-out"></pre>
+  <p><label>Your name (approver) <input id="approver" value="manager-S01"></label>
+     <label>Rule id <input id="rule" size="12"></label>
+     <button id="approve">Approve</button> <button id="reject">Reject</button> <button id="rules">List rules</button></p>
+  <pre id="rules-out"></pre>
+</section>
+
+<section>
+  <h2>5. Results</h2>
+  <p><a href="/results">Open the results page</a></p>
+</section>
+<script src="/app.js"></script>
+</body>
+</html>
