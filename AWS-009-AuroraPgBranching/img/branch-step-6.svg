@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">6. Five branches at once</title>
+  <desc id="d">Five branches, agent-1 to agent-5, were made at the same time from the 11 GB parent. Each points to the same parent pages. All five answered a query within 101.5 s; deleting all five took 56 s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="300" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">6. Five branches at once</text>
+  <rect x="150" y="64" width="520" height="58" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="98" font-size="14" font-weight="700" fill="#0f3d30">Parent</text>
+  <ellipse cx="204" cy="117" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="176,82 200,94 200,114 176,102" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,94 224,82 224,102 200,114" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,70 224,82 200,94 176,82" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="200" y="86" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">A</text>
+  <ellipse cx="282" cy="117" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="254,82 278,94 278,114 254,102" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="278,94 302,82 302,102 278,114" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="278,70 302,82 278,94 254,82" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="278" y="86" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">B</text>
+  <ellipse cx="360" cy="117" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="332,82 356,94 356,114 332,102" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="356,94 380,82 380,102 356,114" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="356,70 380,82 356,94 332,82" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="356" y="86" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">C</text>
+  <ellipse cx="438" cy="117" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="410,82 434,94 434,114 410,102" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="434,94 458,82 458,102 434,114" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="434,70 458,82 434,94 410,82" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="434" y="86" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">D</text>
+  <rect x="150" y="138" width="520" height="26" rx="9" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="156" font-size="13" font-weight="700" fill="#0f3d30">agent-1</text>
+  <polygon points="200,141 216,149 200,157 184,149" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="278,141 294,149 278,157 262,149" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="356,141 372,149 356,157 340,149" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="434,141 450,149 434,157 418,149" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <rect x="150" y="168" width="520" height="26" rx="9" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="186" font-size="13" font-weight="700" fill="#0f3d30">agent-2</text>
+  <polygon points="200,171 216,179 200,187 184,179" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="278,171 294,179 278,187 262,179" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="356,171 372,179 356,187 340,179" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="434,171 450,179 434,187 418,179" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <rect x="150" y="198" width="520" height="26" rx="9" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="216" font-size="13" font-weight="700" fill="#0f3d30">agent-3</text>
+  <polygon points="200,201 216,209 200,217 184,209" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="278,201 294,209 278,217 262,209" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="356,201 372,209 356,217 340,209" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="434,201 450,209 434,217 418,209" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <rect x="150" y="228" width="520" height="26" rx="9" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="246" font-size="13" font-weight="700" fill="#0f3d30">agent-4</text>
+  <polygon points="200,231 216,239 200,247 184,239" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="278,231 294,239 278,247 262,239" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="356,231 372,239 356,247 340,239" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="434,231 450,239 434,247 418,239" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <rect x="150" y="258" width="520" height="26" rx="9" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="276" font-size="13" font-weight="700" fill="#0f3d30">agent-5</text>
+  <polygon points="200,261 216,269 200,277 184,269" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="278,261 294,269 278,277 262,269" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="356,261 372,269 356,277 340,269" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <polygon points="434,261 450,269 434,277 418,269" fill="none" stroke="#2f9e6c" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <rect x="496" y="172" width="170" height="24" rx="6" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="505" y="188" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#c9f3d6">all 5 ready: 101.5 s</text>
+  <rect x="496" y="206" width="155" height="24" rx="6" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="505" y="222" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">delete all 5: 56 s</text>
+</svg>

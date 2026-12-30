@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" width="720" height="304" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Compute cost: one branch vs a restored copy left on for a day</title>
+  <desc id="d">Compute at us-east-2 list price. PR run on 10 GB: $0.013; on 100 GB: $0.012; each agent branch $0.015-0.016; 100 GB 5 M-row update, 7 min: $0.12; 10 GB 5 M-row update then idle, 23 min: $0.25. A restored db.r7g.large copy left on for an 8-hour day: $2.21. Branch storage not measured.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="304" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">Compute cost: one branch vs a restored copy left on for a day</text>
+  <rect x="450" y="44" width="14" height="14" rx="2" fill="#2f9e6c"/>
+  <text x="470" y="56" font-size="13" fill="#0f3d30">Branch</text>
+  <rect x="570" y="44" width="14" height="14" rx="2" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="590" y="56" font-size="13" fill="#0f3d30">Old way</text>
+  <text x="20" y="87" font-size="13" fill="#0f3d30">PR run, 10 GB (3 min)</text>
+  <rect x="280" y="72" width="2.1" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="290.1" y="87" font-size="13" font-weight="700" fill="#0f3d30">$0.013</text>
+  <text x="20" y="117" font-size="13" fill="#0f3d30">PR run, 100 GB (2 min)</text>
+  <rect x="280" y="102" width="2.0" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="290.0" y="117" font-size="13" font-weight="700" fill="#0f3d30">$0.012</text>
+  <text x="20" y="147" font-size="13" fill="#0f3d30">Agent branch, each (3 min)</text>
+  <rect x="280" y="132" width="2.6" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="290.6" y="147" font-size="13" font-weight="700" fill="#0f3d30">$0.015-0.016</text>
+  <text x="20" y="177" font-size="13" fill="#0f3d30">100 GB, 5 M-row update (7 min)</text>
+  <rect x="280" y="162" width="19.5" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="307.5" y="177" font-size="13" font-weight="700" fill="#0f3d30">$0.12</text>
+  <text x="20" y="207" font-size="13" fill="#0f3d30">10 GB, 5 M-row update + idle (23 min)</text>
+  <rect x="280" y="192" width="40.7" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="328.7" y="207" font-size="13" font-weight="700" fill="#0f3d30">$0.25</text>
+  <text x="20" y="237" font-size="13" fill="#0f3d30">Restored copy, r7g.large, 8 h</text>
+  <rect x="280" y="222" width="360.0" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="648.0" y="237" font-size="13" font-weight="700" fill="#0f3d30">$2.21</text>
+  <text x="20" y="268" font-size="12" fill="#2f9e6c">Compute only, us-east-2 list price ($0.12 per ACU-hour; r7g.large $0.276 an hour).</text>
+  <text x="20" y="286" font-size="12" fill="#2f9e6c">Branch storage could not be measured.</text>
+</svg>

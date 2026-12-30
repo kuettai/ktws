@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" width="720" height="272" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">3. Change the branch: only new pages are stored</title>
+  <desc id="d">A migration on the branch updated 5 M orders, deleted 1 M and added a column, an index and a table. Only the changed pages, B2 and the new E, are stored for the branch. The parent's fingerprint stayed identical: 6,000,000 orders, no new column.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="272" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">3. Change the branch: only new pages are stored</text>
+  <rect x="150" y="68" width="520" height="58" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="102" font-size="14" font-weight="700" fill="#0f3d30">Parent</text>
+  <ellipse cx="204" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="176,86 200,98 200,118 176,106" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,98 224,86 224,106 200,118" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,74 224,86 200,98 176,86" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="200" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">A</text>
+  <ellipse cx="282" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="254,86 278,98 278,118 254,106" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="278,98 302,86 302,106 278,118" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="278,74 302,86 278,98 254,86" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="278" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">B</text>
+  <ellipse cx="360" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="332,86 356,98 356,118 332,106" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="356,98 380,86 380,106 356,118" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="356,74 380,86 356,98 332,86" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="356" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">C</text>
+  <ellipse cx="438" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="410,86 434,98 434,118 410,106" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="434,98 458,86 458,106 434,118" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="434,74 458,86 434,98 410,86" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="434" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">D</text>
+  <rect x="150" y="152" width="520" height="58" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="180" font-size="14" font-weight="700" fill="#0f3d30">Branch</text>
+  <text x="30" y="198" font-size="12" fill="#2f9e6c">after migration</text>
+  <polygon points="200,178 224,190 200,202 176,190" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <text x="200" y="194" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#2f9e6c">A</text>
+  <ellipse cx="282" cy="205" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="254,170 278,182 278,202 254,190" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="278,182 302,170 302,190 278,202" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="278,158 302,170 278,182 254,170" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="278" y="174" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1">B2</text>
+  <polygon points="356,178 380,190 356,202 332,190" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <text x="356" y="194" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#2f9e6c">C</text>
+  <polygon points="434,178 458,190 434,202 410,190" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <text x="434" y="194" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#2f9e6c">D</text>
+  <ellipse cx="516" cy="205" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="488,170 512,182 512,202 488,190" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="512,182 536,170 536,190 512,202" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="512,158 536,170 512,182 488,170" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="512" y="174" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1">E</text>
+  <path d="M206 176C232 156 232 142 206 122" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M362 176C388 156 388 142 362 122" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M440 176C466 156 466 142 440 122" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="150" y="226" width="300" height="24" rx="6" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="159" y="242" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#c9f3d6">branch: 5,000,000 orders, new column</text>
+  <rect x="462" y="226" width="230" height="24" rx="6" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="471" y="242" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">parent: 6,000,000, identical</text>
+</svg>

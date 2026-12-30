@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" width="720" height="236" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">7. Idle branches pause to 0 ACU</title>
+  <desc id="d">An idle branch sat at 2.5 ACU. After 5 idle minutes (SecondsUntilAutoPause=300) it paused to 0 ACU. The next select 1 waited 15.3 s while it woke; the query after that took 0.1 s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="236" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">7. Idle branches pause to 0 ACU</text>
+  <ellipse cx="114" cy="173" rx="28" ry="9" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="84,157 110,170 110,120 84,107" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="110,170 136,157 136,107 110,120" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="110,94 136,107 110,120 84,107" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="110" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d30">2.5 ACU</text>
+  <text x="110" y="216" text-anchor="middle" font-size="12" fill="#2f9e6c">idle, not paused</text>
+  <path d="M160 150L230 150" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="162" y="140" font-size="12" fill="#2f9e6c">5 min idle</text>
+  <polygon points="290,144 316,157 290,170 264,157" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <text x="290" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d30">0 ACU</text>
+  <text x="290" y="216" text-anchor="middle" font-size="12" fill="#2f9e6c">paused, no compute</text>
+  <path d="M340 150L420 150" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="342" y="140" font-size="12" fill="#2f9e6c">select 1</text>
+  <ellipse cx="484" cy="173" rx="28" ry="9" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="454,157 480,170 480,140 454,127" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="480,170 506,157 506,127 480,140" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="480,114 506,127 480,140 454,127" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="480" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d30">15.3 s</text>
+  <text x="480" y="216" text-anchor="middle" font-size="12" fill="#2f9e6c">first query wakes it</text>
+  <path d="M530 150L590 150" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <ellipse cx="644" cy="173" rx="28" ry="9" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="614,157 640,170 640,140 614,127" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="640,170 666,157 666,127 640,140" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="640,114 666,127 640,140 614,127" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="640" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d30">0.1 s</text>
+  <text x="640" y="216" text-anchor="middle" font-size="12" fill="#2f9e6c">next query</text>
+</svg>

@@ -56,6 +56,10 @@ pgbench on the parent (8 clients, TPC-B-like), average of 5 s samples:
 | While the branch runs the migration | 1,177 | 6.80 | 977 | 8.19 |
 | 60 s after | 1,171 | 6.84 | 980 | 8.17 |
 
+![pgbench TPS on the parent: 1,171, 1,164, 1,177 and 1,171 on 10 GB; 950, 976, 977 and 980 on 100 GB](img/parent-load.svg)
+
+*The bars stay the same length while the branch is made and used.*
+
 No measurable load on the parent: the changes are within 3%, and on the 100 GB parent TPS went
 up, not down. (For the 10 GB run we dropped the first 28 s of baseline, when a stray pgbench
 from an aborted first try was still running.)
@@ -88,6 +92,10 @@ Time to a private, queryable copy, same parents, 1 x db.r7g.large for the copies
 | Restore from an existing snapshot + writer | 405 s | 1,058 s |
 | Take a snapshot first | +272 s (677 s total) | +242 s (1,301 s total) |
 
+![Seconds to first query: branch 89 and 92 s, clone 457 and 416 s, restore 405 and 1,058 s, snapshot then restore 677 and 1,301 s](img/time-to-copy.svg)
+
+*Branch bars use the first query of iso-p10 (89.2 s) and iso-p100 (91.7 s).*
+
 Breakdown of the restores: cluster `available` at 154 s (11 GB) and 786 s (106 GB); writer
 `available` at 404 s and 1,057 s. For the clone: cluster 184 s and 154 s; writer 455 s and 415 s.
 The writer instance is about 4.5 minutes of every old-way number.
@@ -103,6 +111,10 @@ $0.12 per ACU-hour, us-east-2 Aurora Serverless v2 list price):
 | iso2-p10 (5 M-row update, then idle) | 23 min | 16 | 2.06 | $0.25 |
 | iso-p100 (same, 100 GB) | 7 min | 16 | 1.02 | $0.12 |
 | probe (idle, then paused) | 17 min | 4 | 0.66 | $0.08 |
+
+![Compute cost: PR runs $0.012-0.013, agent branches $0.015-0.016, 5 M-row updates $0.12 and $0.25, a restored r7g.large copy for 8 hours $2.21](img/cost-compute.svg)
+
+*Compute only; the restored copy is the "8-hour day" line below. Branch storage was not measured.*
 
 The old way for the same developer, at list price (us-east-2, Aurora Standard):
 

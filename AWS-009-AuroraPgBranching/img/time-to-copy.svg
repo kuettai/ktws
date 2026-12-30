@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Seconds from API call to first query on a private copy</title>
+  <desc id="d">11.18 GB parent: branch 89 s, Aurora clone plus writer 457 s, restore from an existing snapshot plus writer 405 s, snapshot first then restore 677 s. 106.08 GB parent: branch 92 s, clone 416 s, restore 1,058 s, snapshot then restore 1,301 s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="352" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">Seconds from API call to first query on a private copy</text>
+  <rect x="450" y="44" width="14" height="14" rx="2" fill="#2f9e6c"/>
+  <text x="470" y="56" font-size="13" fill="#0f3d30">Branch</text>
+  <rect x="570" y="44" width="14" height="14" rx="2" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="590" y="56" font-size="13" fill="#0f3d30">Old way</text>
+  <text x="20" y="82" font-size="13" font-weight="700" fill="#0f3d30">11.18 GB parent</text>
+  <text x="20" y="108" font-size="13" fill="#0f3d30">Branch</text>
+  <rect x="170" y="93" width="31.5" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="209.5" y="108" font-size="13" font-weight="700" fill="#0f3d30">89</text>
+  <text x="20" y="134" font-size="13" fill="#0f3d30">Clone + writer</text>
+  <rect x="170" y="119" width="161.6" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="339.6" y="134" font-size="13" font-weight="700" fill="#0f3d30">457</text>
+  <text x="20" y="160" font-size="13" fill="#0f3d30">Restore + writer</text>
+  <rect x="170" y="145" width="143.2" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="321.2" y="160" font-size="13" font-weight="700" fill="#0f3d30">405</text>
+  <text x="20" y="186" font-size="13" fill="#0f3d30">Snapshot + restore</text>
+  <rect x="170" y="171" width="239.4" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="417.4" y="186" font-size="13" font-weight="700" fill="#0f3d30">677</text>
+  <text x="250" y="108" font-size="13" font-weight="700" fill="#2f9e6c">same at both sizes</text>
+  <text x="20" y="226" font-size="13" font-weight="700" fill="#0f3d30">106.08 GB parent</text>
+  <text x="20" y="252" font-size="13" fill="#0f3d30">Branch</text>
+  <rect x="170" y="237" width="32.5" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="210.5" y="252" font-size="13" font-weight="700" fill="#0f3d30">92</text>
+  <text x="20" y="278" font-size="13" fill="#0f3d30">Clone + writer</text>
+  <rect x="170" y="263" width="147.1" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="325.1" y="278" font-size="13" font-weight="700" fill="#0f3d30">416</text>
+  <text x="20" y="304" font-size="13" fill="#0f3d30">Restore + writer</text>
+  <rect x="170" y="289" width="374.1" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="552.1" y="304" font-size="13" font-weight="700" fill="#0f3d30">1,058</text>
+  <text x="20" y="330" font-size="13" fill="#0f3d30">Snapshot + restore</text>
+  <rect x="170" y="315" width="460.0" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="638.0" y="330" font-size="13" font-weight="700" fill="#0f3d30">1,301</text>
+  <text x="250" y="252" font-size="13" font-weight="700" fill="#2f9e6c">same at both sizes</text>
+</svg>

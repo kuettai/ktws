@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" width="720" height="306" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">8. Delete it: the parent never changed</title>
+  <desc id="d">Deleting the branch, or its TTL ending, frees only the pages it wrote, B2 and E; the parent's pages stay. What it means: a private copy of the 106 GB parent was ready in 92 s, against 416 s for a clone and 1,058 s for a snapshot restore, and a whole pull-request run used about 1 cent of compute.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="306" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">8. Delete it: the parent never changed</text>
+  <rect x="150" y="68" width="520" height="58" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="102" font-size="14" font-weight="700" fill="#0f3d30">Parent</text>
+  <ellipse cx="204" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="176,86 200,98 200,118 176,106" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,98 224,86 224,106 200,118" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,74 224,86 200,98 176,86" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="200" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">A</text>
+  <ellipse cx="282" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="254,86 278,98 278,118 254,106" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="278,98 302,86 302,106 278,118" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="278,74 302,86 278,98 254,86" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="278" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">B</text>
+  <ellipse cx="360" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="332,86 356,98 356,118 332,106" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="356,98 380,86 380,106 356,118" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="356,74 380,86 356,98 332,86" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="356" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">C</text>
+  <ellipse cx="438" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="410,86 434,98 434,118 410,106" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="434,98 458,86 458,106 434,118" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="434,74 458,86 434,98 410,86" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="434" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">D</text>
+  <rect x="150" y="152" width="520" height="58" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="180" font-size="14" font-weight="700" fill="#0f3d30">Branch</text>
+  <text x="30" y="198" font-size="12" fill="#2f9e6c">deleted or TTL</text>
+  <polygon points="278,178 302,190 278,202 254,190" fill="#fbf8f1" stroke="#0b4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <path d="M265 183L291 197M291 183L265 197" stroke="#0b4a3a" stroke-width="1.6"/>
+  <text x="278" y="194" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1" stroke="#fbf8f1" stroke-width="4" stroke-linejoin="round" aria-hidden="true">B2</text><text x="278" y="194" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0b4a3a">B2</text>
+  <polygon points="512,178 536,190 512,202 488,190" fill="#fbf8f1" stroke="#0b4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2"/>
+  <path d="M499 183L525 197M525 183L499 197" stroke="#0b4a3a" stroke-width="1.6"/>
+  <text x="512" y="194" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1" stroke="#fbf8f1" stroke-width="4" stroke-linejoin="round" aria-hidden="true">E</text><text x="512" y="194" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0b4a3a">E</text>
+  <text x="30" y="254" font-size="13" font-weight="700" fill="#0f3d30">Private copy of the 106 GB parent, seconds to first query:</text>
+  <rect x="30" y="266" width="90" height="24" rx="6" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="39" y="282" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#c9f3d6">branch 92</text>
+  <rect x="130" y="266" width="90" height="24" rx="6" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="139" y="282" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">clone 416</text>
+  <rect x="230" y="266" width="117.5" height="24" rx="6" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="239" y="282" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">restore 1,058</text>
+  <rect x="356" y="266" width="252.5" height="24" rx="6" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="365" y="282" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">PR run: about 1 cent of compute</text>
+</svg>

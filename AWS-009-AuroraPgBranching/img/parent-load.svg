@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">pgbench on the parent while a branch is made and used</title>
+  <desc id="d">10 GB parent: 1,171 TPS at 6.83 ms with no branch, 1,164 while the branch is created, 1,177 while it migrates, 1,171 60 s after. 100 GB parent: 950, 976, 977 and 980 TPS. Within 3 percent: no measurable load.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="352" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">pgbench on the parent while a branch is made and used</text>
+  <rect x="450" y="44" width="14" height="14" rx="2" fill="#2f9e6c"/>
+  <text x="470" y="56" font-size="13" fill="#0f3d30">Branch active</text>
+  <rect x="570" y="44" width="14" height="14" rx="2" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="590" y="56" font-size="13" fill="#0f3d30">No branch</text>
+  <text x="20" y="82" font-size="13" font-weight="700" fill="#0f3d30">10 GB parent</text>
+  <text x="20" y="108" font-size="13" fill="#0f3d30">Baseline, no branch</text>
+  <rect x="190" y="93" width="351.3" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="549.3" y="108" font-size="13" font-weight="700" fill="#0f3d30">1,171 TPS, 6.83 ms</text>
+  <text x="20" y="134" font-size="13" fill="#0f3d30">While branch is created</text>
+  <rect x="190" y="119" width="349.2" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="547.2" y="134" font-size="13" font-weight="700" fill="#0f3d30">1,164 TPS, 6.88 ms</text>
+  <text x="20" y="160" font-size="13" fill="#0f3d30">While branch migrates</text>
+  <rect x="190" y="145" width="353.1" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="551.1" y="160" font-size="13" font-weight="700" fill="#0f3d30">1,177 TPS, 6.80 ms</text>
+  <text x="20" y="186" font-size="13" fill="#0f3d30">60 s after</text>
+  <rect x="190" y="171" width="351.3" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="549.3" y="186" font-size="13" font-weight="700" fill="#0f3d30">1,171 TPS, 6.84 ms</text>
+  <text x="20" y="226" font-size="13" font-weight="700" fill="#0f3d30">100 GB parent</text>
+  <text x="20" y="252" font-size="13" fill="#0f3d30">Baseline, no branch</text>
+  <rect x="190" y="237" width="285.0" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="483.0" y="252" font-size="13" font-weight="700" fill="#0f3d30">950 TPS, 8.42 ms</text>
+  <text x="20" y="278" font-size="13" fill="#0f3d30">While branch is created</text>
+  <rect x="190" y="263" width="292.8" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="490.8" y="278" font-size="13" font-weight="700" fill="#0f3d30">976 TPS, 8.20 ms</text>
+  <text x="20" y="304" font-size="13" fill="#0f3d30">While branch migrates</text>
+  <rect x="190" y="289" width="293.1" height="20" rx="3" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="491.1" y="304" font-size="13" font-weight="700" fill="#0f3d30">977 TPS, 8.19 ms</text>
+  <text x="20" y="330" font-size="13" fill="#0f3d30">60 s after</text>
+  <rect x="190" y="315" width="294.0" height="20" rx="3" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.6"/>
+  <text x="492.0" y="330" font-size="13" font-weight="700" fill="#0f3d30">980 TPS, 8.17 ms</text>
+</svg>

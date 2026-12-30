@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 212" width="720" height="212" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Which parents can branch: the storage key decides</title>
+  <desc id="d">A cluster encrypted with an AWS owned key (StorageEncryptionType sse-rds, what you get without --storage-encrypted) branches fine. A cluster encrypted with the AWS managed key aws/rds or a customer managed KMS key fails create-branch with InvalidBranchSource.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="212" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">Which parents can branch: the storage key decides</text>
+  <rect x="150" y="60" width="520" height="58" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="88" font-size="14" font-weight="700" fill="#0f3d30">AWS owned key</text>
+  <text x="30" y="106" font-size="12" fill="#2f9e6c">sse-rds, the default</text>
+  <ellipse cx="204" cy="113" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="176,78 200,90 200,110 176,98" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,90 224,78 224,98 200,110" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,66 224,78 200,90 176,78" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="200" y="82" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">A</text>
+  <rect x="260" y="77" width="170" height="24" rx="6" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="269" y="93" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#c9f3d6">create-branch: works</text>
+  <rect x="150" y="136" width="520" height="58" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="164" font-size="14" font-weight="700" fill="#0f3d30">aws/rds key</text>
+  <text x="30" y="182" font-size="12" fill="#2f9e6c">or a customer key</text>
+  <ellipse cx="204" cy="189" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="176,154 200,166 200,186 176,174" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,166 224,154 224,174 200,186" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,142 224,154 200,166 176,154" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="200" y="158" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">A</text>
+  <rect x="260" y="153" width="305" height="24" rx="6" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9"/>
+  <text x="269" y="169" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">InvalidBranchSource: can't be branched</text>
+</svg>
