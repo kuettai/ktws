@@ -152,3 +152,8 @@ nav:
       - Overview: AWS-004-EbsTrimSnapshots/index.md
       - Results: AWS-004-EbsTrimSnapshots/RESULTS.md
       - Method: AWS-004-EbsTrimSnapshots/METHOD.md
+  - AWS-005 Quick multi-Region IdC:
+      - Overview: AWS-005-QuickMultiRegionIdC/index.md
+      - Steps: AWS-005-QuickMultiRegionIdC/STEPS.md
+      - Gotchas: AWS-005-QuickMultiRegionIdC/GOTCHAS.md
+      - Cleanup: AWS-005-QuickMultiRegionIdC/CLEANUP.md
