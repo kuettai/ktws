@@ -179,3 +179,88 @@ aws ec2 describe-volumes --region ap-southeast-5 \
 ```
 
 Lower the volume IOPS and throughput back to 3,000 / 125 if you keep the volumes for a while.
+
+## Windows
+
+The same test on Windows Server, NTFS. Results: [RESULTS.md](RESULTS.md#windows).
+Two scripts:
+
+| Script | Runs on | Does |
+|---|---|---|
+| [scripts/windows/trim-bench.ps1](scripts/windows/trim-bench.ps1) | the instance | format, write, delete, retrim, one phase per call |
+| [scripts/windows/measure-snapshots.ps1](scripts/windows/measure-snapshots.ps1) | your laptop, with the AWS CLI | `ListSnapshotBlocks` and `ListChangedBlocks` for two snapshots |
+
+You take the snapshots yourself between phases, from your laptop. The instance needs no AWS
+permissions beyond SSM.
+
+### W1. Instance and volumes
+
+Use a Nitro instance (we used m6i.large) and the AMI from the public SSM parameter, for example
+`/aws/service/ami-windows-latest/Windows_Server-2025-English-Full-Base`. No public IP, no inbound
+rules. Give it an instance role with `AmazonSSMManagedInstanceCore` only.
+
+With VPC Block Public Access on `block-ingress`, add interface endpoints for `ssm`, `ssmmessages`
+and `ec2messages` (security group: TCP 443 from the instance's group). Windows needs no `ec2`,
+`ebs` or `s3` endpoint for this test, because snapshots and block counts run from your laptop.
+The SSM agent came online about 4 minutes after launch.
+
+Create two new blank gp3 volumes, one `--trim-on-attach enabled`, one `disabled`, as in S1.
+Attach both. Check `TrimState` with `describe-volumes` as in S2.
+
+### W2. Check what Windows sees
+
+```powershell
+.\trim-bench.ps1 -Phase info      # OS, NVMe driver version, DisableDeleteNotify, disks and serials
+fsutil fsinfo sectorinfo T:       # after prep: "Trim Supported" or "Trim Not Supported"
+```
+
+`DisableDeleteNotify = 0` means NTFS sends TRIM. It is the default on Windows Server 2016 and later
+([EBS TRIM on Windows](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html#ebs-trim-os-windows)).
+The disk serial is the volume ID without the dash, plus `_00000001.`. `prep` picks the disk by it.
+
+Turn off the weekly Optimize Drives task for the test, so it cannot send a retrim between steps:
+
+```powershell
+Disable-ScheduledTask -TaskPath \Microsoft\Windows\Defrag\ -TaskName ScheduledDefrag
+```
+
+### W3. Run it
+
+On the instance, as Administrator, or with SSM Run Command (`AWS-RunPowerShellScript`).
+`T:` is the TRIM-on volume, `U:` the TRIM-off one. Take each snapshot on both volumes and wait
+until it is `completed` before the next phase.
+
+| Step | On the instance | Then |
+|---|---|---|
+| 1 | `.\trim-bench.ps1 -Phase prep -VolumeId vol-aaaa -Letter T -Wipe wipe` (and `vol-bbbb`, `U`) | |
+| 2 | `.\trim-bench.ps1 -Phase write -Letter T -Files 10 -FileGiB 1` (and `U`) | snapshot A |
+| 3 | `.\trim-bench.ps1 -Phase delete -Letter T` (and `U`) | snapshot B1 |
+| 4 | `.\trim-bench.ps1 -Phase retrim -Letter T` (and `U`) | snapshot B2 |
+| 5, optional | `.\trim-bench.ps1 -Phase small -Letter T -SmallFiles 40000 -SmallKiB 64` (and `U`) | snapshot C |
+| 6, optional | `.\trim-bench.ps1 -Phase thin -Letter T` (and `U`) | snapshot D |
+| 7, optional | `.\trim-bench.ps1 -Phase retrim -Letter T` (and `U`) | snapshot E |
+
+`prep` wipes the disk. It refuses unless `-Wipe` is `wipe`, exactly one disk has the serial, and
+that disk is blank (`RAW`). `delete` waits 30 s after the delete, because NTFS sends delete TRIM in the
+background. `write` takes about 80 s for 10 GiB at 125 MiB/s. 40,000 small files took 12 minutes.
+
+From your laptop, for each snapshot:
+
+```bash
+aws ec2 create-snapshot --region us-east-1 --volume-id vol-aaaa --description trim-win-A \
+  --tag-specifications 'ResourceType=snapshot,Tags=[{Key=Project,Value=ebs-trim-bench}]'
+aws ec2 wait snapshot-completed --region us-east-1 --snapshot-ids snap-xxxx
+```
+
+Then compare two snapshots of the same volume (PowerShell 7 on macOS or Linux works too):
+
+```powershell
+.\measure-snapshots.ps1 -Region us-east-1 -A snap-A -B snap-B1
+```
+
+It prints the full size of both snapshots, the GiB freed (in A, not in B) and the new data in B.
+
+### W4. Clean up
+
+Terminate the instance, then delete the snapshots, both volumes, the VPC endpoints, the security
+groups and the instance role. Find what is left by tag, as in [Clean up](#clean-up).
