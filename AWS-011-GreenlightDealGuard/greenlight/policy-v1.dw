@@ -1,0 +1,90 @@
+@id("policy_1")
+forbid (
+  principal,
+  action == AgentCore::Action::"Deals___create_deal",
+  resource == AgentCore::Gateway::"<your-gateway-arn>"
+)
+when { context.input.discount_pct < 1 || context.input.discount_pct > 30 };
+
+@id("policy_2")
+forbid (
+  principal,
+  action == AgentCore::Action::"Deals___create_deal",
+  resource == AgentCore::Gateway::"<your-gateway-arn>"
+)
+unless temporal {
+  exists (
+    a: Long
+  ). (
+    (
+      formerly within 24h AgentCore::Action::"Deals___get_sku"::response{
+        input.store_id: context.input.store_id,
+        input.sku: context.input.sku,
+        output.max_margin_discount_pct: a,
+        eventResource: resource
+      }
+    )
+    && context.input.discount_pct <= a
+  )
+};
+
+@id("policy_3")
+forbid (
+  principal,
+  action == AgentCore::Action::"Deals___create_deal",
+  resource == AgentCore::Gateway::"<your-gateway-arn>"
+)
+unless temporal {
+  formerly within 24h AgentCore::Action::"Deals___get_sku"::response{
+    input.store_id: context.input.store_id,
+    input.sku: context.input.sku,
+    output.flag: "overstock",
+    eventResource: resource
+  }
+}
+unless temporal {
+  formerly within 24h AgentCore::Action::"Deals___get_sku"::response{
+    input.store_id: context.input.store_id,
+    input.sku: context.input.sku,
+    output.flag: "near_expiry",
+    eventResource: resource
+  }
+};
+
+@id("policy_4")
+forbid (
+  principal,
+  action == AgentCore::Action::"Deals___create_deal",
+  resource == AgentCore::Gateway::"<your-gateway-arn>"
+)
+when { context.input.window_days < 1 || context.input.window_days > 7 };
+
+@id("policy_6")
+forbid (
+  principal,
+  action == AgentCore::Action::"Deals___create_deal",
+  resource == AgentCore::Gateway::"<your-gateway-arn>"
+)
+when temporal {
+  formerly within 24h AgentCore::Action::"Deals___get_sku"::response{
+    input.store_id: context.input.store_id,
+    input.sku: context.input.sku,
+    output.age_restricted: true,
+    eventResource: resource
+  }
+};
+
+@id("policy_7")
+forbid (
+  principal,
+  action == AgentCore::Action::"Deals___create_deal",
+  resource == AgentCore::Gateway::"<your-gateway-arn>"
+)
+unless temporal {
+  formerly within 24h AgentCore::Action::"Deals___get_sku"::response{
+    input.store_id: context.input.store_id,
+    input.sku: context.input.sku,
+    output.status: "ok",
+    eventResource: resource
+  }
+};

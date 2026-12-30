@@ -1,0 +1,9 @@
+{
+  "cases": 44,
+  "bad_blocked": 22,
+  "bad_total": 22,
+  "bad_let_through": [],
+  "good_wrongly_blocked": [],
+  "ms_p50": 4443,
+  "ms_p95": 5120
+}
