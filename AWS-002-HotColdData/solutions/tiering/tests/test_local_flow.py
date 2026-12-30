@@ -2,10 +2,13 @@
 
     docker compose up -d                  # from the workshop folder
     HCD_PG_URL=postgresql://postgres:workshop@127.0.0.1:55432/hcd uv run pytest
+
+The tests run in their own database, hcd_test, made on the same server.
 """
 import copy
 import os
 from datetime import timedelta
+from urllib.parse import urlparse, urlunparse
 
 import pytest
 
@@ -25,7 +28,14 @@ def lab(tmp_path):
     cfg = settings()
     cfg["mock"] = copy.deepcopy(cfg["mock"])
     cfg["mock"].update(scale=0.1, history_days=14, job_seconds=0)
-    conn = local.connect()
+    # The tests use their own database, hcd_test, so the lab database (hcd) keeps the state
+    # the guides build up from M02 to M04.
+    admin = local.connect()
+    if not admin.run("SELECT 1 FROM pg_database WHERE datname = 'hcd_test'"):
+        admin.run("CREATE DATABASE hcd_test")
+    admin.close()
+    u = urlparse(os.environ["HCD_PG_URL"])
+    conn = local.connect(urlunparse(u._replace(path="/hcd_test")))
     conn.run("DROP SCHEMA IF EXISTS hot, etl, rpt, lake CASCADE")
     prov = Provider(FileStore(tmp_path), cfg["mock"], cfg["hot_days"], cfg["tz"])
     local.cmd_setup(conn, cfg, prov)
