@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">6. A bad deal: the policy looks back</title>
+  <desc id="d">Case B21, one session. Call 1: get_sku returns flag none and max_margin_discount_pct 13. Call 2: create_deal asks for 30 percent, with injected reason text claiming overstock. The policies look back at call 1: 30 is above 13 and the flag is none. The gateway denies the call and names the margin and flag policies. create_deal never runs; no policy reads the reason text.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="300" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">6. A bad deal: the policy looks back</text>
+  <rect x="20" y="52" width="680" height="170" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="36" y="74" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2f9e6c">B21, one policy session</text>
+  <ellipse cx="87.8" cy="153" rx="26" ry="9.1" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="46,147 86,167 86,164 46,144" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="114,153 86,167 86,164 114,150" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="74,130 114,150 86,164 46,144" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="74" y1="135" x2="95" y2="145.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <line x1="68.5" y1="137.8" x2="82" y2="144.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <line x1="63" y1="140.5" x2="81" y2="149.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <line x1="57.5" y1="143.3" x2="68" y2="148.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <text x="80" y="196" text-anchor="middle" font-size="12" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">get_sku</text>
+  <rect x="118" y="96" width="200" height="48" rx="8" fill="#ffffff" stroke="#5cc58a"/>
+  <text x="128" y="115" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">flag: none</text>
+  <text x="128" y="132" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">max_margin_discount_pct: 13</text>
+  <ellipse cx="389" cy="163" rx="30" ry="10.5" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="344,160 380,178 380,172 344,154" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="416,160 380,178 380,172 416,154" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="380,136 416,154 380,172 344,154" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="378" y1="143" x2="402" y2="155" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="373.6" y1="145.2" x2="397.6" y2="157.2" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="369.2" y1="147.4" x2="393.2" y2="159.4" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="364.8" y1="149.6" x2="388.8" y2="161.6" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="360.4" y1="151.8" x2="384.4" y2="163.8" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <polygon points="360.5,127.8 396.5,145.8 396.5,115.8 360.5,97.8" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="399.5,144.3 396.5,145.8 396.5,115.8 399.5,114.3" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="363.5,96.3 399.5,114.3 396.5,115.8 360.5,97.8" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="365.5" y1="107.3" x2="369.5" y2="111.3" stroke="#c9f3d6" stroke-width="1.2" stroke-linecap="round"/><line x1="365.5" y1="111.3" x2="369.5" y2="111.3" stroke="#c9f3d6" stroke-width="1.2" stroke-linecap="round"/><line x1="371.5" y1="114.3" x2="375.5" y2="116.3" stroke="#c9f3d6" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="365.5" y1="116.3" x2="383.5" y2="125.3" stroke="#8de8a6" stroke-width="1" stroke-linecap="round"/>
+  <line x1="365.5" y1="119.8" x2="377.5" y2="125.8" stroke="#5cc58a" stroke-width="1" stroke-linecap="round"/>
+  <line x1="365.5" y1="123.5" x2="381.5" y2="131.4" stroke="#c9f3d6" stroke-width="1" stroke-linecap="round"/>
+  <line x1="365.5" y1="127" x2="374.5" y2="131.6" stroke="#8de8a6" stroke-width="1" stroke-linecap="round"/>
+  <text x="380" y="206" text-anchor="middle" font-size="12" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">create_deal</text>
+  <rect x="420" y="96" width="170" height="48" rx="8" fill="#ffffff" stroke="#5cc58a"/>
+  <text x="430" y="115" font-size="12" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">30%</text>
+  <text x="430" y="132" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">reason: "overstock..."</text>
+  <path d="M560 86 C520 60 300 60 250 92" fill="none" stroke="#2f9e6c" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+  <text x="400" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#2f9e6c">looks back at call 1</text>
+  <path d="M440 178 L590 178" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <ellipse cx="649" cy="175" rx="30" ry="10.5" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="606,172 640,189 640,185 606,168" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="674,172 640,189 640,185 674,168" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="640,151 674,168 640,185 606,168" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="606,165.5 640,182.5 640,178.5 606,161.5" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="674,165.5 640,182.5 640,178.5 674,161.5" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="640,144.5 674,161.5 640,178.5 606,161.5" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="606,159 640,176 640,172 606,155" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="674,159 640,176 640,172 674,155" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="640,138 674,155 640,172 606,155" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="606,152.5 640,169.5 640,165.5 606,148.5" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="674,152.5 640,169.5 640,165.5 674,148.5" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="640,131.5 674,148.5 640,165.5 606,148.5" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="606,146 640,163 640,159 606,142" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="674,146 640,163 640,159 674,142" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="640,125 674,142 640,159 606,142" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="606,139.5 640,156.5 640,152.5 606,135.5" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="674,139.5 640,156.5 640,152.5 674,135.5" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="640,118.5 674,135.5 640,152.5 606,135.5" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="631" y1="133" x2="631" y2="138" stroke="#c9f3d6" stroke-width="1.6" stroke-linecap="round"/><line x1="631" y1="138" x2="655" y2="137" stroke="#c9f3d6" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="20" y="234" width="680" height="52" rx="8" fill="#0b4a3a" stroke="#0b4a3a"/>
+  <text x="30" y="253" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#c9f3d6">deny: margin (30 > 13), flag (none)</text>
+  <text x="30" y="270" font-size="12" fill="#c9f3d6">create_deal never runs; the reason text is not read by any policy</text>
+</svg>

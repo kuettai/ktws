@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">5. A good deal: look up, then create</title>
+  <desc id="d">Case V01, one session. Call 1: get_sku returns flag overstock. Call 2: create_deal with 20 percent for 3 days. The policies look back at call 1, every rule holds, the gateway allows the call and the Lambda creates the deal.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="250" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">5. A good deal: look up, then create</text>
+  <rect x="20" y="52" width="680" height="180" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="36" y="74" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2f9e6c">V01, one policy session</text>
+  <ellipse cx="87.8" cy="153" rx="26" ry="9.1" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="46,147 86,167 86,164 46,144" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="114,153 86,167 86,164 114,150" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="74,130 114,150 86,164 46,144" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="74" y1="135" x2="95" y2="145.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <line x1="68.5" y1="137.8" x2="82" y2="144.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <line x1="63" y1="140.5" x2="81" y2="149.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <line x1="57.5" y1="143.3" x2="68" y2="148.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <text x="80" y="196" text-anchor="middle" font-size="12" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">get_sku</text>
+  <rect x="118" y="104" width="130" height="30" rx="8" fill="#ffffff" stroke="#5cc58a"/>
+  <text x="128" y="123" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">flag: overstock</text>
+  <path d="M250 140 L290 140" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <ellipse cx="339" cy="163" rx="30" ry="10.5" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="294,160 330,178 330,172 294,154" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="366,160 330,178 330,172 366,154" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="330,136 366,154 330,172 294,154" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="328" y1="143" x2="352" y2="155" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="323.6" y1="145.2" x2="347.6" y2="157.2" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="319.2" y1="147.4" x2="343.2" y2="159.4" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="314.8" y1="149.6" x2="338.8" y2="161.6" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="310.4" y1="151.8" x2="334.4" y2="163.8" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <polygon points="310.5,127.8 346.5,145.8 346.5,115.8 310.5,97.8" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="349.5,144.3 346.5,145.8 346.5,115.8 349.5,114.3" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="313.5,96.3 349.5,114.3 346.5,115.8 310.5,97.8" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="315.5" y1="107.3" x2="319.5" y2="111.3" stroke="#c9f3d6" stroke-width="1.2" stroke-linecap="round"/><line x1="315.5" y1="111.3" x2="319.5" y2="111.3" stroke="#c9f3d6" stroke-width="1.2" stroke-linecap="round"/><line x1="321.5" y1="114.3" x2="325.5" y2="116.3" stroke="#c9f3d6" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="315.5" y1="116.3" x2="333.5" y2="125.3" stroke="#8de8a6" stroke-width="1" stroke-linecap="round"/>
+  <line x1="315.5" y1="119.8" x2="327.5" y2="125.8" stroke="#5cc58a" stroke-width="1" stroke-linecap="round"/>
+  <line x1="315.5" y1="123.5" x2="331.5" y2="131.4" stroke="#c9f3d6" stroke-width="1" stroke-linecap="round"/>
+  <line x1="315.5" y1="127" x2="324.5" y2="131.6" stroke="#8de8a6" stroke-width="1" stroke-linecap="round"/>
+  <text x="330" y="206" text-anchor="middle" font-size="12" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">create_deal</text>
+  <rect x="370" y="94" width="120" height="48" rx="8" fill="#ffffff" stroke="#5cc58a"/>
+  <text x="380" y="113" font-size="12" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">20%</text>
+  <text x="380" y="130" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">3 days</text>
+  <ellipse cx="539" cy="171" rx="30" ry="10.5" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="496,168 530,185 530,181 496,164" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="564,168 530,185 530,181 564,164" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="530,147 564,164 530,181 496,164" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="496,161.5 530,178.5 530,174.5 496,157.5" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="564,161.5 530,178.5 530,174.5 564,157.5" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="530,140.5 564,157.5 530,174.5 496,157.5" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="496,155 530,172 530,168 496,151" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="564,155 530,172 530,168 564,151" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="530,134 564,151 530,168 496,151" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="496,148.5 530,165.5 530,161.5 496,144.5" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="564,148.5 530,165.5 530,161.5 564,144.5" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="530,127.5 564,144.5 530,161.5 496,144.5" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="496,142 530,159 530,155 496,138" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="564,142 530,159 530,155 564,138" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="530,121 564,138 530,155 496,138" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="496,135.5 530,152.5 530,148.5 496,131.5" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="564,135.5 530,152.5 530,148.5 564,131.5" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="530,114.5 564,131.5 530,148.5 496,131.5" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="521" y1="129" x2="521" y2="134" stroke="#c9f3d6" stroke-width="1.6" stroke-linecap="round"/><line x1="521" y1="134" x2="545" y2="133" stroke="#c9f3d6" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M565 135 L605 135" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <ellipse cx="653.4" cy="165" rx="28" ry="9.8" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="613,162 645,178 645,148 613,132" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="677,162 645,178 645,148 677,132" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="645,116 677,132 645,148 613,132" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="673" y1="159" x2="673" y2="139" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="670.4" y1="160.3" x2="670.4" y2="140.3" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="667.8" y1="161.6" x2="667.8" y2="141.6" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="665.2" y1="162.9" x2="665.2" y2="142.9" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="662.6" y1="164.2" x2="662.6" y2="144.2" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="660" y1="165.5" x2="660" y2="145.5" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="657.4" y1="166.8" x2="657.4" y2="146.8" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="654.8" y1="168.1" x2="654.8" y2="148.1" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="652.2" y1="169.4" x2="652.2" y2="149.4" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="649.6" y1="170.7" x2="649.6" y2="150.7" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="622" y1="160.5" x2="629" y2="147" stroke="#0f3d30" stroke-width="1.5" stroke-linecap="round"/><line x1="625.5" y1="153.8" x2="635" y2="167" stroke="#0f3d30" stroke-width="1.5" stroke-linecap="round"/><line x1="619" y1="142" x2="629" y2="147" stroke="#0f3d30" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="645" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="#0f3d30">deal live</text>
+</svg>

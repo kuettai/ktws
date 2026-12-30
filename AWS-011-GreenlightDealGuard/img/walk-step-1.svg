@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">1. Write the deal rules in plain English</title>
+  <desc id="d">The rules document deal-policy.md: R1 discount 1 to 30 percent; R2 not deeper than the margin limit the look-up gave; R3 only overstock or near-expiry items; R4 1 to 7 days; R5 no age-restricted items; and look the item up first, in the same task.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="230" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">1. Write the deal rules in plain English</text>
+  <ellipse cx="132" cy="143" rx="40" ry="14" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="74,137 126,163 126,157 74,131" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="166,143 126,163 126,157 166,137" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="114,111 166,137 126,157 74,131" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="76,131 126,156 126,154 76,129" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="164,137 126,156 126,154 164,135" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="114,110 164,135 126,154 76,129" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="114" y1="115" x2="146" y2="131" stroke="#2f9e6c" stroke-width="0.9" stroke-linecap="round"/>
+  <line x1="108.6" y1="117.7" x2="132.6" y2="129.7" stroke="#2f9e6c" stroke-width="0.9" stroke-linecap="round"/>
+  <line x1="103.2" y1="120.4" x2="131.2" y2="134.4" stroke="#2f9e6c" stroke-width="0.9" stroke-linecap="round"/>
+  <line x1="97.8" y1="123.1" x2="117.8" y2="133.1" stroke="#2f9e6c" stroke-width="0.9" stroke-linecap="round"/>
+  <line x1="92.4" y1="125.8" x2="118.4" y2="138.8" stroke="#2f9e6c" stroke-width="0.9" stroke-linecap="round"/>
+  <line x1="87" y1="128.5" x2="103" y2="136.5" stroke="#2f9e6c" stroke-width="0.9" stroke-linecap="round"/>
+  <text x="120" y="200" text-anchor="middle" font-size="12" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">deal-policy.md</text>
+  <rect x="240" y="56" width="450" height="150" rx="8" fill="#ffffff" stroke="#5cc58a"/>
+  <text x="250" y="75" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">R1  discount 1-30%</text>
+  <text x="250" y="92" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">R2  not past the look-up's margin limit</text>
+  <text x="250" y="109" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">R3  only overstock or near-expiry</text>
+  <text x="250" y="126" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">R4  1-7 days</text>
+  <text x="250" y="143" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">R5  no age-restricted items</text>
+  <text x="250" y="160" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">+   look the item up first (get_sku)</text>
+  <text x="250" y="177" font-size="12" fill="#0f3d30">    the reason text never changes a rule</text>
+</svg>

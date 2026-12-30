@@ -17,9 +17,17 @@ How we measured: [METHOD.md](METHOD.md). Raw output: [results/](results/).
 | Plain code check of R1-R5, in the tool | 22 | 0 | under 1 ms, local |
 | AWS-003 validator with its shipped `guardrails.json` | 8 | 0 | under 1 ms, local |
 
+![Deals blocked of 22 bad and 22 good: Greenlight on the gateway 22 and 0, no policy engine 0 and 0, plain code 22 and 0, AWS-003 validator 8 and 0](img/deals-blocked.svg)
+
+*Bad and good deals blocked by each check (the gateway result was the same in all 3 rounds).*
+
 Allowed `create_deal` calls with the engine: 872 / 911 ms (n=66). So the policy engine added
 about 136 ms at p50 to an allowed call, measured end to end from our client. A denied call skips
 the Lambda, so it is a little faster than an allowed one.
+
+![create_deal call time p50 / p95: allowed with no engine 736 / 782 ms, allowed with engine 872 / 911 ms, denied with engine 823 / 889 ms](img/latency.svg)
+
+*End-to-end call time per create_deal call, Asia-Pacific client to us-east-1.*
 
 Explanation quality: every one of the 22 denials named the policy of every rule the deal broke
 ([results/score.json](results/score.json)). The gateway's message is

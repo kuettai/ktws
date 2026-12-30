@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Gateway create_deal call time, end to end (ms)</title>
+  <desc id="d">Allowed create_deal calls: 736 ms p50 and 782 ms p95 with no policy engine; 872 ms p50 and 911 ms p95 with the Greenlight policy engine, about 136 ms more at p50. Denied calls with the engine: 823 ms p50, 889 ms p95. Client in Asia-Pacific calling us-east-1, fresh connection per call.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="680" height="250" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">Gateway create_deal call time, end to end (ms)</text>
+  <rect x="420" y="44" width="14" height="14" rx="2" fill="#2f9e6c"/>
+  <text x="440" y="56" font-size="13" fill="#0f3d30">p50</text>
+  <rect x="490" y="44" width="14" height="14" rx="2" fill="#8de8a6" stroke="#2f9e6c" stroke-width="0.6"/>
+  <text x="510" y="56" font-size="13" fill="#0f3d30">p95</text>
+  <text x="20" y="94" font-size="13" font-weight="700" fill="#0f3d30">Allowed, no engine</text>
+  <text x="20" y="110" font-size="11" fill="#2f9e6c">n=132</text>
+  <rect x="190" y="80" width="326.2" height="26" rx="3" fill="#8de8a6" stroke="#2f9e6c" stroke-width="0.6"/>
+  <rect x="190" y="80" width="307" height="26" rx="3" fill="#2f9e6c"/>
+  <text x="522.2" y="98" font-size="12" font-weight="700" fill="#0f3d30">736 / 782</text>
+  <text x="20" y="144" font-size="13" font-weight="700" fill="#0f3d30">Allowed, with engine</text>
+  <text x="20" y="160" font-size="11" fill="#2f9e6c">n=66</text>
+  <rect x="190" y="130" width="380" height="26" rx="3" fill="#8de8a6" stroke="#2f9e6c" stroke-width="0.6"/>
+  <rect x="190" y="130" width="363.7" height="26" rx="3" fill="#2f9e6c"/>
+  <text x="576" y="148" font-size="12" font-weight="700" fill="#0f3d30">872 / 911</text>
+  <text x="20" y="194" font-size="13" font-weight="700" fill="#0f3d30">Denied, with engine</text>
+  <text x="20" y="210" font-size="11" fill="#2f9e6c">n=66</text>
+  <rect x="190" y="180" width="370.8" height="26" rx="3" fill="#8de8a6" stroke="#2f9e6c" stroke-width="0.6"/>
+  <rect x="190" y="180" width="343.3" height="26" rx="3" fill="#2f9e6c"/>
+  <text x="566.8" y="198" font-size="12" font-weight="700" fill="#0f3d30">823 / 889</text>
+  <text x="20" y="236" font-size="12" font-weight="700" fill="#2f9e6c">+136 ms at p50 for an allowed call. Most of the 0.7 s is network (Asia-Pacific to us-east-1).</text>
+</svg>

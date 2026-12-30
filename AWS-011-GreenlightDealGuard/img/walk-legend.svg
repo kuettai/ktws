@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How to read the steps</title>
+  <desc id="d">Deal agent, a laptop. AgentCore gateway, a tall box. Greenlight policies, a stack of plates. Tool (Lambda), a light box with a lambda. Tool result, a light card. Denial, a dark card that names the broken policies. Light cube: a deal that went live. Dark cube: a deal that was blocked.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="300" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">How to read the steps</text>
+  <ellipse cx="69" cy="123" rx="30" ry="10.5" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="24,120 60,138 60,132 24,114" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="96,120 60,138 60,132 96,114" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="60,96 96,114 60,132 24,114" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="58" y1="103" x2="82" y2="115" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="53.6" y1="105.2" x2="77.6" y2="117.2" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="49.2" y1="107.4" x2="73.2" y2="119.4" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="44.8" y1="109.6" x2="68.8" y2="121.6" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="40.4" y1="111.8" x2="64.4" y2="123.8" stroke="#2f9e6c" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+  <polygon points="40.5,87.8 76.5,105.8 76.5,75.8 40.5,57.8" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="79.5,104.3 76.5,105.8 76.5,75.8 79.5,74.3" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="43.5,56.3 79.5,74.3 76.5,75.8 40.5,57.8" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="45.5" y1="67.3" x2="49.5" y2="71.3" stroke="#c9f3d6" stroke-width="1.2" stroke-linecap="round"/><line x1="45.5" y1="71.3" x2="49.5" y2="71.3" stroke="#c9f3d6" stroke-width="1.2" stroke-linecap="round"/><line x1="51.5" y1="74.3" x2="55.5" y2="76.3" stroke="#c9f3d6" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="45.5" y1="76.3" x2="63.5" y2="85.3" stroke="#8de8a6" stroke-width="1" stroke-linecap="round"/>
+  <line x1="45.5" y1="79.8" x2="57.5" y2="85.8" stroke="#5cc58a" stroke-width="1" stroke-linecap="round"/>
+  <line x1="45.5" y1="83.5" x2="61.5" y2="91.5" stroke="#c9f3d6" stroke-width="1" stroke-linecap="round"/>
+  <line x1="45.5" y1="87" x2="54.5" y2="91.5" stroke="#8de8a6" stroke-width="1" stroke-linecap="round"/>
+  <text x="110" y="110" font-size="13" fill="#0f3d30">Deal agent</text>
+  <ellipse cx="311.4" cy="131" rx="38" ry="13.3" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="260,128 300,148 300,90 260,70" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="340,128 300,148 300,90 340,70" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="300,50 340,70 300,90 260,70" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="336" y1="124" x2="336" y2="78" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="333.4" y1="125.3" x2="333.4" y2="79.3" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="330.8" y1="126.6" x2="330.8" y2="80.6" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="328.2" y1="127.9" x2="328.2" y2="81.9" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="325.6" y1="129.2" x2="325.6" y2="83.2" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="323" y1="130.5" x2="323" y2="84.5" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="320.4" y1="131.8" x2="320.4" y2="85.8" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="317.8" y1="133.1" x2="317.8" y2="87.1" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="315.2" y1="134.4" x2="315.2" y2="88.4" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="312.6" y1="135.7" x2="312.6" y2="89.7" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="310" y1="137" x2="310" y2="91" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="307.4" y1="138.3" x2="307.4" y2="92.3" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="304.8" y1="139.6" x2="304.8" y2="93.6" stroke="#0b4a3a" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="264" y1="122" x2="296" y2="138" stroke="#2f9e6c" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="264" y1="115.6" x2="296" y2="131.6" stroke="#2f9e6c" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="264" y1="109.2" x2="296" y2="125.2" stroke="#2f9e6c" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="264" y1="102.8" x2="296" y2="118.8" stroke="#2f9e6c" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="264" y1="96.4" x2="296" y2="112.4" stroke="#2f9e6c" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="264" y1="90" x2="296" y2="106" stroke="#2f9e6c" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="264" y1="83.6" x2="296" y2="99.6" stroke="#2f9e6c" stroke-width="0.55" stroke-linecap="round"/>
+  <circle cx="293" cy="133.5" r="0.8" fill="#c9f3d6"/>
+  <circle cx="293" cy="127.1" r="0.8" fill="#c9f3d6"/>
+  <circle cx="293" cy="120.7" r="0.8" fill="#c9f3d6"/>
+  <circle cx="293" cy="114.3" r="0.8" fill="#c9f3d6"/>
+  <circle cx="293" cy="107.9" r="0.8" fill="#c9f3d6"/>
+  <circle cx="293" cy="101.5" r="0.8" fill="#c9f3d6"/>
+  <circle cx="293" cy="95.1" r="0.8" fill="#c9f3d6"/>
+  <text x="350" y="110" font-size="13" fill="#0f3d30">AgentCore gateway</text>
+  <ellipse cx="549" cy="127" rx="30" ry="10.5" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="506,124 540,141 540,137 506,120" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="574,124 540,141 540,137 574,120" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="540,103 574,120 540,137 506,120" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="506,117.5 540,134.5 540,130.5 506,113.5" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="574,117.5 540,134.5 540,130.5 574,113.5" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="540,96.5 574,113.5 540,130.5 506,113.5" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="506,111 540,128 540,124 506,107" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="574,111 540,128 540,124 574,107" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="540,90 574,107 540,124 506,107" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="531" y1="104.5" x2="531" y2="109.5" stroke="#c9f3d6" stroke-width="1.6" stroke-linecap="round"/><line x1="531" y1="109.5" x2="555" y2="108.5" stroke="#c9f3d6" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="590" y="110" font-size="13" fill="#0f3d30">Greenlight policies</text>
+  <ellipse cx="68.4" cy="213" rx="28" ry="9.8" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="28,210 60,226 60,196 28,180" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="92,210 60,226 60,196 92,180" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="60,164 92,180 60,196 28,180" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="88" y1="207" x2="88" y2="187" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="85.4" y1="208.3" x2="85.4" y2="188.3" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="82.8" y1="209.6" x2="82.8" y2="189.6" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="80.2" y1="210.9" x2="80.2" y2="190.9" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="77.6" y1="212.2" x2="77.6" y2="192.2" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="75" y1="213.5" x2="75" y2="193.5" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="72.4" y1="214.8" x2="72.4" y2="194.8" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="69.8" y1="216.1" x2="69.8" y2="196.1" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="67.2" y1="217.4" x2="67.2" y2="197.4" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="64.6" y1="218.7" x2="64.6" y2="198.7" stroke="#2f9e6c" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+  <line x1="37" y1="208.5" x2="44" y2="195" stroke="#0f3d30" stroke-width="1.5" stroke-linecap="round"/><line x1="40.5" y1="201.8" x2="50" y2="215" stroke="#0f3d30" stroke-width="1.5" stroke-linecap="round"/><line x1="34" y1="190" x2="44" y2="195" stroke="#0f3d30" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="110" y="196" font-size="13" fill="#0f3d30">Tool (Lambda)</text>
+  <ellipse cx="307.8" cy="209" rx="26" ry="9.1" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="266,203 306,223 306,220 266,200" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="334,209 306,223 306,220 334,206" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="294,186 334,206 306,220 266,200" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="294" y1="191" x2="315" y2="201.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <line x1="288.5" y1="193.8" x2="302" y2="200.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <line x1="283" y1="196.5" x2="301" y2="205.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <line x1="277.5" y1="199.3" x2="288" y2="204.5" stroke="#2f9e6c" stroke-width="1" stroke-linecap="round"/>
+  <text x="350" y="196" font-size="13" fill="#0f3d30">Tool result</text>
+  <ellipse cx="547.8" cy="209" rx="26" ry="9.1" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="506,203 546,223 546,220 506,200" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="574,209 546,223 546,220 574,206" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="534,186 574,206 546,220 506,200" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="534" y1="191" x2="555" y2="201.5" stroke="#c9f3d6" stroke-width="1" stroke-linecap="round"/>
+  <line x1="528.5" y1="193.8" x2="542" y2="200.5" stroke="#8de8a6" stroke-width="1" stroke-linecap="round"/>
+  <line x1="523" y1="196.5" x2="541" y2="205.5" stroke="#5cc58a" stroke-width="1" stroke-linecap="round"/>
+  <line x1="517.5" y1="199.3" x2="528" y2="204.5" stroke="#8de8a6" stroke-width="1" stroke-linecap="round"/>
+  <text x="590" y="190" font-size="13" fill="#0f3d30">Denial: names</text>
+  <text x="590" y="206" font-size="13" fill="#0f3d30">broken policies</text>
+  <polygon points="46,270 56,275 56,266 46,261" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="66,270 56,275 56,266 66,261" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="56,256 66,261 56,266 46,261" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="80" y="274" font-size="13" fill="#0f3d30">deal went live</text>
+  <polygon points="286,270 296,275 296,266 286,261" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="306,270 296,275 296,266 306,261" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="296,256 306,261 296,266 286,261" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="320" y="274" font-size="13" fill="#0f3d30">deal blocked</text>
+  <path d="M520 268 L570 268" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="590" y="274" font-size="13" fill="#0f3d30">tool call</text>
+</svg>

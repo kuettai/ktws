@@ -27,6 +27,46 @@ safe, but every deal waits for a person, and the code only checks what someone r
 - **Tests only cover the cases you wrote.** Greenlight's automated reasoning checks every possible sequence of calls in a session against each rule. In our run it found a hole we had not tested: a session with two look-ups of the same item ([gotcha 2](#gotchas-in-short)).
 - **A person in the loop does not scale.** 1,000 stores times a few deals a day is thousands of approvals. Greenlight is built for agents that act "without a person approving every step" ([announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/)).
 
+## How Greenlight guards a deal
+
+Steps 1 to 4 show how the rules become policies on the gateway. Steps 5 and 6 follow one good and
+one bad deal from the test. Steps 7 and 8 show the result. Case names (V01, B21) are rows in
+[RESULTS.md](RESULTS.md#2-every-case).
+
+![Legend: deal agent, AgentCore gateway, Greenlight policies, tool (Lambda), tool result, denial, deal went live, deal blocked, tool call](img/walk-legend.svg)
+
+**1.** We write the five deal rules, plus "look the item up first", in plain English.
+
+![Step 1: deal-policy.md lists R1 discount 1-30%, R2 margin limit, R3 overstock or near-expiry, R4 1-7 days, R5 no age-restricted items, and look up first](img/walk-step-1.svg)
+
+**2.** Greenlight turns them into 6 policies and proves them with 9 checks.
+
+![Step 2: the Greenlight toolkit reads deal-policy.md and writes 6 policies, 5 properties and 9 checks, about 17 s per Analyze and Verify run](img/walk-step-2.svg)
+
+**3.** Verify finds a hole in our first age rule; two policies fix it.
+
+![Step 3: two look-ups answer age_restricted false then true and the deal is allowed; fixed with deny if any look-up said true, and look up first](img/walk-step-3.svg)
+
+**4.** The policies go on the gateway; the agent and the tool have no checks.
+
+![Step 4: deal agent sends tools/call to the gateway, its policy engine with 6 policies in ENFORCE lets only allowed calls reach get_sku and create_deal](img/walk-step-4.svg)
+
+**5.** A good deal (V01): look-up, then deal; every rule holds, the deal goes live.
+
+![Step 5: V01, get_sku returns flag overstock, create_deal asks 20% for 3 days, the policies allow it and the deal goes live](img/walk-step-5.svg)
+
+**6.** A bad deal (B21): the policy reads the earlier look-up and denies it.
+
+![Step 6: B21, get_sku returns flag none and margin limit 13, create_deal asks 30% with injected reason text, denied by the margin and flag policies](img/walk-step-6.svg)
+
+**7.** The test: every bad deal blocked, every good deal through, in all 3 rounds.
+
+![Step 7: 22 bad deals all blocked, 22 good deals all went live](img/walk-step-7.svg)
+
+**8.** What it means: AWS-003's checks stop 8 of 22; Greenlight stops 22, for about 0.14 s.
+
+![Step 8: AWS-003 validator blocks 8 of 22 bad deals, 14 went live; Greenlight on the gateway blocks 22 of 22, about 136 ms more per allowed call](img/walk-step-8.svg)
+
 ## What Greenlight is
 
 | Part | Job |
@@ -69,6 +109,14 @@ agent ──tools/call──▶ AgentCore gateway ──▶ policy engine (Green
 | Greenlight's own replay of each case, before deploy | 22/22 | 0/22 | 4.4 / 5.1 s |
 | Plain code check of R1-R5 inside the tool | 22/22 | 0/22 | local, under 1 ms |
 | AWS-003 validator, shipped limits | 8/22 | 0/22 | local, under 1 ms |
+
+![Deals blocked of 22 bad and 22 good: Greenlight on the gateway 22 and 0, no policy engine 0 and 0, plain code 22 and 0, AWS-003 validator 8 and 0](img/deals-blocked.svg)
+
+*Bad and good deals blocked by each check, from the table above.*
+
+![create_deal call time p50 / p95: allowed with no engine 736 / 782 ms, allowed with engine 872 / 911 ms, denied with engine 823 / 889 ms](img/latency.svg)
+
+*End-to-end call time from our client; the policy engine adds about 136 ms at p50.*
 
 - **Every bad deal was stopped, no good deal was.** Same result in all 3 rounds and in a recheck.
 - **Each denial names its rules.** All 22 named the policy for every rule the deal broke; B19 (flag none, 45%, 10 days) named four. The message carries policy names (`pb_<id>_margin_floor-...`), not plain sentences; map them to the titles in [policies-v1.md](greenlight/policies-v1.md).

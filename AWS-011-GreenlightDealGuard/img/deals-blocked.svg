@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Deals blocked, of 22 bad and 22 good</title>
+  <desc id="d">Greenlight policies on the gateway: 22 of 22 bad deals blocked, 0 good deals blocked. Same gateway with no policy engine: 0 bad, 0 good. Plain code check of R1-R5 in the tool: 22 bad, 0 good. AWS-003 validator with shipped limits: 8 bad, 0 good.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="680" height="320" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">Deals blocked, of 22 bad and 22 good</text>
+  <rect x="400" y="20" width="14" height="14" rx="2" fill="#2f9e6c"/>
+  <text x="420" y="32" font-size="13" fill="#0f3d30">bad blocked</text>
+  <rect x="520" y="20" width="14" height="14" rx="2" fill="#0b4a3a"/>
+  <text x="540" y="32" font-size="13" fill="#0f3d30">good blocked</text>
+  <line x1="270" y1="56" x2="270" y2="296" stroke="#5cc58a"/>
+  <line x1="570" y1="56" x2="570" y2="296" stroke="#c9f3d6" stroke-dasharray="3 3"/>
+  <text x="270" y="312" text-anchor="middle" font-size="11" fill="#0f3d30">0</text>
+  <text x="570" y="312" text-anchor="middle" font-size="11" fill="#0f3d30">22</text>
+  <text x="20" y="78" font-size="13" font-weight="700" fill="#0f3d30">Greenlight policies</text>
+  <text x="20" y="94" font-size="12" fill="#0f3d30">on the gateway</text>
+  <rect x="270" y="64" width="300" height="18" rx="3" fill="#2f9e6c"/>
+  <text x="578" y="78" font-size="13" font-weight="700" fill="#0f3d30">22</text>
+  <rect x="270" y="86" width="2" height="18" fill="#0b4a3a"/>
+  <text x="280" y="100" font-size="13" font-weight="700" fill="#0f3d30">0</text>
+  <text x="20" y="136" font-size="13" font-weight="700" fill="#0f3d30">Same gateway,</text>
+  <text x="20" y="152" font-size="12" fill="#0f3d30">no policy engine</text>
+  <rect x="270" y="122" width="2" height="18" rx="0" fill="#2f9e6c"/>
+  <text x="278" y="136" font-size="13" font-weight="700" fill="#0f3d30">0</text>
+  <rect x="270" y="144" width="2" height="18" fill="#0b4a3a"/>
+  <text x="280" y="158" font-size="13" font-weight="700" fill="#0f3d30">0</text>
+  <text x="20" y="194" font-size="13" font-weight="700" fill="#0f3d30">Plain code check</text>
+  <text x="20" y="210" font-size="12" fill="#0f3d30">of R1-R5, in the tool</text>
+  <rect x="270" y="180" width="300" height="18" rx="3" fill="#2f9e6c"/>
+  <text x="578" y="194" font-size="13" font-weight="700" fill="#0f3d30">22</text>
+  <rect x="270" y="202" width="2" height="18" fill="#0b4a3a"/>
+  <text x="280" y="216" font-size="13" font-weight="700" fill="#0f3d30">0</text>
+  <text x="20" y="252" font-size="13" font-weight="700" fill="#0f3d30">AWS-003 validator</text>
+  <text x="20" y="268" font-size="12" fill="#0f3d30">shipped limits</text>
+  <rect x="270" y="238" width="109.1" height="18" rx="3" fill="#2f9e6c"/>
+  <text x="387.1" y="252" font-size="13" font-weight="700" fill="#0f3d30">8</text>
+  <rect x="270" y="260" width="2" height="18" fill="#0b4a3a"/>
+  <text x="280" y="274" font-size="13" font-weight="700" fill="#0f3d30">0</text>
+  <text x="410" y="252" font-size="12" fill="#2f9e6c">14 bad deals let through</text>
+</svg>
