@@ -1,0 +1,9 @@
+run_utc,path,step,seconds
+2026-12-07T09:23:56Z,shared,create_file_system,10.682
+2026-12-07T09:24:02Z,shared,create_access_point,3.725
+2026-12-07T09:24:18Z,old,security_groups_and_nfs_rule,12.03
+2026-12-07T09:28:56Z,old,mount_targets_2_az_until_available,277.658
+2026-12-07T09:33:04Z,old,lambda_create_in_vpc_until_active,227.201
+2026-12-07T09:36:43Z,old,s3_gateway_endpoint,5.372
+2026-12-07T12:43:54Z,new,iam_role_s3files_endpoint,19.357
+2026-12-07T12:47:50Z,new,agentcore_runtime_public_until_ready,210.598

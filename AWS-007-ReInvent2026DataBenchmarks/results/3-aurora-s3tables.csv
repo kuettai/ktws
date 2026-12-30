@@ -1,0 +1,6 @@
+run_utc,path,rows_inserted,first_order_id,lag_to_visible_s,detail
+2026-12-07T09:29:20Z,integration,1000,100001,95.4,polls=12
+2026-12-07T09:33:24Z,integration,1000,101001,223.8,polls=26
+2026-12-07T09:37:20Z,integration,1000,102001,215.8,polls=25
+2026-12-07T09:52:06Z,export_to_s3,1000,103001,866.4,status=COMPLETE;rows_seen=1000;task=rrb-b3-exp-093743
+2026-12-07T10:05:55Z,export_to_s3,1000,104001,829.3,status=COMPLETE;rows_seen=1000;task=rrb-b3-exp-095209
