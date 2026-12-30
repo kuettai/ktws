@@ -1,0 +1,12 @@
+{"arm":"gp3","test":"randwrite4k_qd4","round":1,"iops":4013,"mbs":16.43,"p50_us":987.136,"p99_us":1269.76,"p999_us":1482.752,"mean_us":990}
+{"arm":"maz","test":"randwrite4k_qd4","round":1,"iops":2805,"mbs":11.49,"p50_us":1400.832,"p99_us":1744.896,"p999_us":2736.128,"mean_us":1417}
+{"arm":"gp3","test":"randwrite4k_qd8","round":1,"iops":8121,"mbs":33.26,"p50_us":978.944,"p99_us":1269.76,"p999_us":1515.52,"mean_us":980}
+{"arm":"maz","test":"randwrite4k_qd8","round":1,"iops":5617,"mbs":23.01,"p50_us":1400.832,"p99_us":1794.048,"p999_us":2998.272,"mean_us":1417}
+{"arm":"gp3","test":"randwrite4k_qd16","round":1,"iops":16246,"mbs":66.54,"p50_us":978.944,"p99_us":1269.76,"p999_us":1466.368,"mean_us":981}
+{"arm":"maz","test":"randwrite4k_qd16","round":1,"iops":11771,"mbs":48.21,"p50_us":1335.296,"p99_us":1875.968,"p999_us":3325.952,"mean_us":1355}
+{"arm":"maz","test":"randwrite4k_qd4","round":2,"iops":2775,"mbs":11.37,"p50_us":1417.216,"p99_us":1810.432,"p999_us":3096.576,"mean_us":1432}
+{"arm":"gp3","test":"randwrite4k_qd4","round":2,"iops":3960,"mbs":16.22,"p50_us":995.328,"p99_us":1302.528,"p999_us":1499.136,"mean_us":1003}
+{"arm":"maz","test":"randwrite4k_qd8","round":2,"iops":5813,"mbs":23.81,"p50_us":1368.064,"p99_us":1662.976,"p999_us":2572.288,"mean_us":1370}
+{"arm":"gp3","test":"randwrite4k_qd8","round":2,"iops":8165,"mbs":33.44,"p50_us":970.752,"p99_us":1269.76,"p999_us":1466.368,"mean_us":974}
+{"arm":"maz","test":"randwrite4k_qd16","round":2,"iops":11689,"mbs":47.88,"p50_us":1351.68,"p99_us":1679.36,"p999_us":2473.984,"mean_us":1364}
+{"arm":"gp3","test":"randwrite4k_qd16","round":2,"iops":16207,"mbs":66.38,"p50_us":978.944,"p99_us":1286.144,"p999_us":1499.136,"mean_us":983}
