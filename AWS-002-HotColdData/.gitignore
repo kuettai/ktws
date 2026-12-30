@@ -7,3 +7,4 @@ cdk.context.json
 build/
 .local-state/
 *.js.map
+LIVE_RUN.md

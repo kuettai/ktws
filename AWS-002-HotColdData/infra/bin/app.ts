@@ -22,4 +22,5 @@ new HcdStack(app, 'HcdStack', {
   scheduleTimezone: ctx('scheduleTimezone'),
   schedulesEnabled: ctx('schedulesEnabled') === 'true',
   s3tablesEndpoint: ctx('s3tablesEndpoint') !== 'false',
+  projectTag: ctx('projectTag'),
 });

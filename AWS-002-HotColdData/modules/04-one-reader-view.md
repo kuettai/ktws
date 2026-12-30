@@ -1,7 +1,5 @@
 # M04 — One reader view (60m)
 
-> **Preview** — the local lab is tested; the lake queries on Aurora are not yet run from this guide.
-
 ## Objectives
 - Query S3 Tables from Aurora PostgreSQL with lake queries (foreign tables).
 - Build one view per table: Aurora's hot days UNION ALL the lake's history.
@@ -73,8 +71,11 @@ uv run python -m hcd.local sql "EXPLAIN SELECT count(*) FROM rpt.sales_txn WHERE
 cd ..
 ```
 
-The old day's plan scans only `lake.sales_txn`. Today's plan scans one partition,
-`hot.sales_txn_p<today>`. Try a range across the boundary: both sides, still only the days asked for.
+The old day's plan scans only `lake.sales_txn`: no `hot.*` partition at all. Today's plan scans
+one Aurora partition, `hot.sales_txn_p<today>`. It still lists the lake side, with the filter
+`sale_date < <boundary> AND sale_date = <today>`: that can match nothing, so it returns at once
+(locally an index lookup; on Aurora the lake side shows `EMPTY_RESULT`). Try a range across the
+boundary: both sides, still only the days asked for.
 
 ## 5. On AWS: the same queries on the reader instance
 

@@ -49,4 +49,5 @@ extra and the dev group), so `uv sync` gets it.
 ## Also worth knowing
 
 - **The `s3tables` interface endpoint is needed** when Aurora is in private subnets with no NAT: Aurora calls the S3 Tables API (`GetTable`) from inside the VPC; the S3 gateway endpoint only covers the data files. Without it, lake queries time out. The Glue job uses the same endpoint for the Iceberg REST catalog.
+- **Spark cannot read PyIceberg's booleans with the vectorized reader.** PyIceberg writes Parquet booleans with RLE encoding; Iceberg's vectorized Spark reader stops with `Cannot support vectorized reads for column [deleted] ... with encoding RLE`. The Glue job sets `spark.sql.iceberg.vectorization.enabled=false` (`infra/lib/hcd-stack.ts`). Aurora's lake queries read the same files without trouble.
 - **A deleted table bucket's name** stays reserved for a few minutes; a deploy right after `cdk destroy` can fail with `409`. Wait and retry.

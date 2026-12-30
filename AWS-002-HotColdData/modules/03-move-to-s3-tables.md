@@ -1,7 +1,5 @@
 # M03 — Move to S3 Tables (90m)
 
-> **Preview** — the local lab is tested; the Glue job on AWS is not yet run from this guide.
-
 ## Objectives
 - Pick exactly the day partitions that are older than the hot window.
 - Move a day safely: merge into the lake, verify every row, then drop it and move the boundary in one transaction.
