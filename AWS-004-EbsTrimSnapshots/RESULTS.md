@@ -112,3 +112,60 @@ TRIM never changes snapshots you already have. When we deleted the two snapshots
 and after the 200 GiB delete, the TRIM-off chain stayed almost the same: the next snapshot still held
 those blocks. The TRIM-on chain dropped by the deleted data. So savings show up only after
 the older snapshots that hold deleted data expire. Short retention brings them sooner.
+
+## Windows
+
+Test run on 30 December 2026. us-east-1, m6i.large, Windows Server 2025 Datacenter
+(build 26100, AMI of 10 December 2026), AWS NVMe driver 1.8.2.53. Two new 20 GiB gp3 volumes
+(3,000 IOPS, 125 MiB/s), one with TRIM on, one off. NTFS, 4 KiB clusters, GPT, partition at 16 MiB.
+How we measured: [METHOD.md](METHOD.md#windows).
+
+What Windows saw:
+
+| Check | TRIM on | TRIM off |
+|---|---|---|
+| `fsutil behavior query DisableDeleteNotify` | NTFS 0 | NTFS 0 |
+| `fsutil fsinfo sectorinfo` | `Trim Supported` | `Trim Not Supported` |
+| `Optimize-Volume -ReTrim` | ran, 3.6 s | "not supported by the hardware" |
+
+### Big files: write 10 GiB, delete it all
+
+10 files of 1 GiB, random data. Snapshot A, delete all files, wait 30 s, snapshot B1.
+Then `Optimize-Volume -ReTrim`, snapshot B2.
+
+| Snapshot | TRIM on | TRIM off |
+|---|---|---|
+| A, after write | 10.05 | 10.05 |
+| B1, after delete only | 0.05 | 10.05 |
+| B2, after `-ReTrim` | 0.05 | 10.05 |
+| GiB freed in B1 (of 10 deleted) | **10.00** | 0.00 |
+| Extra freed by `-ReTrim` (B1 to B2) | 0.00 | 0.00 |
+
+- The delete alone freed it all. NTFS sends TRIM when a file is deleted, so no `-ReTrim` was needed. We turned off the weekly Optimize Drives task (`ScheduledDefrag`) first, so it could not run in between.
+- `FullSnapshotSizeInBytes` matched the block count on every snapshot (B1 on: 56,623,104 bytes).
+
+### Small files: holes smaller than 512 KiB
+
+On the same volumes: 40,000 files of 64 KiB (2.44 GiB), snapshot C. Delete every other file
+(1.22 GiB), snapshot D. Then `-ReTrim`, snapshot E.
+
+| Number | TRIM on | TRIM off |
+|---|---|---|
+| Snapshot C, full | 2.54 | 10.54 * |
+| Snapshot D, full | 2.54 | 10.54 |
+| GiB freed in D (of 1.22 deleted) | **0.00** | 0.00 |
+| New data stored in D | **2.50** | 0.08 |
+| GiB freed by `-ReTrim` (D to E) | 0.00 | 0.00 |
+
+\* The TRIM-off volume still holds the 10 GiB of big files deleted earlier: without TRIM, EBS never learns they are gone.
+
+Each 512 KiB block held 8 small files. Deleting every other one trimmed half of each block. Not one
+block was trimmed whole, so nothing was freed. Worse, each half-trimmed block counts as changed,
+so snapshot D stored 2.50 GiB of new blocks. The same delete without TRIM stored 0.08 GiB.
+This is the same 512 KiB rule as on Linux ([EBS processes TRIM in 512 KiB blocks](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html#ebs-trim-considerations)).
+
+### `-ReTrim` report
+
+`Optimize-Volume -ReTrim -Verbose` said "Total space trimmed = 16.44 GB" on the TRIM-on volume, with
+nothing new to trim (D to E: 0 blocks freed). Like `fstrim -v` on XFS, it reports the free space it
+walked, not what changed. Read the snapshot blocks instead.
