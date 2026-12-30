@@ -9,6 +9,47 @@ Since November 2026, EBS accepts TRIM on all volume types
 When you delete a file, the file system knows the space is free, but the disk does not.
 TRIM tells the disk. With TRIM, EBS leaves those blocks out of the **next** snapshot.
 
+## How EBS snapshots work
+
+Each cube is one block of the volume. Steps 1 to 4 show how snapshots store and free blocks
+([how snapshots work](https://docs.aws.amazon.com/ebs/latest/userguide/how_snapshots_work.html),
+[deleting incremental snapshots](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-deleting-snapshot.html#ebs-deleting-snapshot-incremental)).
+Steps 5 to 7 add TRIM.
+
+![Legend: on the volume, stored in this snapshot, points to an older snapshot, deleted file, empty, freed](img/snapshot-legend.svg)
+
+**1.** First snapshot copies every block.
+
+![Step 1: Snap 1 stores A, B, C and D](img/snapshot-step-1.svg)
+
+**2.** Later snapshots store only changed blocks.
+
+![Step 2: Snap 2 stores B2 and E, and points to A, C and D in Snap 1](img/snapshot-step-2.svg)
+
+**3.** Deleting Snap 1 frees only old B; A, C, D are still needed by Snap 2.
+
+![Step 3: Snap 1 is deleted, B is freed, A, C and D move to Snap 2](img/snapshot-step-3.svg)
+
+**3b.** Snap 2 now holds all it needs.
+
+![Step 3b: Snap 2 stores A, B2, C, D and E](img/snapshot-step-3b.svg)
+
+**4.** Deleting a middle snapshot frees B2; E moves to Snap 3.
+
+![Step 4: Snap 2 is deleted, B2 is freed, E moves to Snap 3](img/snapshot-step-4.svg)
+
+**5.** TRIM off: deleted files still look like data, nothing freed.
+
+![Step 5: files B3 and D are deleted, Snap 4 still points to them](img/snapshot-step-5.svg)
+
+**6.** TRIM on: EBS is told B3 and D are free, Snap 4 skips them.
+
+![Step 6: with TRIM, B3 and D are empty and Snap 4 leaves them out](img/snapshot-step-6.svg)
+
+**7.** When Snap 3 expires, B3 and D are freed.
+
+![Step 7: Snap 3 expires, B3 and D are freed, A, C and E move to Snap 4](img/snapshot-step-7.svg)
+
 ## Status
 
 | Part | State |
