@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Step map: phases S, 0 to 8, and C</title>
+  <desc id="d">Phases in order: S set up org and Identity Center (gate), 0 preflight (gate), 1 make key (gate), 2 copy key (gate), 3 admin IAM (optional), 4 switch key (gate), 5 add Region (gate), 6 IdP ACS URL (optional), 7 create Quick (gate), 8 tests, C cleanup. Diamonds are gates: the phase must pass before the next starts. Circles have no gate or run only if needed.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#333"/></marker>
+  </defs>
+  <rect width="1000" height="260" rx="8" fill="#ffffff"/>
+  <!-- zig-zag links: nodes at x = 50 + 90*i, y = 80 (even) or 160 (odd) -->
+  <path d="M50 80 L140 160 L230 80 L320 160 L410 80 L500 160 L590 80 L680 160 L770 80 L860 160 L950 80" fill="none" stroke="#333" stroke-width="1.5"/>
+  <!-- gates: diamonds -->
+  <g fill="#212121">
+    <path d="M50 58 L72 80 L50 102 L28 80 Z"/>
+    <path d="M140 138 L162 160 L140 182 L118 160 Z"/>
+    <path d="M230 58 L252 80 L230 102 L208 80 Z"/>
+    <path d="M320 138 L342 160 L320 182 L298 160 Z"/>
+    <path d="M500 138 L522 160 L500 182 L478 160 Z"/>
+    <path d="M590 58 L612 80 L590 102 L568 80 Z"/>
+    <path d="M770 58 L792 80 L770 102 L748 80 Z"/>
+  </g>
+  <!-- no gate / optional: circles -->
+  <g fill="#fff" stroke="#212121" stroke-width="1.8">
+    <circle cx="410" cy="80" r="19" stroke-dasharray="4 3"/>
+    <circle cx="680" cy="160" r="19" stroke-dasharray="4 3"/>
+    <circle cx="860" cy="160" r="19"/>
+    <circle cx="950" cy="80" r="19"/>
+  </g>
+  <g font-weight="bold" text-anchor="middle">
+    <text x="50" y="85" fill="#fff">S</text>
+    <text x="140" y="165" fill="#fff">0</text>
+    <text x="230" y="85" fill="#fff">1</text>
+    <text x="320" y="165" fill="#fff">2</text>
+    <text x="410" y="85">3</text>
+    <text x="500" y="165" fill="#fff">4</text>
+    <text x="590" y="85" fill="#fff">5</text>
+    <text x="680" y="165">6</text>
+    <text x="770" y="85" fill="#fff">7</text>
+    <text x="860" y="165">8</text>
+    <text x="950" y="85">C</text>
+  </g>
+  <g text-anchor="middle" fill="#333">
+    <text x="50" y="44">org + IdC</text>
+    <text x="140" y="204">preflight</text>
+    <text x="230" y="44">make key</text>
+    <text x="320" y="204">copy key</text>
+    <text x="410" y="44">admin IAM</text>
+    <text x="500" y="204">switch key</text>
+    <text x="590" y="44">add Region</text>
+    <text x="680" y="204">IdP ACS URL</text>
+    <text x="770" y="44">create Quick</text>
+    <text x="860" y="204">tests</text>
+    <text x="950" y="44">cleanup</text>
+  </g>
+  <g fill="#555" font-size="12">
+    <path d="M300 232 L310 242 L300 252 L290 242 Z" fill="#212121"/>
+    <text x="318" y="246">gate: must pass before the next phase</text>
+    <circle cx="590" cy="242" r="8" fill="#fff" stroke="#212121" stroke-dasharray="3 2"/>
+    <text x="604" y="246">only if needed</text>
+    <circle cx="730" cy="242" r="8" fill="#fff" stroke="#212121"/>
+    <text x="744" y="246">no gate</text>
+  </g>
+</svg>

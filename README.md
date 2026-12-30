@@ -9,6 +9,7 @@ deployment templates. Every workshop lives in its own folder, named `{CATEGORY}-
 | [AWS-002 Hot and Cold Data](AWS-002-HotColdData/README.md) - keep 7 days in Aurora PostgreSQL, move history to S3 Tables (Iceberg), read both through one view | Intermediate (SQL and PostgreSQL) | 1 day | Tested end to end on AWS |
 | [AWS-003 Retail Deals with GenAI](AWS-003-RetailDealsGenAI/README.md) - personalized app picks, manager-approved deals, nearby deals and test-vs-control results, with Amazon Bedrock | Intermediate (reads Python) | 1-2 days | Preview: guides written, local tests pass, not yet deployed end to end |
 | [AWS-004 EBS TRIM and snapshot size](AWS-004-EbsTrimSnapshots/README.md) - short explainer: how much EBS TRIM shrinks snapshots, and how to measure it | Intermediate (Linux, AWS CLI) | 15 min read; about 2 h to repeat | Explainer: results from Dec 2026 test runs |
+| [AWS-005 Amazon Quick in another Region](AWS-005-QuickMultiRegionIdC/README.md) - short explainer: run Quick in a Region other than your IAM Identity Center home Region, with multi-Region Identity Center | Intermediate (IAM Identity Center, AWS CLI) | 15 min read | Explainer: validated against AWS docs and a read-only account check, not run end to end |
 
 ## Using a workshop
 
