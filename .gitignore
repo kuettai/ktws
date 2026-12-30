@@ -4,3 +4,4 @@ _site_src/
 .DS_Store
 __pycache__/
 .venv/
+AWS-004-EbsTrimSnapshots/LIVE_RUN.md

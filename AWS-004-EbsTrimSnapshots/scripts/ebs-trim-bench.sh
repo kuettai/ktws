@@ -24,7 +24,7 @@
 # Steps (see METHOD.md):
 #   mkfs + mount -> write files -> snapshot A -> delete -> TRIM (or not) -> snapshot B
 #   -> count blocks with the EBS direct APIs -> optional fio
-# Snapshots are tagged Project=ebs-trim-bench and are NOT deleted. They cost money.
+# Snapshots are tagged Project=$PROJECT_TAG (default ebs-trim-bench) and are NOT deleted. They cost money.
 
 set -euo pipefail
 
@@ -38,8 +38,9 @@ DELETE=${7:-20}
 PERF=${8:-0}
 : "${AWS_REGION:?set AWS_REGION, e.g. AWS_REGION=ap-southeast-5}"
 export AWS_REGION
-MNT=/mnt/trimbench
+PROJECT_TAG=${PROJECT_TAG:-ebs-trim-bench}   # Project tag on the snapshots
 RUN="trimbench-$FS-$TRIM-$(date +%Y%m%d-%H%M%S)"
+MNT=/mnt/$RUN   # one mount point per run, so two runs can share an instance
 LOG="./$RUN.log"
 BLOCK=524288   # EBS snapshot block size, 512 KiB
 
@@ -100,7 +101,7 @@ flush() {
 snap() { # snap <label> -> prints snapshot id
   local label=$1 id state
   id=$(aws ec2 create-snapshot --volume-id "$VOL_ID" --description "$RUN $label" \
-        --tag-specifications "ResourceType=snapshot,Tags=[{Key=Name,Value=$RUN-$label},{Key=Project,Value=ebs-trim-bench}]" \
+        --tag-specifications "ResourceType=snapshot,Tags=[{Key=Name,Value=$RUN-$label},{Key=Project,Value=$PROJECT_TAG}]" \
         --query SnapshotId --output text)
   log "snapshot $label: $id started"
   while :; do
@@ -142,6 +143,12 @@ count_changed() { # count_changed <A> <B> -> "new_data left_out"
 
 perf() { # perf <label>: 4k randwrite, 4k randread, 1M seq write; 60 s each
   local name rw bs
+  # Write the whole test file first. Otherwise fio only preallocates it, and the read test
+  # reads unwritten space: ext4 returns zeros without touching the disk (IOPS above the limit).
+  if [[ ! -f $MNT/perf.dat ]]; then
+    fio --name=prep --filename="$MNT/perf.dat" --size=4G --rw=write --bs=1M --iodepth=16 \
+        --direct=1 --ioengine=libaio --refill_buffers --output-format=terse >/dev/null
+  fi
   for t in randwrite4k:randwrite:4k randread4k:randread:4k seqwrite1m:write:1M; do
     IFS=: read -r name rw bs <<<"$t"
     fio --name="$name" --filename="$MNT/perf.dat" --size=4G --rw="$rw" --bs="$bs" --iodepth=32 \
@@ -167,7 +174,7 @@ mkdir -p "$MNT"
 OPTS=noatime
 [[ $TRIM == discard ]] && OPTS=noatime,discard
 mount -o "$OPTS" "$DEV" "$MNT"
-trap 'umount "$MNT" 2>/dev/null || true' EXIT
+trap 'umount "$MNT" 2>/dev/null && rmdir "$MNT" || true' EXIT
 
 # One file after another, random data (nothing compresses), preallocated, 1 MiB direct writes.
 for i in $(seq -w 1 "$FILES"); do
@@ -203,9 +210,9 @@ API_B=$(aws ec2 describe-snapshots --snapshot-ids "$B" --query 'Snapshots[0].Ful
   echo "  snapshot B (after delete)  $B  full $(gib $(( FULL_B * BLOCK ))) GiB  (FullSnapshotSizeInBytes: $API_B)"
   echo "  deleted                    $(( DELETE * FILE_GIB )) GiB"
   echo "  discard sent by the OS     $(gib $(( D1 - D0 ))) GiB"
-  echo "  left out of B (A not in B) $(gib $(( LEFT * BLOCK ))) GiB"
+  echo "  GiB freed in B (A, not B)  $(gib $(( LEFT * BLOCK ))) GiB"
   echo "  new data in B vs A         $(gib $(( NEW * BLOCK ))) GiB"
   echo
-  echo "Snapshots are tagged Project=ebs-trim-bench. They cost money until deleted:"
+  echo "Snapshots are tagged Project=$PROJECT_TAG. They cost money until deleted:"
   echo "  aws ec2 delete-snapshot --snapshot-id $A; aws ec2 delete-snapshot --snapshot-id $B"
 } | tee -a "$LOG"

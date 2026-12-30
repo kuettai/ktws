@@ -14,13 +14,13 @@ TRIM tells the disk. With TRIM, EBS leaves those blocks out of the **next** snap
 | Part | State |
 |---|---|
 | Results | From test runs on 4 and 7 December 2026, ap-southeast-5, gp3, Amazon Linux 2023, kernel 6.18.62 |
-| Script | [scripts/ebs-trim-bench.sh](scripts/ebs-trim-bench.sh) is a cleaned-up, smaller version of the scripts we ran. It is checked with ShellCheck, not run again end to end. |
+| Script | [scripts/ebs-trim-bench.sh](scripts/ebs-trim-bench.sh) is a cleaned-up, smaller version of the scripts we ran. It passes ShellCheck. On 30 December 2026 it ran end to end in us-east-1 at small scale (2 x 100 GiB gp3, delete 20 GiB): TRIM on freed 20.00 of 20 GiB, TRIM off 0. |
 
 ## The answer
 
 TRIM works, but only for space Linux really reports as free, in whole **512 KiB** blocks.
 
-| Test: delete 200 GiB, then snapshot | GiB left out of the snapshot |
+| Test: delete 200 GiB, then snapshot | GiB freed (of 200 deleted) |
 |---|---|
 | ext4 + `fstrim` | 200 |
 | ext4 + `mount -o discard` | 200 |
@@ -49,7 +49,7 @@ Full tables and charts: [RESULTS.md](RESULTS.md). How we measured: [METHOD.md](M
 
 2. **Make Linux send TRIM.** Pick one:
     - ext4: `fstrim` (for example `sudo systemctl enable --now fstrim.timer`) or the `discard` mount option.
-    - XFS: the `discard` mount option. On kernel 6.18.62, XFS `fstrim` skipped many free extents (see [RESULTS.md](RESULTS.md#why-xfs-fstrim-left-130-gib-behind)).
+    - XFS: the `discard` mount option. On kernel 6.18.62, XFS `fstrim` skipped many free extents (see [RESULTS.md](RESULTS.md#why-xfs-fstrim-did-not-free-130-gib)).
 3. **Check it.** `lsblk -D`: `DISC-MAX` of `0B` means off. A size such as `2T` means on.
 4. **Do not trust `fstrim -v`.** On XFS it printed "1000 GiB trimmed" every time. Read the discard counters in `/sys/block/<dev>/stat` instead.
 5. **Wait for old snapshots to expire.** TRIM never changes snapshots you already have. The bill

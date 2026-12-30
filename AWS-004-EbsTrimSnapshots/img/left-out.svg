@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
-  <title id="t">GiB of the 200 deleted that left the next snapshot</title>
+  <title id="t">GiB freed in snapshot B, of the 200 GiB deleted</title>
   <desc id="d">ext4 fstrim 200, ext4 discard 200, XFS discard 200, XFS aligned fstrim 169, XFS fstrim with 10 GiB files 70, XFS default fstrim with 8 writers 24.7.</desc>
   <rect width="680" height="290" rx="8" fill="#ffffff"/>
-  <text x="20" y="28" font-size="15" font-weight="bold" fill="#222">Delete 200 GiB: how much left the next snapshot (GiB)</text>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#222">Delete 200 GiB: GiB freed in the next snapshot</text>
   <g fill="#333">
     <text x="20" y="69">ext4 + fstrim</text>
     <text x="20" y="105">ext4 + mount -o discard</text>

@@ -9,6 +9,7 @@ Needs boto3/botocore new enough to have TrimOnAttach (botocore 1.44 or newer).
 After modify, detach and reattach the volume: the setting is read at attach time.
 """
 import json
+import os
 import sys
 
 import boto3
@@ -21,7 +22,8 @@ def main(argv: list[str]) -> None:
     cmd, args = argv[2], argv[3:]
     if cmd == "create" and len(args) == 6:
         az, size, iops, thr, trim, name = args[0], int(args[1]), int(args[2]), int(args[3]), args[4], args[5]
-        tags = [{"Key": "Name", "Value": name}, {"Key": "Project", "Value": "ebs-trim-bench"}]
+        project = os.environ.get("PROJECT_TAG", "ebs-trim-bench")
+        tags = [{"Key": "Name", "Value": name}, {"Key": "Project", "Value": project}]
         r = ec2.create_volume(AvailabilityZone=az, Size=size, VolumeType="gp3", Iops=iops,
                               Throughput=thr, TrimOnAttach=trim,
                               TagSpecifications=[{"ResourceType": "volume", "Tags": tags}])
