@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">M03 data flow: the Glue job moves old days to S3 Tables</title>
+  <desc id="d">EventBridge Scheduler (nightly 02:00, created disabled) or hcd.aws tier-move starts the Glue Spark job hcd-tier-move, 2 x G.1X workers, one run at a time, in the private subnet through a Glue NETWORK connection. Per table under the run lock: 1, read a day partition older than T-7 from the Aurora writer over JDBC with IAM auth as tier_mover. 2, Iceberg MERGE into the S3 Tables table through the s3tables Iceberg REST endpoint; a higher version wins. 3, verify every row is in the lake with an equal or higher version. 4, only then in one Aurora transaction: detach and drop the partition, move hot_from to the next day, recreate rpt.&lt;table&gt;, write etl.run_log. Then the late rows. Tested run: about 2-3 minutes; a re-run moves nothing.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="780" height="520" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">M03. Merge, verify, then drop: the nightly tier move</text>
+<ellipse cx="364" cy="104" rx="28" ry="9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="332,64 360,78 360,102 332,88" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,78 388,64 388,88 360,102" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,50 388,64 360,78 332,64" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M363 82.8L385 71.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 88.8L385 77.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 94.8L385 83.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="360" y="68" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">@</text>
+<text x="404" y="80" font-size="13" font-weight="700" fill="#0f3d30">Scheduler 02:00</text>
+<text x="404" y="95" font-size="11.5" fill="#0b4a3a">or hcd.aws tier-move</text>
+<rect x="16" y="140" width="484" height="320" rx="14" fill="#f6fbf7" stroke="#2f9e6c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="32" y="450" font-size="13" font-weight="700" fill="#0b4a3a">VPC, private subnet (Glue NETWORK connection)</text>
+<ellipse cx="114" cy="244" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M86 200V230A24 12 0 0 0 110 242V212A24 12 0 0 1 86 200z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M110 212V242A24 12 0 0 0 134 230V200A24 12 0 0 1 110 212z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M86 209.9A24 12 0 0 0 134 209.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M86 219.8A24 12 0 0 0 134 219.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="110" cy="200" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="110" y="266" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">Aurora writer</text>
+<text x="110" y="281" font-size="11.5" text-anchor="middle" fill="#0b4a3a">hot.&lt;t&gt;_pYYYYMMDD</text>
+<text x="110" y="296" font-size="11.5" text-anchor="middle" fill="#0b4a3a">older than T-7</text>
+<ellipse cx="364" cy="374" rx="28" ry="9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="332,334 360,348 360,372 332,358" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,348 388,334 388,358 360,372" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,320 388,334 360,348 332,334" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M363 352.8L385 341.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 358.8L385 347.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 364.8L385 353.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="360" y="338" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">*</text>
+<text x="360" y="400" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">Glue Spark job</text>
+<text x="360" y="415" font-size="11.5" text-anchor="middle" fill="#0b4a3a">hcd-tier-move</text>
+<text x="360" y="430" font-size="11.5" text-anchor="middle" fill="#0b4a3a">2 x G.1X, one run</text>
+<ellipse cx="624" cy="244" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M596 200V230A24 12 0 0 0 620 242V212A24 12 0 0 1 596 200z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M620 212V242A24 12 0 0 0 644 230V200A24 12 0 0 1 620 212z" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M596 209.9A24 12 0 0 0 644 209.9" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<path d="M596 219.8A24 12 0 0 0 644 219.8" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<ellipse cx="620" cy="200" rx="24" ry="12" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="660" y="218" font-size="13" font-weight="700" fill="#0f3d30">S3 Tables</text>
+<text x="660" y="233" font-size="11.5" fill="#0b4a3a">history.&lt;table&gt;</text>
+<text x="660" y="248" font-size="11.5" fill="#0b4a3a">Iceberg, by day</text>
+<path d="M360 106L360 314" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="372" y="160" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">start run</text>
+<path d="M136 212L328 330" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="230" cy="250" r="8.5" fill="#0f3d30"/>
+<text x="230" y="254" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="242" y="254" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">read 1 day, JDBC</text>
+<path d="M330 348L152 244" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="100" cy="340" r="8.5" fill="#0f3d30"/>
+<text x="100" y="344" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="112" y="338" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">only then: drop day,</text>
+<text x="112" y="350" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">hot_from + 1, new view</text>
+<path d="M390 346L430 346" fill="none" stroke="#2f9e6c" stroke-width="1.6"/>
+<rect x="430" y="336" width="150" height="20" rx="10" fill="#c9f3d6" stroke="#2f9e6c" stroke-width="0.9"/>
+<text x="505.0" y="350" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">s3tables endpoint</text>
+<path d="M580 346L620 346L620 250" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="440" cy="380" r="8.5" fill="#0f3d30"/>
+<text x="440" y="384" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="452" y="384" font-size="11" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2f9e6c">Iceberg MERGE</text>
+<path d="M596 230L394 328" fill="none" stroke="#2f9e6c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<circle cx="500" cy="254" r="8.5" fill="#0f3d30"/>
+<text x="500" y="258" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="376" y="258" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">verify every row</text>
+<text x="20" y="486" font-size="11.5" fill="#0b4a3a">Tested on AWS: about 2-3 minutes per run, mostly Spark start-up; a re-run moves nothing.</text>
+<text x="20" y="504" font-size="11.5" fill="#0b4a3a">If the job dies after the MERGE, the day is in both places and the view still reads Aurora.</text>
+</svg>

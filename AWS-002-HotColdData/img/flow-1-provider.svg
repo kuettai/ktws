@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">M01 data flow: the puller asks the mock provider for changes</title>
+  <desc id="d">Step Functions runs one branch per table. 1: the puller Lambda takes the table&#x27;s run lock and reads the watermark; from_version is watermark minus a margin. 2: Step Functions calls the provider Lambda to submit a job. 3: it waits and polls the job status until FINISHED. 4: fetch; the provider writes gzip CSV pages to the S3 data bucket and returns their keys. 5: Step Functions calls the puller to load the job. 6: the puller reads the pages through the S3 gateway endpoint. 7: it loads them into Aurora in one transaction. A job returns the latest version of each key with version &gt;= from_version, deletes included as deleted = true.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="470" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">M01. Submit, poll, fetch: how a pull gets its rows</text>
+<ellipse cx="364" cy="110" rx="28" ry="9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="332,70 360,84 360,108 332,94" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,84 388,70 388,94 360,108" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,56 388,70 360,84 332,70" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M363 88.8L385 77.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 94.8L385 83.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M363 100.8L385 89.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="360" y="74" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">{}</text>
+<text x="404" y="86" font-size="13" font-weight="700" fill="#0f3d30">Step Functions</text>
+<text x="404" y="101" font-size="11.5" fill="#0b4a3a">one branch per table</text>
+<rect x="16" y="150" width="300" height="270" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="32" y="174" font-size="13" font-weight="700" fill="#0b4a3a">Outside the VPC</text>
+<rect x="404" y="150" width="300" height="270" rx="14" fill="#f6fbf7" stroke="#2f9e6c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="436" y="412" font-size="13" font-weight="700" fill="#0b4a3a">VPC, private subnets</text>
+<ellipse cx="84" cy="250" rx="28" ry="9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="52,210 80,224 80,248 52,234" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="80,224 108,210 108,234 80,248" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="80,196 108,210 80,224 52,210" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M83 228.8L105 217.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M83 234.8L105 223.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M83 240.8L105 229.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="80" y="214" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">λ</text>
+<text x="124" y="226" font-size="13" font-weight="700" fill="#0f3d30">Provider λ</text>
+<text x="124" y="241" font-size="11.5" fill="#0b4a3a">mock ERP data API</text>
+<ellipse cx="84" cy="364" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M56 320V350A24 12 0 0 0 80 362V332A24 12 0 0 1 56 320z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M80 332V362A24 12 0 0 0 104 350V320A24 12 0 0 1 80 332z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M56 329.9A24 12 0 0 0 104 329.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M56 339.8A24 12 0 0 0 104 339.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="80" cy="320" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="120" y="338" font-size="13" font-weight="700" fill="#0f3d30">S3 bucket</text>
+<text x="120" y="353" font-size="11.5" fill="#0b4a3a">mock/results/</text>
+<text x="120" y="368" font-size="11.5" fill="#0b4a3a">expire after 3 days</text>
+<ellipse cx="474" cy="250" rx="28" ry="9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="442,210 470,224 470,248 442,234" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="470,224 498,210 498,234 470,248" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="470,196 498,210 470,224 442,210" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M473 228.8L495 217.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M473 234.8L495 223.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M473 240.8L495 229.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="470" y="214" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">λ</text>
+<text x="514" y="226" font-size="13" font-weight="700" fill="#0f3d30">Puller λ</text>
+<text x="514" y="241" font-size="11.5" fill="#0b4a3a">IAM DB auth</text>
+<text x="514" y="256" font-size="11.5" fill="#0b4a3a">as etl_puller</text>
+<ellipse cx="474" cy="364" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M446 320V350A24 12 0 0 0 470 362V332A24 12 0 0 1 446 320z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M470 332V362A24 12 0 0 0 494 350V320A24 12 0 0 1 470 332z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M446 329.9A24 12 0 0 0 494 329.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M446 339.8A24 12 0 0 0 494 339.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="470" cy="320" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="510" y="338" font-size="13" font-weight="700" fill="#0f3d30">Aurora writer</text>
+<text x="510" y="353" font-size="11.5" fill="#0b4a3a">etl.watermark</text>
+<text x="510" y="368" font-size="11.5" fill="#0b4a3a">+ run lock</text>
+<path d="M340 100L120 200" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="196" cy="140" r="8.5" fill="#0f3d30"/>
+<text x="196" y="144" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="92" y="138" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">submit(table,</text>
+<text x="92" y="150" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">from_version)</text>
+<circle cx="250" cy="172" r="8.5" fill="#0f3d30"/>
+<text x="250" y="176" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="262" y="170" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">wait + poll</text>
+<text x="262" y="182" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">until FINISHED</text>
+<path d="M382 100L452 200" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="440" cy="126" r="8.5" fill="#0f3d30"/>
+<text x="440" y="130" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="452" y="124" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">begin: lock,</text>
+<text x="452" y="136" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">watermark - margin</text>
+<circle cx="458" cy="160" r="8.5" fill="#0f3d30"/>
+<text x="458" y="164" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+<text x="470" y="164" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">then: load(job)</text>
+<path d="M80 254L80 304" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="96" cy="280" r="8.5" fill="#0f3d30"/>
+<text x="96" y="284" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="108" y="284" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">fetch: gzip CSV pages</text>
+<path d="M80 364L80 400L420 400L420 236L438 236" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="240" cy="386" r="8.5" fill="#0f3d30"/>
+<text x="240" y="390" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">6</text>
+<text x="252" y="390" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">read pages (S3 gateway)</text>
+<path d="M470 254L470 304" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="486" cy="280" r="8.5" fill="#0f3d30"/>
+<text x="486" y="284" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">7</text>
+<text x="498" y="284" font-size="11" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2f9e6c">load: 1 transaction</text>
+<text x="20" y="446" font-size="11.5" fill="#0b4a3a">A job returns the latest version of each key with version &gt;= from_version. A delete is a new version with deleted = true.</text>
+</svg>

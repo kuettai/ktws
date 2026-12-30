@@ -29,6 +29,10 @@ nightly job moves it out. On 30 December, Aurora holds 24 to 30 December.
 
 ## The design on one page
 
+![Architecture of the CDK stack HcdStack. Outside the VPC: EventBridge Scheduler (two schedules, created disabled) starts the Step Functions puller every 15 minutes and the Glue tier move nightly at 02:00; Step Functions asks the mock provider Lambda to submit, poll and fetch, and the provider writes gzip CSV pages to an S3 bucket. Inside a VPC with private subnets only: the puller Lambda loads Aurora PostgreSQL Serverless v2 with COPY and MERGE, 7 days with one partition per day; the Glue Spark job moves old days to S3 Tables (Iceberg) and drops them after a check; the reader Lambda queries the Aurora reader, whose views read the lake through the s3tables endpoint](../img/arch-overview.svg)
+
+*What the stack builds, numbered in data order. The same design as a text diagram:*
+
 ```mermaid
 flowchart LR
   subgraph AWS["Your AWS account, private subnets only (no NAT, no internet gateway)"]

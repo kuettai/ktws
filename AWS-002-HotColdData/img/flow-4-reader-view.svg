@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">M04 data flow: one reader view over both tiers</title>
+  <desc id="d">hcd.aws reader invokes the reader Lambda, which runs read-only SQL on the Aurora reader endpoint as rpt_reader with IAM database auth. The view rpt.&lt;table&gt; is hot.&lt;table&gt; where the business date is on or after a literal boundary date, UNION ALL lake.&lt;table&gt; where it is before, with deleted rows hidden. lake.&lt;table&gt; is a foreign table on aurora_analytics_server: the reader reads the S3 Tables Iceberg table itself through the s3tables interface endpoint, with the AuroraAnalytics IAM role. The writer and the reader share storage. EXPLAIN for an old day shows only the lake.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="880" height="480" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">M04. One view: users query one name</text>
+<ellipse cx="76" cy="110" rx="28" ry="9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,70 72,84 72,108 44,94" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,84 100,70 100,94 72,108" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,56 100,70 72,84 44,70" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 88.8L97 77.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 94.8L97 83.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 100.8L97 89.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="74" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">&gt;_</text>
+<text x="116" y="86" font-size="13" font-weight="700" fill="#0f3d30">hcd.aws reader</text>
+<text x="116" y="101" font-size="11.5" fill="#0b4a3a">your SQL from the laptop</text>
+<rect x="16" y="140" width="604" height="300" rx="14" fill="#f6fbf7" stroke="#2f9e6c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="32" y="430" font-size="13" font-weight="700" fill="#0b4a3a">VPC, private subnets: all on the Aurora reader instance</text>
+<ellipse cx="76" cy="254" rx="28" ry="9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="44,214 72,228 72,252 44,238" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,228 100,214 100,238 72,252" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="72,200 100,214 72,228 44,214" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75 232.8L97 221.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 238.8L97 227.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M75 244.8L97 233.8" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="72" y="218" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">λ</text>
+<text x="72" y="280" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">Reader λ</text>
+<text x="72" y="295" font-size="11.5" text-anchor="middle" fill="#0b4a3a">read only,</text>
+<text x="72" y="310" font-size="11.5" text-anchor="middle" fill="#0b4a3a">as rpt_reader</text>
+<ellipse cx="254" cy="294" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M226 250V280A24 12 0 0 0 250 292V262A24 12 0 0 1 226 250z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M250 262V292A24 12 0 0 0 274 280V250A24 12 0 0 1 250 262z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M226 259.9A24 12 0 0 0 274 259.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M226 269.8A24 12 0 0 0 274 269.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="250" cy="250" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="250" y="316" font-size="13" font-weight="700" text-anchor="middle" fill="#0f3d30">rpt.&lt;table&gt;</text>
+<text x="250" y="331" font-size="11.5" text-anchor="middle" fill="#0b4a3a">one view,</text>
+<text x="250" y="346" font-size="11.5" text-anchor="middle" fill="#0b4a3a">no boundary seen</text>
+<ellipse cx="444" cy="234" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M416 190V220A24 12 0 0 0 440 232V202A24 12 0 0 1 416 190z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M440 202V232A24 12 0 0 0 464 220V190A24 12 0 0 1 440 202z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M416 199.9A24 12 0 0 0 464 199.9" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M416 209.8A24 12 0 0 0 464 209.8" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="440" cy="190" rx="24" ry="12" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="480" y="208" font-size="13" font-weight="700" fill="#0f3d30">hot.&lt;table&gt;</text>
+<text x="480" y="223" font-size="11.5" fill="#0b4a3a">date &gt;= hot_from</text>
+<ellipse cx="444" cy="364" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M416 320V350A24 12 0 0 0 440 362V332A24 12 0 0 1 416 320z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M440 332V362A24 12 0 0 0 464 350V320A24 12 0 0 1 440 332z" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M416 329.9A24 12 0 0 0 464 329.9" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<path d="M416 339.8A24 12 0 0 0 464 339.8" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<ellipse cx="440" cy="320" rx="24" ry="12" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="480" y="338" font-size="13" font-weight="700" fill="#0f3d30">lake.&lt;t&gt;</text>
+<text x="480" y="353" font-size="11.5" fill="#0b4a3a">foreign table</text>
+<ellipse cx="724" cy="344" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M696 300V330A24 12 0 0 0 720 342V312A24 12 0 0 1 696 300z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M720 312V342A24 12 0 0 0 744 330V300A24 12 0 0 1 720 312z" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M696 309.9A24 12 0 0 0 744 309.9" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<path d="M696 319.8A24 12 0 0 0 744 319.8" fill="none" stroke="#8de8a6" stroke-width="0.6"/>
+<ellipse cx="720" cy="300" rx="24" ry="12" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="760" y="318" font-size="13" font-weight="700" fill="#0f3d30">S3 Tables</text>
+<text x="760" y="333" font-size="11.5" fill="#0b4a3a">history.&lt;table&gt;</text>
+<text x="760" y="348" font-size="11.5" fill="#0b4a3a">Iceberg</text>
+<path d="M72 112L72 194" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="84" y="160" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">invoke</text>
+<path d="M102 240L222 262" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="150" cy="226" r="8.5" fill="#0f3d30"/>
+<text x="150" y="230" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="162" y="230" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">SQL</text>
+<path d="M274 248L414 206" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="300" cy="214" r="8.5" fill="#0f3d30"/>
+<text x="300" y="218" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="312" y="218" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">hot days</text>
+<path d="M274 272L414 330" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="330" cy="262" r="8.5" fill="#0f3d30"/>
+<text x="330" y="266" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="342" y="266" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0b4a3a">UNION ALL</text>
+<path d="M440 368L440 392L560 392" fill="none" stroke="#2f9e6c" stroke-width="1.6"/>
+<rect x="560" y="382" width="140" height="20" rx="10" fill="#c9f3d6" stroke="#2f9e6c" stroke-width="0.9"/>
+<text x="630.0" y="396" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f3d30">s3tables endpoint</text>
+<path d="M700 392L720 392L720 348" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="480" cy="392" r="8.5" fill="#0f3d30"/>
+<text x="480" y="396" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="480" y="414" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2f9e6c">lake query</text>
+<text x="20" y="466" font-size="11.5" fill="#0b4a3a">The boundary is a literal date, so the planner skips one side: EXPLAIN for an old day shows only the lake.</text>
+</svg>

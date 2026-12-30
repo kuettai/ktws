@@ -11,6 +11,12 @@ What you build:
 3. A **nightly Glue job** that moves days older than T-7 to **Amazon S3 Tables** (Apache Iceberg), with the same `MERGE` rule, a row-by-row check, and only then a drop. One run per table at a time.
 4. **One reader view** per table that joins Aurora's 7 days with the S3 Tables history, through Aurora PostgreSQL's Iceberg lake queries. Users query one name and never see the boundary.
 
+## Architecture
+
+![Architecture of the CDK stack HcdStack. Outside the VPC: EventBridge Scheduler (two schedules, created disabled) starts the Step Functions puller every 15 minutes and the Glue tier move nightly at 02:00; Step Functions asks the mock provider Lambda to submit, poll and fetch, and the provider writes gzip CSV pages to an S3 bucket. Inside a VPC with private subnets only: the puller Lambda reads the pages and loads Aurora PostgreSQL Serverless v2 with COPY and MERGE, 7 days with one partition per day; the Glue Spark job (2 x G.1X) reads old days, merges them into S3 Tables (hcd-lake, namespace history, Iceberg) and drops them after a check; the reader Lambda runs read-only SQL on the Aurora reader, whose views read the lake through the s3tables endpoint. About 3,000 rows a day, idle about $0.20 an hour](img/arch-overview.svg)
+
+*What the stack builds: the hot tier in Aurora (middle), the cold tier in S3 Tables (right), numbered in data order.*
+
 Every rule is built and tested **on your laptop first** (PostgreSQL 17 in Docker stands in for Aurora),
 then deployed to AWS with CDK.
 

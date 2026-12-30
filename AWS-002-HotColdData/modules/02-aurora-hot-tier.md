@@ -6,6 +6,10 @@
 - Load changes with a watermark, a run lock and a `MERGE` that only takes a higher version.
 - See soft deletes and late changes land where they should.
 
+![M02 data flow inside the Aurora writer, one transaction. 1: check the run lock is still ours, then COPY the gzip CSV pages into stg. 2: keep the latest version per key in src. 3: MERGE rows on or after hot_from into hot.table, one partition per day. 4: MERGE older rows into etl.table_late for the nightly job. 5: move the watermark, free the lock, write etl.run_log](../img/flow-2-hot-tier.svg)
+
+*One load: all five steps commit together or not at all.*
+
 ## 1. Start the deploy first (10 minutes of typing, 25 of waiting)
 
 Deploy the **reference** code now; you check your own code locally, and the stack does not change

@@ -5,6 +5,10 @@
 - Read a row: business key, business date, `version`, `deleted`.
 - Finish two rules: where the next pull starts, and which row wins inside one batch.
 
+![M01 data flow on AWS. 1: Step Functions calls the puller Lambda to take the table's run lock and read the watermark; from_version is watermark minus a margin. 2: it calls the provider Lambda to submit a job. 3: it waits and polls until FINISHED. 4: fetch, the provider writes gzip CSV pages to the S3 bucket. 5: Step Functions calls the puller to load the job. 6: the puller reads the pages through the S3 gateway endpoint. 7: it loads them into the Aurora writer in one transaction](../img/flow-1-provider.svg)
+
+*One pull on AWS: Step Functions does the waiting, the puller in the VPC never calls the provider itself.*
+
 ## Pre-built (`tiering/hcd/`)
 
 ```

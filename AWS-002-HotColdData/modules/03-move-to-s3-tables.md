@@ -6,6 +6,10 @@
 - Read the Glue job and run it on AWS.
 - Know the three S3 Tables / Iceberg gotchas before they cost you an afternoon.
 
+![M03 data flow on AWS. EventBridge Scheduler at 02:00 or hcd.aws tier-move starts the Glue Spark job hcd-tier-move (2 x G.1X, one run at a time) in the private subnet. 1: it reads one day older than T-7 from the Aurora writer over JDBC. 2: Iceberg MERGE into S3 Tables through the s3tables endpoint. 3: verify every row. 4: only then drop the day in Aurora, move hot_from one day and recreate the view. Tested: about 2-3 minutes a run](../img/flow-3-tier-move.svg)
+
+*The tier move on AWS: merge, verify, then drop, one day at a time.*
+
 ## 1. The steps, in order
 
 Read the docstring of `tiering/hcd/tier.py`. Per table, under the run lock:

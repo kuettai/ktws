@@ -6,6 +6,10 @@
 - Prove with `EXPLAIN` that an old day never reads Aurora's partitions.
 - Check the views against the expected answer.
 
+![M04 data flow on AWS. hcd.aws reader invokes the reader Lambda, which runs read-only SQL as rpt_reader on the Aurora reader. 1: the SQL names rpt.table. 2: the view reads hot.table for days on or after hot_from. 3: UNION ALL lake.table, a foreign table. 4: the reader runs a lake query on the S3 Tables Iceberg table through the s3tables endpoint](../img/flow-4-reader-view.svg)
+
+*One name for users: the view joins both tiers on the Aurora reader.*
+
 ## 1. How Aurora reads the lake
 
 Aurora PostgreSQL 17.11+ and 18.6+ can query Iceberg tables in S3 Tables directly. The stack turns
