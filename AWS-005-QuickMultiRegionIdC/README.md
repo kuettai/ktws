@@ -12,6 +12,27 @@ steps in order, the traps, a checklist and the cleanup.
 > enabling the Identity Center organization instance, is console only, and the trial was
 > cancelled there. Everything it created was removed. See [STEPS.md](STEPS.md#what-ran-live).
 
+## The struggle without it
+
+An organization instance of Identity Center lives in one primary Region
+([multi-Region Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-iam-identity-center.html)).
+Quick's agentic features are not offered in Malaysia
+([Quick Regions](https://docs.aws.amazon.com/quicksuite/latest/userguide/regions.html)), so Quick
+must go to us-east-1, away from your users. Without replication you had to build a second
+identity setup.
+
+| | Before | With multi-Region Identity Center |
+|---|---|---|
+| Identity stores | two (Malaysia + a second one) | one, copied to us-east-1 |
+| Users and groups | made twice, kept in sync by hand | changed once, in the home Region |
+| Sign-in | two portals or two passwords | one sign-in |
+| Offboarding | remove the person twice | remove once |
+
+- **A second Identity Center.** An account instance in us-east-1 works with Quick, but it is bound to one account and one Region, has no multi-account permissions, and cannot be replicated ([instance types](https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-instances.html)). Its users are a separate copy of the ones in Malaysia.
+- **Or a second organization**, with its own organization instance in us-east-1. That is a whole second set of accounts, users, groups and admins.
+- **Or skip Identity Center for Quick**, and use IAM federation or Active Directory instead ([identity methods](https://docs.aws.amazon.com/quick/latest/userguide/choosing-an-identity-method.html)). Quick users then live outside the Identity Center you already run.
+- **Every option drifts.** Two places to add, change and remove people means someone is missed. A leaver can keep Quick access after losing everything else.
+
 ## The scenario
 
 | Part | Region |

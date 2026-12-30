@@ -11,6 +11,25 @@ One idea runs through every module: **the model suggests, code decides, a person
 
 Start with [learning-plan.md](learning-plan.md), then [prereqs.md](prereqs.md).
 
+## The struggle without it
+
+Without customer profiles, a model to rank picks and a manager AI, a convenience-store app treats
+everyone the same, and nobody can say whether a deal worked.
+
+| | Before | With this workshop |
+|---|---|---|
+| Home page | same items for every customer | ranked per customer (M02, M03) |
+| Overstock, near expiry | the manager prints a sign | manager tells the AI, approves a draft rule (M04) |
+| Deal rules | written by hand, checked by eye | drafted with tools, checked by a validator |
+| Nearby stores | not shown | deals at stores near the customer (M05) |
+| Did it work? | a guess | 20 test vs 20 control stores (M06) |
+
+- **One offer for all.** Without a profile of what, when and where each customer buys, the app can only show the same banner and deals to everyone.
+- **Slow, manual deals.** A store manager with a full storeroom has to write a rule or print a sign. With the manager AI ([Bedrock tool use](https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html)), the words "my storeroom is full" become a draft rule, built on numbers from tools.
+- **No guard on money.** Hand-written rules can break the max discount or margin floor. Here one validator checks every rule at save, at approval and on every cart, and only a person makes a rule live.
+- **No proof.** Without test and control stores and pass lines set first, a rise in sales could be the season, not the deal. On our synthetic data, M06 shows items per basket +0.173 (95%: +0.112 to +0.234) and margin per basket +0.157; the generator put that lift in, so only a real pilot can prove it.
+- **Picks without checks.** Ranking uses the [Converse API](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html), but code builds the candidate list and checks every answer. The model never sets a price.
+
 ## Status
 
 | Part | State |
