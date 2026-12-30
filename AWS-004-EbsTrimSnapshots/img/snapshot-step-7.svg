@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 216" width="720" height="216" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">7. Snap 3 expires: B3 and D are freed</title>
+  <desc id="d">Snap 3: A stored, B3 freed, C stored, D freed, E stored. Snap 4: A points to an older snapshot, empty (trimmed), C points to an older snapshot, empty (trimmed), E points to an older snapshot. Arrows: blocks that stay and move to the later snapshot.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="216" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">7. Snap 3 expires: B3 and D are freed</text>
+  <rect x="150" y="68" width="520" height="58" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="102" font-size="14" font-weight="700" fill="#0f3d30">Snap 3</text>
+  <ellipse cx="204" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="176,86 200,98 200,118 176,106" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,98 224,86 224,106 200,118" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="200,74 224,86 200,98 176,86" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="200" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1">A</text>
+  <polygon points="278,74 302,86 278,98 254,86" fill="#fbf8f1" stroke="#0b4a3a" stroke-width="1.1" stroke-dasharray="3 2" transform="translate(0,20)"/>
+  <path d="M265 99L291 113M291 99L265 113" stroke="#0b4a3a" stroke-width="1.6"/>
+  <text x="278" y="110" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1" stroke="#fbf8f1" stroke-width="4" stroke-linejoin="round" aria-hidden="true">B3</text><text x="278" y="110" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0b4a3a">B3</text>
+  <ellipse cx="360" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="332,86 356,98 356,118 332,106" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="356,98 380,86 380,106 356,118" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="356,74 380,86 356,98 332,86" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="356" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1">C</text>
+  <polygon points="434,74 458,86 434,98 410,86" fill="#fbf8f1" stroke="#0b4a3a" stroke-width="1.1" stroke-dasharray="3 2" transform="translate(0,20)"/>
+  <path d="M421 99L447 113M447 99L421 113" stroke="#0b4a3a" stroke-width="1.6"/>
+  <text x="434" y="110" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1" stroke="#fbf8f1" stroke-width="4" stroke-linejoin="round" aria-hidden="true">D</text><text x="434" y="110" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0b4a3a">D</text>
+  <ellipse cx="516" cy="121" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="488,86 512,98 512,118 488,106" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="512,98 536,86 536,106 512,118" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="512,74 536,86 512,98 488,86" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="512" y="90" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1">E</text>
+  <rect x="150" y="140" width="520" height="58" rx="14" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+  <text x="30" y="174" font-size="14" font-weight="700" fill="#0f3d30">Snap 4</text>
+  <polygon points="200,146 224,158 200,170 176,158" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-dasharray="3 2" transform="translate(0,20)"/>
+  <text x="200" y="182" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#2f9e6c">A</text>
+  <polygon points="278,146 302,158 278,170 254,158" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-dasharray="3 2" transform="translate(0,20)"/>
+  <polygon points="356,146 380,158 356,170 332,158" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-dasharray="3 2" transform="translate(0,20)"/>
+  <text x="356" y="182" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#2f9e6c">C</text>
+  <polygon points="434,146 458,158 434,170 410,158" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-dasharray="3 2" transform="translate(0,20)"/>
+  <polygon points="512,146 536,158 512,170 488,158" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-dasharray="3 2" transform="translate(0,20)"/>
+  <text x="512" y="182" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#2f9e6c">E</text>
+  <path d="M200 122C226 142 226 122 200 142" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M356 122C382 142 382 122 356 142" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M512 122C538 142 538 122 512 142" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+</svg>

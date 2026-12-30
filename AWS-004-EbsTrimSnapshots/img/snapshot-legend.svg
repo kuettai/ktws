@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Legend for the snapshot steps</title>
+  <desc id="d">On the volume; Stored in this snapshot; Points to an older snapshot; Deleted file, EBS not told; Empty: TRIM told EBS; Freed, no longer billed.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="190" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+  <text x="20" y="30" font-size="15" font-weight="700" fill="#0f3d30">How to read the steps</text>
+  <ellipse cx="54" cy="97" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="26,62 50,74 50,94 26,82" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="50,74 74,62 74,82 50,94" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="50,50 74,62 50,74 26,62" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="50" y="66" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">A</text>
+  <text x="86" y="82" font-size="13" fill="#0f3d30">On the volume</text>
+  <ellipse cx="284" cy="97" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="256,62 280,74 280,94 256,82" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="280,74 304,62 304,82 280,94" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="280,50 304,62 280,74 256,62" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="280" y="66" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1">A</text>
+  <text x="316" y="82" font-size="13" fill="#0f3d30">Stored in this snapshot</text>
+  <polygon points="510,50 534,62 510,74 486,62" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-dasharray="3 2" transform="translate(0,20)"/>
+  <text x="510" y="86" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#2f9e6c">A</text>
+  <text x="546" y="82" font-size="13" fill="#0f3d30">Points to an older snapshot</text>
+  <ellipse cx="54" cy="161" rx="24" ry="8.4" fill="#2f9e6c" opacity="0.18"/>
+  <polygon points="26,126 50,138 50,158 26,146" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="50,138 74,126 74,146 50,158" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <polygon points="50,114 74,126 50,138 26,126" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+  <line x1="29" y1="122" x2="39" y2="130" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="37" y1="122" x2="47" y2="130" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="45" y1="122" x2="55" y2="130" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="53" y1="122" x2="63" y2="130" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <line x1="61" y1="122" x2="71" y2="130" stroke="#2f9e6c" stroke-width="0.6" opacity="0.7"/>
+  <text x="50" y="130" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0f3d30">B</text>
+  <text x="86" y="146" font-size="13" fill="#0f3d30">Deleted file, EBS not told</text>
+  <polygon points="280,114 304,126 280,138 256,126" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-dasharray="3 2" transform="translate(0,20)"/>
+  <text x="316" y="146" font-size="13" fill="#0f3d30">Empty: TRIM told EBS</text>
+  <polygon points="510,114 534,126 510,138 486,126" fill="#fbf8f1" stroke="#0b4a3a" stroke-width="1.1" stroke-dasharray="3 2" transform="translate(0,20)"/>
+  <path d="M497 139L523 153M523 139L497 153" stroke="#0b4a3a" stroke-width="1.6"/>
+  <text x="510" y="150" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#fbf8f1" stroke="#fbf8f1" stroke-width="4" stroke-linejoin="round" aria-hidden="true">B</text><text x="510" y="150" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0b4a3a">B</text>
+  <text x="546" y="146" font-size="13" fill="#0f3d30">Freed, no longer billed</text>
+</svg>
