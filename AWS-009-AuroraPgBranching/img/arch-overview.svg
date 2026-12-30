@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" width="720" height="760" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">AWS-009 test rig: parents, branches, clone, snapshot restore, load client</title>
+  <desc id="d">Your machine sends scripts to the EC2 load client with Systems Manager Run Command and reads branch ACU from CloudWatch. In us-east-2, a VPC with two private subnets, no internet gateway and no NAT reaches Systems Manager, the RDS API, Secrets Manager and an S3 bucket through VPC endpoints. The c7g.xlarge client loads two Aurora PostgreSQL 17.12 parents (p10 r7g.large 11.18 GB, p100 r7g.xlarge 106.08 GB, AWS owned key, pg_columnmask policy and dev_role), runs pgbench on them, and makes private copies three ways: create-branch gives a serverless branch with first query at 89-92 s; a copy-on-write clone plus an r7g.large writer took 416-457 s; a snapshot (242-272 s) and a restore plus writer took 405-1,058 s. Branch timers: TTL 1-2 h, pause to 0 ACU after 300 s idle, first query after a pause 15.3 s, client polls every 2 s.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="760" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">Test rig: what the scripts build in us-east-2</text>
+<ellipse cx="363" cy="99.0" rx="24" ry="6.6" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="340,70.0 360,80.0 360,99.0 340,89.0" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,80.0 380,70.0 380,89.0 360,99.0" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,60.0 380,70.0 360,80.0 340,70.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="360" y="74.0" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="360" y="118" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Your machine</text>
+<text x="360" y="131" font-size="10.5" text-anchor="middle" fill="#0b4a3a">ssm-run.sh, 60-branch-acu.sh</text>
+<rect x="16" y="150" width="688" height="596" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="28" y="170" font-size="12.5" font-weight="700" fill="#2f9e6c">us-east-2 Region</text>
+<ellipse cx="95" cy="230.9" rx="22" ry="5.9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="74,204.8 92,213.8 92,230.9 74,221.9" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,213.8 110,204.8 110,221.9 92,230.9" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="92,195.8 110,204.8 92,213.8 74,204.8" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="92" y="208.8" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">⌘</text>
+<text x="92" y="254" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Systems Manager</text>
+<text x="92" y="267" font-size="10.5" text-anchor="middle" fill="#0b4a3a">Run Command</text>
+<ellipse cx="231" cy="230.9" rx="22" ry="5.9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="210,204.8 228,213.8 228,230.9 210,221.9" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="228,213.8 246,204.8 246,221.9 228,230.9" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="228,195.8 246,204.8 228,213.8 210,204.8" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="228" y="208.8" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">{}</text>
+<text x="228" y="254" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">RDS API</text>
+<text x="228" y="267" font-size="10.5" text-anchor="middle" fill="#0b4a3a">branch, snapshot, clone</text>
+<ellipse cx="367" cy="230.9" rx="22" ry="5.9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="346,204.8 364,213.8 364,230.9 346,221.9" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="364,213.8 382,204.8 382,221.9 364,230.9" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="364,195.8 382,204.8 364,213.8 346,204.8" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="364" y="208.8" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">**</text>
+<text x="364" y="254" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Secrets Manager</text>
+<text x="364" y="267" font-size="10.5" text-anchor="middle" fill="#0b4a3a">master password</text>
+<ellipse cx="503" cy="234" rx="24" ry="7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M480 196V222A20 10.0 0 0 0 500 232.0V206.0A20 10.0 0 0 1 480 196z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M500 206.0V232.0A20 10.0 0 0 0 520 222V196A20 10.0 0 0 1 500 206.0z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M480 205A20 10.0 0 0 0 520 205" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="500" cy="196" rx="20" ry="10.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="500" y="254" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">S3 bucket</text>
+<text x="500" y="267" font-size="10.5" text-anchor="middle" fill="#0b4a3a">CLI zip, SSM output, results</text>
+<ellipse cx="639" cy="230.9" rx="22" ry="5.9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="618,204.8 636,213.8 636,230.9 618,221.9" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,213.8 654,204.8 654,221.9 636,230.9" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="636,195.8 654,204.8 636,213.8 618,204.8" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="636" y="208.8" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">~</text>
+<text x="636" y="254" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">CloudWatch</text>
+<text x="636" y="267" font-size="10.5" text-anchor="middle" fill="#0b4a3a">ACU per branch</text>
+<path d="M336 92C150 92 92 110 92 186" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="150" y="86" font-size="10.5" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">send-command</text>
+<path d="M384 92C570 92 636 110 636 186" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="470" y="86" font-size="10.5" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">get-metric-statistics</text>
+<rect x="28" y="284" width="664" height="450" rx="12" fill="#ffffff" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="40" y="304" font-size="11.5" font-weight="700" fill="#0f3d30">VPC: 2 private subnets, no internet gateway, no NAT, one security group</text>
+<path d="M92 272V316" stroke="#2f9e6c" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="68" y="316" width="48" height="20" rx="10" fill="#c9f3d6" stroke="#5cc58a"/>
+<text x="92" y="330" font-size="10" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">ssm ×3</text>
+<path d="M228 272V316" stroke="#2f9e6c" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="214" y="316" width="29" height="20" rx="10" fill="#c9f3d6" stroke="#5cc58a"/>
+<text x="228" y="330" font-size="10" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">rds</text>
+<path d="M364 272V316" stroke="#2f9e6c" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="315" y="316" width="98" height="20" rx="10" fill="#c9f3d6" stroke="#5cc58a"/>
+<text x="364" y="330" font-size="10" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">secretsmanager</text>
+<path d="M500 272V316" stroke="#2f9e6c" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="464" y="316" width="73" height="20" rx="10" fill="#c9f3d6" stroke="#5cc58a"/>
+<text x="500" y="330" font-size="10" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">s3 gateway</text>
+<path d="M636 272V316" stroke="#2f9e6c" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="596" y="316" width="79" height="20" rx="10" fill="#ffffff" stroke="#5cc58a"/>
+<text x="636" y="330" font-size="10" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">no endpoint</text>
+<text x="124" y="356" font-size="10.5" fill="#0b4a3a">VPC endpoints: every AWS call from the client goes through them</text>
+<ellipse cx="113" cy="433.1" rx="26" ry="7.3" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="88,401.2 110,412.2 110,433.1 88,422.1" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="110,412.2 132,401.2 132,422.1 110,433.1" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="110,390.2 132,401.2 110,412.2 88,401.2" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="110" y="405.2" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="110" y="450" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">EC2 load client</text>
+<text x="110" y="463" font-size="10.5" text-anchor="middle" fill="#0b4a3a">c7g.xlarge, no inbound</text>
+<text x="110" y="476" font-size="10.5" text-anchor="middle" fill="#0b4a3a">psql, pgbench, CLI 2.44</text>
+<path d="M110 386V342" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="325" cy="425.0" rx="24" ry="6.6" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="302,396.0 322,406.0 322,425.0 302,415.0" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="322,406.0 342,396.0 342,415.0 322,425.0" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="322,386.0 342,396.0 322,406.0 302,396.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="322" y="400.0" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">PG</text>
+<ellipse cx="341" cy="437.0" rx="24" ry="6.6" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="318,408.0 338,418.0 338,437.0 318,427.0" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="338,418.0 358,408.0 358,427.0 338,437.0" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="338,398.0 358,408.0 338,418.0 318,408.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="338" y="412.0" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">PG</text>
+<text x="330" y="450" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">2 parent clusters</text>
+<text x="330" y="463" font-size="10.5" text-anchor="middle" fill="#0b4a3a">p10: r7g.large, 11.18 GB</text>
+<text x="330" y="476" font-size="10.5" text-anchor="middle" fill="#0b4a3a">p100: r7g.xlarge, 106.08 GB</text>
+<text x="330" y="489" font-size="10.5" text-anchor="middle" fill="#0b4a3a">AWS owned key (sse-rds)</text>
+<text x="330" y="502" font-size="10.5" text-anchor="middle" fill="#0b4a3a">pg_columnmask, dev_role</text>
+<path d="M146 412H284" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="152" y="404" font-size="10.5" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">load, pgbench, mask</text>
+<text x="152" y="428" font-size="10.5" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">port 5432</text>
+<ellipse cx="569" cy="418.9" rx="22" ry="5.9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="548,392.8 566,401.8 566,418.9 548,409.9" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="566,401.8 584,392.8 584,409.9 566,418.9" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="566,383.8 584,392.8 566,401.8 548,392.8" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<ellipse cx="585" cy="428.9" rx="22" ry="5.9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="564,402.8 582,411.8 582,428.9 564,419.9" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="582,411.8 600,402.8 600,419.9 582,428.9" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="582,393.8 600,402.8 582,411.8 564,402.8" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<ellipse cx="601" cy="438.9" rx="22" ry="5.9" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="580,412.8 598,421.8 598,438.9 580,429.9" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="598,421.8 616,412.8 616,429.9 598,438.9" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="598,403.8 616,412.8 598,421.8 580,412.8" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="598" y="416.8" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">BR</text>
+<text x="584" y="458" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Branches (11 made)</text>
+<text x="584" y="471" font-size="10.5" text-anchor="middle" fill="#0b4a3a">serverless, max 4-16 ACU</text>
+<text x="584" y="484" font-size="10.5" text-anchor="middle" fill="#0b4a3a">own endpoint, same VPC</text>
+<text x="584" y="497" font-size="10.5" text-anchor="middle" fill="#0b4a3a">masking, roles inherited</text>
+<path d="M372 412H538" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="386" y="404" font-size="10.5" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">create-branch</text>
+<text x="386" y="428" font-size="10.5" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">first query 89-92 s</text>
+<ellipse cx="587" cy="581.0" rx="24" ry="6.6" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="564,552.0 584,562.0 584,581.0 564,571.0" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="584,562.0 604,552.0 604,571.0 584,581.0" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="584,542.0 604,552.0 584,562.0 564,552.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="584" y="556.0" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">CL</text>
+<text x="584" y="600" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Clone + writer</text>
+<text x="584" y="613" font-size="10.5" text-anchor="middle" fill="#0b4a3a">copy-on-write, r7g.large</text>
+<path d="M372 432C440 470 500 540 552 556" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="424" y="520" font-size="10.5" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">clone 416-457 s</text>
+<ellipse cx="413" cy="694" rx="22" ry="7" fill="#2f9e6c" opacity="0.18"/>
+<path d="M392 656V682A18 9.0 0 0 0 410 691.0V665.0A18 9.0 0 0 1 392 656z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M410 665.0V691.0A18 9.0 0 0 0 428 682V656A18 9.0 0 0 1 410 665.0z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M392 665A18 9.0 0 0 0 428 665" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="410" cy="656" rx="18" ry="9.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="410" y="706" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Snapshot</text>
+<ellipse cx="587" cy="689.0" rx="24" ry="6.6" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="564,660.0 584,670.0 584,689.0 564,679.0" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="584,670.0 604,660.0 604,679.0 584,689.0" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="584,650.0 604,660.0 584,670.0 564,660.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="584" y="664.0" font-size="10" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">RS</text>
+<text x="584" y="708" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f3d30">Restored cluster</text>
+<text x="584" y="721" font-size="10.5" text-anchor="middle" fill="#0b4a3a">+ r7g.large writer</text>
+<path d="M330 520C330 600 360 650 384 664" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="262" y="620" font-size="10.5" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">snapshot</text>
+<text x="262" y="634" font-size="10.5" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">242-272 s</text>
+<path d="M434 668H554" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="446" y="660" font-size="10.5" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">restore</text>
+<text x="446" y="684" font-size="10.5" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">405-1,058 s</text>
+<rect x="44" y="512" width="196" height="96" rx="10" fill="#fbf8f1" stroke="#5cc58a" stroke-dasharray="4 3"/>
+<text x="56" y="532" font-size="11.5" font-weight="700" fill="#0f3d30">Timers on a branch</text>
+<text x="56" y="550" font-size="10.5" fill="#0b4a3a">• TTL 1-2 h, then it is deleted</text>
+<text x="56" y="565" font-size="10.5" fill="#0b4a3a">• idle 300 s: pause to 0 ACU</text>
+<text x="56" y="580" font-size="10.5" fill="#0b4a3a">• first query after pause 15.3 s</text>
+<text x="56" y="595" font-size="10.5" fill="#0b4a3a">• client polls every 2 s</text>
+</svg>

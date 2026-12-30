@@ -10,6 +10,12 @@ A branch is a private, copy-on-write copy of a live cluster. It gets its own ser
 and its own endpoint. It keeps the parent's users, roles and masking rules. It is deleted when
 its time to live (TTL) ends.
 
+## Architecture
+
+![Test rig in us-east-2. Your machine sends scripts to an EC2 load client (c7g.xlarge, no inbound ports) with Systems Manager Run Command and reads branch ACU from CloudWatch. The client sits in a VPC with two private subnets, no internet gateway and no NAT, and reaches Systems Manager, the RDS API, Secrets Manager and an S3 bucket through VPC endpoints. It loads two Aurora PostgreSQL parents (p10 r7g.large 11.18 GB, p100 r7g.xlarge 106.08 GB, AWS owned key, pg_columnmask policy and dev_role) and runs pgbench on them. Private copies three ways: create-branch gives a serverless branch, first query at 89-92 s; a copy-on-write clone plus an r7g.large writer took 416-457 s; a snapshot (242-272 s) then a restore plus writer took 405-1,058 s. Branch timers: TTL 1-2 h, pause to 0 ACU after 300 s idle, 15.3 s first query after a pause, client polls every 2 s](img/arch-overview.svg)
+
+*What the scripts build: one private VPC, one load client, two parents, and three ways to copy them (branches in dark blocks).*
+
 ## How a branch works, step by step
 
 Each cube is one page of data in Aurora storage. The steps follow what our test did, with the

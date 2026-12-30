@@ -83,6 +83,10 @@ Policy set once on the parent ([METHOD.md](METHOD.md#masking)). Same query every
 
 ## 4. Cost, and the old way
 
+![Three ways to a private copy, 11.18 GB / 106.08 GB parent. Branch: create-branch returns in 0.9-1.0 s, available at 89 / 91 s, first query 89 / 92 s. Clone: copy-on-write cluster at 184 / 154 s, then a db.r7g.large writer at 455 / 415 s, first query 457 / 416 s. Snapshot restore: snapshot 272 / 242 s, restored cluster at 154 / 786 s, writer at 404 / 1,057 s, first query 405 / 1,058 s (677 / 1,301 s with the snapshot)](img/flow-1-branch-clone-restore.svg)
+
+*The clone and the restore each wait for a writer instance; the branch has none to wait for.*
+
 Time to a private, queryable copy, same parents, 1 x db.r7g.large for the copies:
 
 | Way | 11.18 GB | 106.08 GB |
