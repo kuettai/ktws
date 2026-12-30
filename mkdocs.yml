@@ -148,3 +148,7 @@ nav:
           - "Steering: deal rules": AWS-003-RetailDealsGenAI/kiro/steering/deal-rules.md
           - Reference app: AWS-003-RetailDealsGenAI/solutions/deals-app/index.md
           - Starter app: AWS-003-RetailDealsGenAI/deals-app/index.md
+  - AWS-004 EBS TRIM:
+      - Overview: AWS-004-EbsTrimSnapshots/index.md
+      - Results: AWS-004-EbsTrimSnapshots/RESULTS.md
+      - Method: AWS-004-EbsTrimSnapshots/METHOD.md

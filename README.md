@@ -8,6 +8,7 @@ deployment templates. Every workshop lives in its own folder, named `{CATEGORY}-
 | [AWS-001 Agentic from Scratch](AWS-001-AgenticFromScratch/README.md) - build, secure and deploy MCP servers, then AI agents, on AWS | Beginner to intermediate (SQL background, no Python needed) | 3 days | Day 1 tested end to end; Days 2-3 preview |
 | [AWS-002 Hot and Cold Data](AWS-002-HotColdData/README.md) - keep 7 days in Aurora PostgreSQL, move history to S3 Tables (Iceberg), read both through one view | Intermediate (SQL and PostgreSQL) | 1 day | Preview: guides written, local tests pass, not yet deployed end to end |
 | [AWS-003 Retail Deals with GenAI](AWS-003-RetailDealsGenAI/README.md) - personalized app picks, manager-approved deals, nearby deals and test-vs-control results, with Amazon Bedrock | Intermediate (reads Python) | 1-2 days | Preview: guides written, local tests pass, not yet deployed end to end |
+| [AWS-004 EBS TRIM and snapshot size](AWS-004-EbsTrimSnapshots/README.md) - short explainer: how much EBS TRIM shrinks snapshots, and how to measure it | Intermediate (Linux, AWS CLI) | 15 min read; about 2 h to repeat | Explainer: results from Dec 2026 test runs |
 
 ## Using a workshop
 

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">GiB of the 200 deleted that left the next snapshot</title>
+  <desc id="d">ext4 fstrim 200, ext4 discard 200, XFS discard 200, XFS aligned fstrim 169, XFS fstrim with 10 GiB files 70, XFS default fstrim with 8 writers 24.7.</desc>
+  <rect width="680" height="290" rx="8" fill="#ffffff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#222">Delete 200 GiB: how much left the next snapshot (GiB)</text>
+  <g fill="#333">
+    <text x="20" y="69">ext4 + fstrim</text>
+    <text x="20" y="105">ext4 + mount -o discard</text>
+    <text x="20" y="141">XFS + mount -o discard</text>
+    <text x="20" y="177">XFS aligned 512 KiB + fstrim</text>
+    <text x="20" y="213">XFS + fstrim, 10 GiB files</text>
+    <text x="20" y="249">XFS default + fstrim, 8 writers</text>
+  </g>
+  <!-- scale: 200 GiB = 360 px, bars start at x=240 -->
+  <line x1="600" y1="46" x2="600" y2="262" stroke="#999" stroke-dasharray="4 3"/>
+  <text x="600" y="278" text-anchor="middle" fill="#666" font-size="11">200 = all of it</text>
+  <g fill="#2e7d32">
+    <rect x="240" y="54" width="360" height="22" rx="3"/>
+    <rect x="240" y="90" width="360" height="22" rx="3"/>
+    <rect x="240" y="126" width="360" height="22" rx="3"/>
+  </g>
+  <rect x="240" y="162" width="304.2" height="22" rx="3" fill="#f9a825"/>
+  <rect x="240" y="198" width="126" height="22" rx="3" fill="#ef6c00"/>
+  <rect x="240" y="234" width="44.5" height="22" rx="3" fill="#c62828"/>
+  <g fill="#222" font-weight="bold">
+    <text x="590" y="70" text-anchor="end" fill="#fff">200</text>
+    <text x="590" y="106" text-anchor="end" fill="#fff">200</text>
+    <text x="590" y="142" text-anchor="end" fill="#fff">200</text>
+    <text x="552" y="178">169</text>
+    <text x="374" y="214">70</text>
+    <text x="292" y="250">25</text>
+  </g>
+</svg>
