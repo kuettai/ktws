@@ -1,0 +1,22 @@
+/* Spacing in page content: room around images and their captions, easier-to-read paragraphs.
+   Spacing only: no colours or fonts, so light and dark mode look the same as before. */
+.md-typeset p { line-height: 1.7; }
+
+/* An image on its own line (a paragraph holding only the image), or a figure. */
+.md-typeset p:has(> img:only-child),
+.md-typeset p:has(> a:only-child > img:only-child),
+.md-typeset figure {
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+/* The italic caption line right under an image: close to its image, space before what follows. */
+.md-typeset p:has(> img:only-child):has(+ p > em:only-child),
+.md-typeset p:has(> a:only-child > img:only-child):has(+ p > em:only-child) {
+  margin-bottom: 0.4em;
+}
+.md-typeset p:has(> img:only-child) + p:has(> em:only-child),
+.md-typeset p:has(> a:only-child > img:only-child) + p:has(> em:only-child) {
+  margin-top: 0.4em;
+  margin-bottom: 1.75em;
+}

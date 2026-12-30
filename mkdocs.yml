@@ -36,6 +36,7 @@ extra_javascript:
   - assets/diagram-zoom.js
 extra_css:
   - assets/diagram-zoom.css
+  - assets/content-spacing.css
 
 markdown_extensions:
   - admonition
