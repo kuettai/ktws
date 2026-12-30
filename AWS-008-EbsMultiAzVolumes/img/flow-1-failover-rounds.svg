@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">The three failover rounds and how their setups differ</title>
+  <desc id="d">Three rounds in a row on one multi-AZ gp3 volume; the receiving side is armed first and tries to mount every 0.2 s. 1 Live, az1 to az2: the writer keeps running on az1, FailoverVolumes by volume ID returns in 2.61 s, the az1 write fails with EIO at 2.48 s, az2 mounts at 8.36 s after one journal retry and writes at 8.44 s. 2 Zone loss drill, az2 to az1: the az2 instance is force-stopped (34.4 s to stopped), then FailoverVolumes by volume ID returns in 2.76 s, az1 mounts at 4.24 s and writes at 4.34 s. 3 Planned, az1 to az2: the writer stops and az1 unmounts, FailoverVolumes by instance ID returns in 2.07 s, az2 mounts at 3.64 s and writes at 3.75 s. No round lost an acknowledged record.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="560" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="16" font-weight="700" fill="#0f3d30">Three failover rounds, one volume: what changes between them</text>
+<rect x="16" y="46" width="222" height="456" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="30" y="70" font-size="14" font-weight="700" fill="#0f3d30">1  Live</text>
+<text x="30" y="86" font-size="11" fill="#0b4a3a">az1 → az2, writer running</text>
+<ellipse cx="72" cy="144" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="46,113 68,124 68,142 46,131" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="68,124 90,113 90,131 68,142" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="68,102 90,113 68,124 46,113" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="68" y="117.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">EC2</text>
+<ellipse cx="190" cy="144" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="164,113 186,124 186,142 164,131" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="186,124 208,113 208,131 186,142" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="186,102 208,113 186,124 164,113" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="186" y="117.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">EC2</text>
+<text x="68" y="160" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">az1</text>
+<text x="186" y="160" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">az2</text>
+<text x="68" y="174" font-size="10.5" text-anchor="middle" fill="#2f9e6c">still writing</text>
+<text x="186" y="174" font-size="10.5" text-anchor="middle" fill="#2f9e6c">armed, mounts</text>
+<ellipse cx="131" cy="144" rx="16" ry="5.1" fill="#2f9e6c" opacity="0.18"/>
+<path d="M111 118V134A16 8 0 0 0 127 142V126A16 8 0 0 1 111 118z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M127 126V142A16 8 0 0 0 143 134V118A16 8 0 0 1 127 126z" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9"/>
+<ellipse cx="127" cy="118" rx="16" ry="8" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M94 150L160 150" fill="none" stroke="#2f9e6c" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="127" y="98" font-size="10" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">by volume</text>
+<circle cx="40" cy="204" r="8.5" fill="#0f3d30"/><text x="40" y="208" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="56" y="203" font-size="11" font-weight="700" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">writer keeps running</text>
+<text x="56" y="216" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">on az1, ~138 rec/s</text>
+<path d="M40 215L40 246" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="40" cy="256" r="8.5" fill="#0f3d30"/><text x="40" y="260" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="56" y="255" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">FailoverVolumes</text>
+<text x="56" y="268" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">--volume-id, 2.61 s</text>
+<path d="M40 267L40 298" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="40" cy="308" r="8.5" fill="#0f3d30"/><text x="40" y="312" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="56" y="307" font-size="11" font-weight="700" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">az1 write fails</text>
+<text x="56" y="320" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">EIO at 2.48 s</text>
+<path d="M40 319L40 350" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="40" cy="360" r="8.5" fill="#0f3d30"/><text x="40" y="364" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="56" y="359" font-size="11" font-weight="700" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">az2 mounts at 8.36 s</text>
+<text x="56" y="372" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">journal retry once</text>
+<path d="M40 371L40 402" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="40" cy="412" r="8.5" fill="#0f3d30"/><text x="40" y="416" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+<text x="56" y="411" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">first new write</text>
+<text x="56" y="424" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">8.44 s</text>
+<text x="30" y="470" font-size="13" font-weight="700" fill="#2f9e6c">acked lost: 0</text>
+<text x="30" y="487" font-size="10.5" fill="#0b4a3a">last ack 4,710 · on disk 4,710</text>
+<rect x="249" y="46" width="222" height="456" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="263" y="70" font-size="14" font-weight="700" fill="#0f3d30">2  Zone loss drill</text>
+<text x="263" y="86" font-size="11" fill="#0b4a3a">az2 → az1, instance killed</text>
+<ellipse cx="305" cy="144" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="279,113 301,124 301,142 279,131" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<polygon points="301,124 323,113 323,131 301,142" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<polygon points="301,102 323,113 301,124 279,113" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<text x="301" y="117.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">EC2</text>
+<ellipse cx="423" cy="144" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="397,113 419,124 419,142 397,131" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="419,124 441,113 441,131 419,142" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="419,102 441,113 419,124 397,113" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="419" y="117.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">EC2</text>
+<text x="301" y="160" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">az2</text>
+<text x="419" y="160" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">az1</text>
+<text x="301" y="174" font-size="10.5" text-anchor="middle" fill="#2f9e6c">force-stopped</text>
+<text x="419" y="174" font-size="10.5" text-anchor="middle" fill="#2f9e6c">armed, mounts</text>
+<path d="M288 108L314 134" fill="none" stroke="#0f3d30" stroke-width="2.2"/>
+<path d="M314 108L288 134" fill="none" stroke="#0f3d30" stroke-width="2.2"/>
+<ellipse cx="364" cy="144" rx="16" ry="5.1" fill="#2f9e6c" opacity="0.18"/>
+<path d="M344 118V134A16 8 0 0 0 360 142V126A16 8 0 0 1 344 118z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M360 126V142A16 8 0 0 0 376 134V118A16 8 0 0 1 360 126z" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9"/>
+<ellipse cx="360" cy="118" rx="16" ry="8" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M327 150L393 150" fill="none" stroke="#2f9e6c" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="360" y="98" font-size="10" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">by volume</text>
+<circle cx="273" cy="204" r="8.5" fill="#0f3d30"/><text x="273" y="208" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="289" y="203" font-size="11" font-weight="700" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">writer running</text>
+<text x="289" y="216" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">on az2</text>
+<path d="M273 215L273 246" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="273" cy="256" r="8.5" fill="#0f3d30"/><text x="273" y="260" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="289" y="255" font-size="11" font-weight="700" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">stop-instances --force</text>
+<text x="289" y="268" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">34.4 s to stopped</text>
+<path d="M273 267L273 298" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="273" cy="308" r="8.5" fill="#0f3d30"/><text x="273" y="312" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="289" y="307" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">FailoverVolumes</text>
+<text x="289" y="320" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">--volume-id, 2.76 s</text>
+<path d="M273 319L273 350" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="273" cy="360" r="8.5" fill="#0f3d30"/><text x="273" y="364" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="289" y="359" font-size="11" font-weight="700" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">az1 mounts</text>
+<text x="289" y="372" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">at 4.24 s</text>
+<path d="M273 371L273 402" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="273" cy="412" r="8.5" fill="#0f3d30"/><text x="273" y="416" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+<text x="289" y="411" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">first new write</text>
+<text x="289" y="424" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">4.34 s</text>
+<text x="263" y="470" font-size="13" font-weight="700" fill="#2f9e6c">acked lost: 0</text>
+<text x="263" y="487" font-size="10.5" fill="#0b4a3a">last ack 19,348 · on disk 19,349</text>
+<rect x="482" y="46" width="222" height="456" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="496" y="70" font-size="14" font-weight="700" fill="#0f3d30">3  Planned</text>
+<text x="496" y="86" font-size="11" fill="#0b4a3a">az1 → az2, clean stop</text>
+<ellipse cx="538" cy="144" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="512,113 534,124 534,142 512,131" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<polygon points="534,124 556,113 556,131 534,142" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<polygon points="534,102 556,113 534,124 512,113" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<text x="534" y="117.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">EC2</text>
+<ellipse cx="656" cy="144" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="630,113 652,124 652,142 630,131" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="652,124 674,113 674,131 652,142" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="652,102 674,113 652,124 630,113" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="652" y="117.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">EC2</text>
+<text x="534" y="160" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">az1</text>
+<text x="652" y="160" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">az2</text>
+<text x="534" y="174" font-size="10.5" text-anchor="middle" fill="#2f9e6c">unmounted</text>
+<text x="652" y="174" font-size="10.5" text-anchor="middle" fill="#2f9e6c">armed, mounts</text>
+<ellipse cx="597" cy="144" rx="16" ry="5.1" fill="#2f9e6c" opacity="0.18"/>
+<path d="M577 118V134A16 8 0 0 0 593 142V126A16 8 0 0 1 577 118z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M593 126V142A16 8 0 0 0 609 134V118A16 8 0 0 1 593 126z" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9"/>
+<ellipse cx="593" cy="118" rx="16" ry="8" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M560 150L626 150" fill="none" stroke="#2f9e6c" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="593" y="98" font-size="10" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">by instance</text>
+<circle cx="506" cy="204" r="8.5" fill="#0f3d30"/><text x="506" y="208" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="522" y="203" font-size="11" font-weight="700" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">stop writer</text>
+<text x="522" y="216" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">umount on az1</text>
+<path d="M506 215L506 246" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="506" cy="256" r="8.5" fill="#0f3d30"/><text x="506" y="260" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="522" y="255" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">FailoverVolumes</text>
+<text x="522" y="268" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">--instance-id, 2.07 s</text>
+<path d="M506 267L506 298" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="506" cy="308" r="8.5" fill="#0f3d30"/><text x="506" y="312" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="522" y="307" font-size="11" font-weight="700" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">az2 mounts</text>
+<text x="522" y="320" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">at 3.64 s</text>
+<path d="M506 319L506 350" fill="none" stroke="#2f9e6c" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="506" cy="360" r="8.5" fill="#0f3d30"/><text x="506" y="364" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="522" y="359" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">first new write</text>
+<text x="522" y="372" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">3.75 s</text>
+<text x="496" y="470" font-size="13" font-weight="700" fill="#2f9e6c">acked lost: 0</text>
+<text x="496" y="487" font-size="10.5" fill="#0b4a3a">last ack 32,590 · on disk 32,590</text>
+<text x="20" y="526" font-size="11.5" fill="#0b4a3a">Times are seconds after the FailoverVolumes call, except the 34.4 s stop. Same file after all three:</text>
+<text x="20" y="543" font-size="11.5" font-weight="700" fill="#2f9e6c">41,121 records, 0 gaps, 0 duplicates, 0 bad CRCs.</text>
+</svg>

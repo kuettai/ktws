@@ -103,6 +103,10 @@ What this says:
 
 ## Zero data loss and failover time
 
+![Three failover rounds on one multi-AZ volume; the receiving side is armed first and tries to mount every 0.2 s. 1 Live, az1 to az2: the writer keeps running, FailoverVolumes by volume ID returns in 2.61 s, the az1 write fails with EIO at 2.48 s, az2 mounts at 8.36 s after one journal retry and writes at 8.44 s. 2 Zone loss drill, az2 to az1: the az2 instance is force-stopped (34.4 s to stopped), FailoverVolumes by volume ID returns in 2.76 s, az1 mounts at 4.24 s and writes at 4.34 s. 3 Planned, az1 to az2: stop the writer and unmount, FailoverVolumes by instance ID returns in 2.07 s, az2 mounts at 3.64 s and writes at 3.75 s. 0 acknowledged records lost in every round](img/flow-1-failover-rounds.svg)
+
+*What changes between the three rounds: the state of the old side and how the call names the volume.*
+
 A third new volume: 100 GiB gp3 multi-AZ, 3,000 IOPS, 125 MB/s, ext4. It was attached to the
 instance in `use1-az1` and, in advance, to the standby instance in `use1-az2` (same volume ID).
 [scripts/seqwriter.py](scripts/seqwriter.py) appended 64-byte records with a sequence number and

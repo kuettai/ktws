@@ -29,6 +29,12 @@ everything on it was out of reach until the zone came back.
 - **Asynchronous copies lose the tail.** If the copy is behind when the zone goes, the writes in flight are gone. Making it synchronous yourself is hard to get right.
 - **Many apps cannot replicate at all.** A plain file server or an old app that writes to one disk has no replica mode. Before, the only answers were snapshots or a rewrite.
 
+## Architecture
+
+![The test rig in us-east-1. A laptop runs the AWS CLI: EC2 API calls create and attach the volumes, call FailoverVolumes and force-stop instances; SSM Run Command reaches the instances through SSM endpoints, with no internet gateway. One VPC has a private subnet in use1-az1 and one in use1-az2, each with an m7i.2xlarge. The az1 instance has a plain gp3 and a multi-AZ gp3 (100 GiB, 16,000 IOPS, 1,000 MB/s) for fio, and a multi-AZ gp3 failover volume (3,000 IOPS, 125 MB/s, ext4) where seqwriter.py appends records and logs acks to the root volume. Both multi-AZ volumes keep a synchronous standby copy in az2. The failover volume is also attached to the az2 instance, which waits to mount it and checks the records. Measured: 4 KiB write p50 1.06 ms vs 1.42 ms; 0 of 41,121 records lost](img/arch-overview.svg)
+
+*What we built: two instances, three test volumes, and the laptop calls that drive them.*
+
 ## Status
 
 | Part | State |

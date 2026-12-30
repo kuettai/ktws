@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 700" width="720" height="700" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Architecture: the EBS multi-AZ test rig</title>
+  <desc id="d">Your laptop drives everything with the AWS CLI. EC2 API calls create and attach the volumes, call FailoverVolumes and force-stop instances. SSM Run Command reaches the two instances through SSM interface endpoints; there is no internet gateway and no inbound port. In us-east-1, one VPC has one private subnet in use1-az1 and one in use1-az2, each with an m7i.2xlarge instance. The az1 instance has three test volumes: a plain gp3 and a multi-AZ gp3 (both 100 GiB, 16,000 IOPS, 1,000 MB/s) for fio, and a multi-AZ gp3 failover volume (3,000 IOPS, 125 MB/s, ext4) where seqwriter.py appends records and logs acks to the root volume. Both multi-AZ volumes keep a synchronous standby copy in az2. The failover volume is also attached to the az2 instance, which waits to mount it and checks the records with seqcheck.py.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="700" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="15" font-weight="700" fill="#0f3d30">The test rig: one multi-AZ volume ID, a copy in each zone, driven from a laptop</text>
+<ellipse cx="74" cy="102" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="48,71 70,82 70,100 48,89" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="70,82 92,71 92,89 70,100" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="70,60 92,71 70,82 48,71" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="70" y="75.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="102" y="76" font-size="13" font-weight="700" fill="#0f3d30">Your laptop</text>
+<text x="102" y="91" font-size="11" fill="#0b4a3a">AWS CLI v2, failover-test.sh</text>
+<text x="102" y="104" font-size="11" fill="#0b4a3a">infra-up.sh, ssm-run.sh</text>
+<ellipse cx="364" cy="102" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="338,71 360,82 360,100 338,89" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,82 382,71 382,89 360,100" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="360,60 382,71 360,82 338,71" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="360" y="75.0" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">{}</text>
+<text x="392" y="76" font-size="13" font-weight="700" fill="#0f3d30">EC2 API</text>
+<text x="392" y="91" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">create/attach-volume</text>
+<text x="392" y="104" font-size="11" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">FailoverVolumes</text>
+<text x="392" y="117" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">stop-instances --force</text>
+<ellipse cx="614" cy="102" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="588,71 610,82 610,100 588,89" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="610,82 632,71 632,89 610,100" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="610,60 632,71 610,82 588,71" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="610" y="75.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">»</text>
+<text x="610" y="122" font-size="12" font-weight="700" text-anchor="middle" fill="#0f3d30">SSM Run Command</text>
+<text x="610" y="136" font-size="10.5" text-anchor="middle" fill="#0b4a3a">scripts in, output back</text>
+<path d="M270 78L330 78" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M270 90L296 90L296 140L584 140L584 96" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="16" y="160" width="688" height="470" rx="14" fill="#ffffff" stroke="#2f9e6c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="28" y="180" font-size="12" font-weight="700" fill="#2f9e6c">us-east-1  ·  VPC 10.80.0.0/16  ·  no internet gateway, no public IP</text>
+<rect x="28" y="190" width="322" height="400" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="42" y="210" font-size="13.5" font-weight="700" fill="#0f3d30">use1-az1 (active)</text>
+<text x="42" y="225" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">subnet 10.80.1.0/24</text>
+<rect x="370" y="190" width="322" height="400" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="384" y="210" font-size="13.5" font-weight="700" fill="#0f3d30">use1-az2 (standby)</text>
+<text x="384" y="225" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">subnet 10.80.2.0/24</text>
+<ellipse cx="314" cy="227" rx="14" ry="4.5" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="296,207 310,214 310,225 296,218" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="310,214 324,207 324,218 310,225" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="310,200 324,207 310,214 296,207" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="310" y="211.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">»</text>
+<ellipse cx="656" cy="227" rx="14" ry="4.5" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="638,207 652,214 652,225 638,218" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="652,214 666,207 666,218 652,225" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="652,200 666,207 652,214 638,207" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="652" y="211.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">»</text>
+<text x="296" y="251" font-size="10.5" font-weight="700" text-anchor="end" fill="#0f3d30">SSM endpoints</text>
+<text x="638" y="251" font-size="10.5" font-weight="700" text-anchor="end" fill="#0f3d30">SSM endpoints</text>
+<path d="M610 150L652 196" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M596 150L330 196" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="84" cy="304" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="58,273 80,284 80,302 58,291" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="80,284 102,273 102,291 80,302" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="80,262 102,273 80,284 58,273" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="80" y="277.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">EC2</text>
+<text x="112" y="280" font-size="13" font-weight="700" fill="#0f3d30">aws008-active</text>
+<text x="112" y="295" font-size="11" fill="#0b4a3a">m7i.2xlarge, AL2023</text>
+<text x="112" y="309" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">perf-bench.sh (fio)</text>
+<text x="112" y="322" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">seqwriter.py, fsync each</text>
+<ellipse cx="426" cy="304" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="400,273 422,284 422,302 400,291" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<polygon points="422,284 444,273 444,291 422,302" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<polygon points="422,262 444,273 422,284 400,273" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<text x="422" y="277.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">EC2</text>
+<text x="454" y="280" font-size="13" font-weight="700" fill="#0f3d30">aws008-standby</text>
+<text x="454" y="295" font-size="11" fill="#0b4a3a">m7i.2xlarge, AL2023</text>
+<text x="454" y="309" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">fo-node.sh takeover</text>
+<text x="454" y="322" font-size="11" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">mount every 0.2 s, seqcheck.py</text>
+<ellipse cx="304" cy="298" rx="12" ry="3.8" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="288,280 300,286 300,296 288,290" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="300,286 312,280 312,290 300,296" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="300,274 312,280 300,286 288,280" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="300" y="284.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">/</text>
+<text x="300" y="318" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f3d30">root vol</text>
+<text x="300" y="331" font-size="10.5" text-anchor="middle" fill="#0b4a3a" font-family="ui-monospace, Menlo, Consolas, monospace">acks.log</text>
+<ellipse cx="174" cy="412" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M150 378V400A20 10 0 0 0 170 410V388A20 10 0 0 1 150 378z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M170 388V410A20 10 0 0 0 190 400V378A20 10 0 0 1 170 388z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<ellipse cx="170" cy="378" rx="20" ry="10" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="200" y="386" font-size="12" font-weight="700" fill="#0f3d30">plain gp3 (speed)</text>
+<text x="200" y="400" font-size="10.5" fill="#0b4a3a">16,000 IOPS, 1,000 MB/s</text>
+<text x="542" y="394" font-size="11" fill="#2f9e6c">no copy in az2</text>
+<ellipse cx="174" cy="486" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M150 452V474A20 10 0 0 0 170 484V462A20 10 0 0 1 150 452z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M170 462V484A20 10 0 0 0 190 474V452A20 10 0 0 1 170 462z" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9"/>
+<ellipse cx="170" cy="452" rx="20" ry="10" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="200" y="460" font-size="12" font-weight="700" fill="#0f3d30">multi-AZ gp3 (speed)</text>
+<text x="200" y="474" font-size="10.5" fill="#0b4a3a">same settings, raw device</text>
+<ellipse cx="516" cy="486" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M492 452V474A20 10 0 0 0 512 484V462A20 10 0 0 1 492 452z" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9" stroke-dasharray="3 2"/>
+<path d="M512 462V484A20 10 0 0 0 532 474V452A20 10 0 0 1 512 462z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-dasharray="3 2"/>
+<ellipse cx="512" cy="452" rx="20" ry="10" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="542" y="460" font-size="12" font-weight="700" fill="#0f3d30">standby copy</text>
+<text x="542" y="474" font-size="10.5" fill="#0b4a3a">same volume ID</text>
+<path d="M190 488L350 488L492 488" fill="none" stroke="#2f9e6c" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="420" y="502" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">sync copy</text>
+<ellipse cx="174" cy="560" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M150 526V548A20 10 0 0 0 170 558V536A20 10 0 0 1 150 526z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M170 536V558A20 10 0 0 0 190 548V526A20 10 0 0 1 170 536z" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9"/>
+<ellipse cx="170" cy="526" rx="20" ry="10" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="200" y="534" font-size="12" font-weight="700" fill="#0f3d30">multi-AZ gp3 (failover)</text>
+<text x="200" y="548" font-size="10.5" fill="#0b4a3a">3,000 IOPS, 125 MB/s, ext4</text>
+<ellipse cx="516" cy="560" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<path d="M492 526V548A20 10 0 0 0 512 558V536A20 10 0 0 1 492 526z" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.9" stroke-dasharray="3 2"/>
+<path d="M512 536V558A20 10 0 0 0 532 548V526A20 10 0 0 1 512 536z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-dasharray="3 2"/>
+<ellipse cx="512" cy="526" rx="20" ry="10" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="542" y="534" font-size="12" font-weight="700" fill="#0f3d30">standby copy</text>
+<text x="542" y="548" font-size="10.5" fill="#0b4a3a">same volume ID</text>
+<path d="M190 562L350 562L492 562" fill="none" stroke="#2f9e6c" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="420" y="576" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">sync copy</text>
+<path d="M80 304L80 562L148 562" fill="none" stroke="#2f9e6c" stroke-width="1.1" marker-end="url(#ah)"/>
+<path d="M80 400L148 400" fill="none" stroke="#2f9e6c" stroke-width="1.1" marker-end="url(#ah)"/>
+<path d="M80 474L148 474" fill="none" stroke="#2f9e6c" stroke-width="1.1" marker-end="url(#ah)"/>
+<path d="M422 304L422 548L490 548" fill="none" stroke="#2f9e6c" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<text x="454" y="342" font-size="10.5" fill="#2f9e6c">dashed: standby attachment,</text>
+<text x="454" y="355" font-size="10.5" fill="#2f9e6c">reads fail until failover</text>
+<path d="M360 108L360 556" fill="none" stroke="#2f9e6c" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<text x="28" y="613" font-size="11" fill="#2f9e6c">Dashed line down the middle: FailoverVolumes swaps the active and standby copy.</text>
+<text x="20" y="652" font-size="12" font-weight="700" fill="#2f9e6c">Measured: 4 KiB write p50 1.06 ms (gp3) vs 1.42 ms (multi-AZ); reads the same.</text>
+<text x="20" y="670" font-size="12" font-weight="700" fill="#2f9e6c">Failover rounds: 0 of 41,121 acknowledged records lost, first new write 3.75-8.44 s after the call.</text>
+<text x="20" y="688" font-size="11" fill="#0b4a3a">Dark: multi-AZ active copy. Dashed: standby side. An S3 gateway endpoint lets dnf install fio.</text>
+</svg>
