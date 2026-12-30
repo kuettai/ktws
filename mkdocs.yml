@@ -108,3 +108,7 @@ nav:
           - Reference agent: AWS-001-AgenticFromScratch/solutions/agent/index.md
           - Starter agent: AWS-001-AgenticFromScratch/agent/index.md
           - Evaluation harness: AWS-001-AgenticFromScratch/evals/index.md
+  - AWS-004 EBS TRIM:
+      - Overview: AWS-004-EbsTrimSnapshots/index.md
+      - Results: AWS-004-EbsTrimSnapshots/RESULTS.md
+      - Method: AWS-004-EbsTrimSnapshots/METHOD.md

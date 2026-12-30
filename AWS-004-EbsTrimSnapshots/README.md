@@ -1,0 +1,95 @@
+# EBS TRIM: does it make snapshots smaller?
+
+A short explainer, not a workshop. It shows what we measured when we turned on TRIM for Amazon EBS
+volumes, and how to repeat the test in your own account.
+
+Since November 2026, EBS accepts TRIM on all volume types
+([announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/),
+[user guide](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html)).
+When you delete a file, the file system knows the space is free, but the disk does not.
+TRIM tells the disk. With TRIM, EBS leaves those blocks out of the **next** snapshot.
+
+## Status
+
+| Part | State |
+|---|---|
+| Results | From test runs on 4 and 7 December 2026, ap-southeast-5, gp3, Amazon Linux 2023, kernel 6.18.62 |
+| Script | [scripts/ebs-trim-bench.sh](scripts/ebs-trim-bench.sh) is a cleaned-up, smaller version of the scripts we ran. It is checked with ShellCheck, not run again end to end. |
+
+## The answer
+
+TRIM works, but only for space Linux really reports as free, in whole **512 KiB** blocks.
+
+| Test: delete 200 GiB, then snapshot | GiB left out of the snapshot |
+|---|---|
+| ext4 + `fstrim` | 200 |
+| ext4 + `mount -o discard` | 200 |
+| XFS + `mount -o discard` | 200 |
+| XFS aligned to 512 KiB + `fstrim`, 8 writers | 169 |
+| XFS + `fstrim`, big files one at a time | 70 |
+| XFS default + `fstrim`, 8 writers | 25 |
+
+- Best case: the snapshot after the delete held 302 GiB with TRIM, 503 GiB without.
+- PostgreSQL: the snapshot chain was 34% smaller with TRIM (1,572 vs 2,393 GiB).
+- Speed: no change. Both volumes hit 16,000 IOPS and 1,006 MiB/s. `fstrim` took at most 1.6 s.
+
+Full tables and charts: [RESULTS.md](RESULTS.md). How we measured: [METHOD.md](METHOD.md).
+
+## What to do
+
+1. **Turn TRIM on for the volume.** It is off by default for gp2, gp3, io1, io2, st1 and sc1.
+   The setting is read at attach time, so detach and reattach after you change it.
+
+    ```bash
+    aws ec2 modify-volume --region ap-southeast-5 --volume-id vol-xxxx --trim-on-attach enabled
+    ```
+
+    An older AWS CLI may not know `--trim-on-attach`. Then use
+    [scripts/trim-volume.py](scripts/trim-volume.py) (boto3, botocore 1.44 or newer).
+
+2. **Make Linux send TRIM.** Pick one:
+    - ext4: `fstrim` (for example `sudo systemctl enable --now fstrim.timer`) or the `discard` mount option.
+    - XFS: the `discard` mount option. On kernel 6.18.62, XFS `fstrim` skipped many free extents (see [RESULTS.md](RESULTS.md#why-xfs-fstrim-left-130-gib-behind)).
+3. **Check it.** `lsblk -D`: `DISC-MAX` of `0B` means off. A size such as `2T` means on.
+4. **Do not trust `fstrim -v`.** On XFS it printed "1000 GiB trimmed" every time. Read the discard counters in `/sys/block/<dev>/stat` instead.
+5. **Wait for old snapshots to expire.** TRIM never changes snapshots you already have. The bill
+   drops only when the older snapshots that hold the deleted blocks are gone.
+
+## PostgreSQL in one table
+
+| Helps | Does not help |
+|---|---|
+| `DROP TABLE`, drop a partition | plain `DELETE` |
+| Table rewrite (`VACUUM FULL`, pg_repack, copy + swap + `DROP`) | plain `VACUUM` |
+| WAL archive cleanup on the same disk | `UPDATE` in place, WAL segment reuse |
+
+Why: plain `DELETE` and `VACUUM` leave the space inside the table files, so Linux never sees it as free.
+In our test, `DELETE` 40% + `VACUUM` added 848 GiB to the next snapshot, TRIM or not.
+
+## How to repeat
+
+See [METHOD.md](METHOD.md). In short: two identical blank volumes, one with TRIM on. Write 500 GiB,
+snapshot, delete 200 GiB, trim, snapshot again. Count the blocks of each snapshot with the
+EBS direct APIs (`ListSnapshotBlocks`, `ListChangedBlocks`).
+
+## Cost and safety
+
+| Run | What | Cost (ap-southeast-5 list price) |
+|---|---|---|
+| Full benchmark, 6 arms incl. PostgreSQL, ~7.5 h | 3 x c7g.4xlarge, 7 gp3 volumes (8.1 TB) | about $26 |
+| One large-file pair, 1.3 h | 1 x c7g.4xlarge, 2 x 1000 GB gp3 | about $1.60 |
+| ext4 / discard run, 4 arms, 1.75 h | 1 x c7g.4xlarge, 4 x 1000 GB gp3 | about $3.00 |
+| fio speed test, extra | ~6 min of instance time | under $0.10 |
+
+- Snapshots keep costing money after the run ($0.045 per GB-month here). Our full run left about $35 a day of volumes and snapshots until cleanup. Delete them as soon as you have the numbers.
+- The script **wipes** the test volume (`mkfs`). It checks the volume ID against the NVMe serial and asks you to type `wipe`. Never point it at a volume with data.
+- Use a sandbox account. No inbound ports: reach the instance through SSM Session Manager.
+
+## Disclaimer
+
+A personal test, not official AWS guidance. Numbers come from one Region, one kernel and synthetic
+data. Your file system, kernel and workload decide how much TRIM saves. Measure before you plan on it.
+
+## License
+
+[MIT-0](../LICENSE): use, copy and modify freely, no attribution required.

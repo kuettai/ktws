@@ -6,6 +6,7 @@ deployment templates. Every workshop lives in its own folder, named `{CATEGORY}-
 | Workshop | Level | Duration | Status |
 |---|---|---|---|
 | [AWS-001 Agentic from Scratch](AWS-001-AgenticFromScratch/README.md) - build, secure and deploy MCP servers, then AI agents, on AWS | Beginner to intermediate (SQL background, no Python needed) | 3 days | Day 1 tested end to end; Days 2-3 preview |
+| [AWS-004 EBS TRIM and snapshot size](AWS-004-EbsTrimSnapshots/README.md) - short explainer: how much EBS TRIM shrinks snapshots, and how to measure it | Intermediate (Linux, AWS CLI) | 15 min read; about 2 h to repeat | Explainer: results from Dec 2026 test runs |
 
 ## Using a workshop
 

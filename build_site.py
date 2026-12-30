@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site_src"
 REPO_URL = os.environ.get("REPO_URL", "https://github.com/kuettai/ktws")
 BRANCH = os.environ.get("REPO_BRANCH", "main")
-WORKSHOPS = ["AWS-001-AgenticFromScratch"]
+WORKSHOPS = ["AWS-001-AgenticFromScratch", "AWS-004-EbsTrimSnapshots"]
 SKIP_DIRS = {".venv", "node_modules", "cdk.out", ".pytest_cache", "__pycache__", "_site", "_site_src"}
 
 LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)(\))")
