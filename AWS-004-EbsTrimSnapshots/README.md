@@ -9,6 +9,12 @@ Since November 2026, EBS accepts TRIM on all volume types
 When you delete a file, the file system knows the space is free, but the disk does not.
 TRIM tells the disk. With TRIM, EBS leaves those blocks out of the **next** snapshot.
 
+## Architecture
+
+![Linux test rig in ap-southeast-5. You reach a c7g.4xlarge Amazon Linux 2023 instance in a VPC with no inbound ports through an SSM session. The instance has two blank 1000 GiB gp3 volumes at 16,000 IOPS and 1,000 MiB/s, one with TRIM on, one with TRIM off. ebs-trim-bench.sh makes the file system, writes 500 GiB, deletes 200 GiB and runs fstrim or not. Through VPC endpoints for ssm, ssmmessages, ec2messages, ec2 and ebs (plus an s3 gateway for dnf, needed only when VPC Block Public Access blocks the internet path) it calls CreateSnapshot for snapshot A and snapshot B, and the EBS direct APIs ListSnapshotBlocks and ListChangedBlocks to count 512 KiB blocks. ext4 result: TRIM on freed 200.0 GiB, TRIM off 0; snapshot B held 303 vs 503 GiB](img/arch-overview.svg)
+
+*The Linux test rig: one instance, a TRIM-on and a TRIM-off volume, and two snapshots per volume counted block by block. The Windows rig is under [Windows](#windows).*
+
 ## The struggle without it
 
 Without TRIM, EBS cannot tell a deleted file from live data. Every block that was ever written
@@ -115,6 +121,10 @@ Full tables and charts: [RESULTS.md](RESULTS.md). How we measured: [METHOD.md](M
    drops only when the older snapshots that hold the deleted blocks are gone.
 
 ## Windows
+
+![Windows test rig in us-east-1. Your laptop sends SSM Run Command, one phase per call, to an m6i.large Windows Server 2025 instance with no public IP, through VPC endpoints for ssm, ssmmessages and ec2messages only. The instance role has SSM permissions only. trim-bench.ps1 formats two blank 20 GB gp3 volumes as NTFS, T: with TRIM on and U: with TRIM off, writes 10 GiB, deletes it and retrims. The laptop calls CreateSnapshot for snapshot A and B1 and runs measure-snapshots.ps1, which calls ListSnapshotBlocks and ListChangedBlocks. Result: TRIM on freed 10.00 GiB, TRIM off 0](img/flow-1-windows.svg)
+
+*The Windows rig differs from Linux in one way: the laptop, not the instance, takes and counts the snapshots, so the instance needs no ec2, ebs or s3 endpoint.*
 
 Yes, the same way. Windows Server sends TRIM by itself when you delete a file.
 

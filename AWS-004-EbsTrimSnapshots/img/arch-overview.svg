@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">AWS-004 Linux test rig: one instance, two volumes, snapshots counted by block</title>
+  <desc id="d">In ap-southeast-5, a c7g.4xlarge Amazon Linux 2023 instance in a VPC with no inbound ports is reached through SSM Session Manager. It has two blank 1000 GiB gp3 volumes at 16,000 IOPS and 1,000 MiB/s, one with TRIM on attach enabled, one disabled. ebs-trim-bench.sh makes the file system, writes 500 GiB, takes snapshot A, deletes 200 GiB, runs fstrim (or not), and takes snapshot B. It calls the EC2 API to create snapshots and the EBS direct APIs ListSnapshotBlocks and ListChangedBlocks to count 512 KiB blocks. With VPC Block Public Access on, it reaches them through interface endpoints for ssm, ssmmessages, ec2messages, ec2 and ebs, plus an s3 gateway endpoint for dnf. Result on ext4: TRIM on freed 200.0 GiB in snapshot B (303 GiB held), TRIM off freed 0 (503 GiB held).</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6c"/></marker></defs>
+  <rect width="720" height="640" rx="12" fill="#ffffff" stroke="#c9f3d6"/>
+<text x="20" y="32" font-size="15" font-weight="700" fill="#0f3d30">Linux test rig: one instance, two volumes, snapshots counted by block</text>
+<rect x="16" y="92" width="108" height="112" rx="12" fill="#ffffff" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="28" y="111" font-size="12" font-weight="700" fill="#2f9e6c">You</text>
+<ellipse cx="74" cy="163.4" rx="20" ry="6.4" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="50,140.0 70,150 70,166.4 50,156.4" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="70,150 90,140.0 90,156.4 70,166.4" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="70,130 90,140.0 70,150 50,140.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M73 153.6L87 146.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M73 158.1L87 151.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M73 162.6L87 155.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="70" y="144.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;_</text>
+<text x="70" y="188" font-size="10.5" text-anchor="middle" fill="#0b4a3a">laptop</text>
+<rect x="140" y="50" width="564" height="574" rx="12" fill="#ffffff" stroke="#5cc58a" stroke-width="1.2"/>
+<text x="152" y="69" font-size="12" font-weight="700" fill="#0b4a3a">AWS Region  ap-southeast-5</text>
+<rect x="156" y="78" width="532" height="330" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="168" y="97" font-size="12" font-weight="700" fill="#2f9e6c">VPC  private subnet, no inbound ports</text>
+<ellipse cx="244" cy="157.4" rx="26" ry="8.3" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="214,127.0 240,140 240,161.32 214,148.32" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="240,140 266,127.0 266,148.32 240,161.32" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="240,114 266,127.0 240,140 214,127.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M243 143.6L263 133.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M243 148.1L263 138.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M243 152.6L263 142.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="240" y="131.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">EC2</text>
+<text x="282" y="128" font-size="12" font-weight="700" fill="#0f3d30">EC2 c7g.4xlarge</text>
+<text x="282" y="143" font-size="10.5" fill="#0b4a3a">Amazon Linux 2023</text>
+<text x="282" y="157" font-size="10.5" fill="#0b4a3a">kernel 6.18.62</text>
+<text x="282" y="174" font-size="10.5" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">ebs-trim-bench.sh</text>
+<path d="M124 150L206 150" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="165" y="142" font-size="10.5" text-anchor="middle" fill="#0b4a3a">SSM session</text>
+<ellipse cx="226" cy="326" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<path d="M200 300V324A22 11.0 0 0 0 222 335.0V311.0A22 11.0 0 0 1 200 300z" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M222 311.0V335.0A22 11.0 0 0 0 244 324V300A22 11.0 0 0 1 222 311.0z" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M200 308A22 11.0 0 0 0 244 308" fill="none" stroke="#c9f3d6" stroke-width="0.6"/>
+<path d="M200 316A22 11.0 0 0 0 244 316" fill="none" stroke="#c9f3d6" stroke-width="0.6"/>
+<ellipse cx="222" cy="300" rx="22" ry="11.0" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="222" y="350" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">gp3 1000 GiB</text>
+<text x="222" y="363" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f9e6c">TRIM on</text>
+<ellipse cx="356" cy="326" rx="22" ry="7.0" fill="#2f9e6c" opacity="0.18"/>
+<path d="M330 300V324A22 11.0 0 0 0 352 335.0V311.0A22 11.0 0 0 1 330 300z" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M352 311.0V335.0A22 11.0 0 0 0 374 324V300A22 11.0 0 0 1 352 311.0z" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9"/>
+<path d="M330 308A22 11.0 0 0 0 374 308" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<path d="M330 316A22 11.0 0 0 0 374 316" fill="none" stroke="#2f9e6c" stroke-width="0.6"/>
+<ellipse cx="352" cy="300" rx="22" ry="11.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9"/>
+<text x="352" y="350" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">gp3 1000 GiB</text>
+<text x="352" y="363" font-size="10.5" text-anchor="middle" fill="#0b4a3a">TRIM off</text>
+<text x="287" y="384" font-size="10.5" text-anchor="middle" fill="#0b4a3a">16,000 IOPS, 1,000 MiB/s each</text>
+<path d="M232 196L226 282" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M250 196L342 282" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="296" y="222" font-size="10.5" fill="#0b4a3a">mkfs, write 500 GiB,</text>
+<text x="296" y="235" font-size="10.5" fill="#0b4a3a">rm 200 GiB, fstrim or not</text>
+<rect x="490" y="104" width="182" height="218" rx="12" fill="#ffffff" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="502" y="123" font-size="12" font-weight="700" fill="#2f9e6c">VPC endpoints</text>
+<text x="502" y="140" font-size="10.5" fill="#0b4a3a">interface, TCP 443</text>
+<rect x="502" y="150" width="158" height="20" rx="6" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="581.0" y="164" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">ssm</text>
+<rect x="502" y="176" width="158" height="20" rx="6" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="581.0" y="190" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">ssmmessages</text>
+<rect x="502" y="202" width="158" height="20" rx="6" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="581.0" y="216" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">ec2messages</text>
+<rect x="502" y="230" width="74" height="20" rx="6" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="539.0" y="244" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">ec2</text>
+<rect x="586" y="230" width="74" height="20" rx="6" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="623.0" y="244" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">ebs</text>
+<text x="502" y="272" font-size="10.5" fill="#0b4a3a">gateway</text>
+<rect x="502" y="280" width="158" height="20" rx="6" fill="#c9f3d6" stroke="#0f3d30" stroke-width="0.8"/>
+<text x="581.0" y="294" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">s3  (dnf install)</text>
+<text x="502" y="316" font-size="9.5" fill="#0b4a3a">only when VPC BPA blocks</text>
+<path d="M410 196L486 196" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="448" y="176" font-size="10.5" text-anchor="middle" fill="#0b4a3a">agent,</text>
+<text x="448" y="189" font-size="10.5" text-anchor="middle" fill="#0b4a3a">API calls</text>
+<rect x="156" y="424" width="300" height="184" rx="12" fill="#fbf8f1" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="168" y="443" font-size="12" font-weight="700" fill="#2f9e6c">EBS snapshots (512 KiB blocks)</text>
+<ellipse cx="226" cy="516.1" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="198,488.0 222,500 222,519.68 198,507.67999999999995" fill="#8de8a6" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="222,500 246,488.0 246,507.67999999999995 222,519.68" fill="#5cc58a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="222,476 246,488.0 222,500 198,488.0" fill="#fbf8f1" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M225 503.6L243 494.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M225 508.1L243 499.1" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<path d="M225 512.6L243 503.6" stroke="#2f9e6c" stroke-width="0.5" opacity="0.7"/>
+<text x="222" y="492.0" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d30" font-family="ui-monospace, Menlo, Consolas, monospace">A</text>
+<text x="222" y="556" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">snapshot A</text>
+<text x="222" y="569" font-size="10.5" text-anchor="middle" fill="#0b4a3a">after write</text>
+<ellipse cx="356" cy="516.1" rx="24" ry="7.7" fill="#2f9e6c" opacity="0.18"/>
+<polygon points="328,488.0 352,500 352,519.68 328,507.67999999999995" fill="#0b4a3a" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="352,500 376,488.0 376,507.67999999999995 352,519.68" fill="#0f3d30" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="352,476 376,488.0 352,500 328,488.0" fill="#2f9e6c" stroke="#0f3d30" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M355 503.6L373 494.6" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M355 508.1L373 499.1" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<path d="M355 512.6L373 503.6" stroke="#c9f3d6" stroke-width="0.5" opacity="0.7"/>
+<text x="352" y="492.0" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, Consolas, monospace">B</text>
+<text x="352" y="556" font-size="11" font-weight="700" text-anchor="middle" fill="#0f3d30">snapshot B</text>
+<text x="352" y="569" font-size="10.5" text-anchor="middle" fill="#0b4a3a">after delete</text>
+<path d="M254 492L320 492" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="287" y="484" font-size="10.5" text-anchor="middle" fill="#0b4a3a">changed</text>
+<text x="306" y="596" font-size="10" text-anchor="middle" fill="#0b4a3a">per volume, so 2 x A and 2 x B</text>
+<rect x="472" y="424" width="216" height="82" rx="12" fill="#ffffff" stroke="#c9f3d6" stroke-width="1.2"/>
+<text x="484" y="443" font-size="12" font-weight="700" fill="#2f9e6c">EBS direct APIs</text>
+<text x="484" y="466" font-size="10.5" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">ListSnapshotBlocks</text>
+<text x="484" y="482" font-size="10.5" font-weight="700" fill="#2f9e6c" font-family="ui-monospace, Menlo, Consolas, monospace">ListChangedBlocks A to B</text>
+<text x="484" y="498" font-size="9.5" fill="#0b4a3a">block lists only, no data</text>
+<path d="M623 324L623 420" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="630" y="372" font-size="10.5" fill="#0b4a3a">block counts</text>
+<path d="M520 324L396 470" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="462" y="380" font-size="10.5" text-anchor="end" fill="#0b4a3a">CreateSnapshot</text>
+<path d="M468 466L390 492" fill="none" stroke="#2f9e6c" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="472" y="520" width="216" height="88" rx="12" fill="#c9f3d6" stroke="#5cc58a" stroke-width="1.2"/>
+<text x="484" y="539" font-size="12" font-weight="700" fill="#0f3d30">ext4 result, delete 200 GiB</text>
+<text x="484" y="560" font-size="11" font-weight="700" fill="#0f3d30">TRIM on:  200.0 GiB freed</text>
+<text x="484" y="576" font-size="11" font-weight="700" fill="#0b4a3a">TRIM off:   0 GiB freed</text>
+<text x="484" y="596" font-size="10.5" fill="#0b4a3a">snapshot B 303 vs 503 GiB</text>
+</svg>
