@@ -4,12 +4,56 @@ One live run on 30 December 2026 in us-east-1. Active zone `use1-az1`, standby z
 Two m7i.2xlarge instances (one per zone), Amazon Linux 2023, kernel 6.18.65. How we measured:
 [METHOD.md](METHOD.md). Raw fio output, one JSON line per test: [results/](results/perf-main.jsonl).
 
+## How a multi-AZ volume works, and what we tested
+
+Steps 1 to 4 show how the volume handles writes and reads
+([user guide](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html)).
+Steps 5 to 8 follow our round 1 failover test. The numbers are the ones measured below.
+
+![Legend: EC2 instance with the app running, EC2 instance idle, active copy, standby copy, data moves, the I/O fails](img/maz-legend.svg)
+
+![Step 1: zone 1 holds the active copy and a running instance, zone 2 the standby copy and an idle instance](img/maz-step-1.svg)
+
+**1.** One volume ID, two copies, attached to an instance in each zone.
+
+![Step 2: the instance writes, EBS copies the write to zone 2, then acknowledges it](img/maz-step-2.svg)
+
+**2.** A write is acknowledged only after zone 2 has it: 1.06 ms on gp3, 1.42 ms here.
+
+![Step 3: the instance reads from the active copy in its own zone](img/maz-step-3.svg)
+
+**3.** Reads stay in zone 1, so they are as fast as gp3.
+
+![Step 4: the zone 2 instance tries to read the standby copy and gets a Remote I/O error](img/maz-step-4.svg)
+
+**4.** Before failover the standby side cannot read; every read fails at once.
+
+![Step 5: the writer appends records with fsync, each copied to zone 2, and logs each ack](img/maz-step-5.svg)
+
+**5.** Our writer logs every acknowledged record, about 138 a second.
+
+![Step 6: FailoverVolumes makes zone 2 active; the zone 1 writer gets an I/O error](img/maz-step-6.svg)
+
+**6.** `FailoverVolumes` swaps the roles; the old side gets an I/O error.
+
+![Step 7: the zone 2 instance mounts the disk and writes the next record, copied back to zone 1](img/maz-step-7.svg)
+
+**7.** Zone 2 mounts and writes on, 8.44 s after the call, from the last acknowledged record.
+
+![Step 8: 0 of 41,121 records lost after three failovers](img/maz-step-8.svg)
+
+**8.** Nothing acknowledged was lost; you pay with slower small writes and twice the price.
+
 ## Speed: multi-AZ gp3 vs plain gp3
 
 Two new 100 GiB gp3 volumes, both 16,000 IOPS and 1,000 MB/s, on the same instance. One plain,
 one multi-AZ. fio on the raw device, 16 GiB range written first, direct I/O, 60 s per test after
 5 s ramp. Two rounds, arms alternated; the numbers are the mean of both rounds.
 MB/s is 10^6 bytes per second. Latency is completion latency in microseconds.
+
+![Multi-AZ as a share of plain gp3: 75% for 4 KiB writes at QD 1, the same for reads and at the limits](img/speed-share.svg)
+
+*Only small writes below the limit are slower: 695 vs 929 IOPS. Everything else matched.*
 
 | Test | Volume | IOPS | MB/s | p50 µs | p99 µs | p99.9 µs |
 |---|---|---|---|---|---|---|
@@ -24,6 +68,10 @@ MB/s is 10^6 bytes per second. Latency is completion latency in microseconds.
 | 1 MiB sequential write, QD 16 | gp3 | 1,005 | 1,054.9 | 15,532 | 16,580 | 16,908 |
 | | multi-AZ | 1,005 | 1,054.9 | 15,532 | 16,580 | 17,301 |
 
+![Latency at QD 1: writes p50 1.06 vs 1.42 ms, p99 1.29 vs 1.68, p99.9 1.65 vs 2.82; reads about the same](img/latency-qd1.svg)
+
+*At queue depth 1, writes wait for zone 2 and reads do not.*
+
 At QD 32 and for 1 MiB writes, both volumes sit at their provisioned limit (16,000 IOPS,
 1,000 MiB/s), so the latency there is mostly the limit, not the disk. To see the write gap
 below the limit we ran a second pass (2 rounds, same method,
@@ -36,6 +84,10 @@ below the limit we ran a second pass (2 rounds, same method,
 | QD 8 | 8,143 | 5,715 | 974 / 1,490 | 1,384 / 2,785 |
 | QD 16 | 16,226 | 11,730 | 978 / 1,482 | 1,343 / 2,899 |
 | QD 32 | 16,000 | 16,000 | 1,982 / 2,523 | 1,990 / 3,162 |
+
+![Write IOPS by queue depth: multi-AZ gives 70 to 75% of gp3 below the 16,000 IOPS limit, 100% at it](img/write-iops-qd.svg)
+
+*Below the IOPS limit, multi-AZ writes run at about 70% of gp3.*
 
 What this says:
 
@@ -77,6 +129,10 @@ Times in seconds after the `FailoverVolumes` call (instance and laptop clocks ar
 | 1 live | 2.61 | 2.48 | 4.07 | 8.36 | 8.44 |
 | 2 zone loss drill | 2.76 | (instance stopped) | 4.44 | 4.24 | 4.34 |
 | 3 planned | 2.07 | (unmounted) | 3.67 | 3.64 | 3.75 |
+
+![Failover: first new write 8.44 s after the call when live, 4.34 s after a force-stop, 3.75 s planned; 0 of 41,121 records lost](img/failover-time.svg)
+
+*Each failover took 2 to 3 s of API time, then the mount; no acknowledged record was lost.*
 
 - Round 1: the last write on the old side was acked 2.38 s after the call, and the next one failed
   with `EIO` at 2.48 s. Writes were down for 6.05 s in total. The mount took longer than in the
@@ -123,6 +179,10 @@ Monthly cost at 100 GB and 500 GB:
 | DIY: two gp3 | $16.00 | $80.00 | $216.00 | $280.00 |
 | DIY: plus replica t4g.medium | +$24.53 | +$24.53 | +$24.53 | +$24.53 |
 | DIY: plus cross-zone traffic | +$0.02 per GB written | +$0.02 per GB written | +$0.02 per GB written | +$0.02 per GB written |
+
+![Monthly cost: multi-AZ is twice one gp3 and equal to two gp3; DIY adds a $24.53 replica instance](img/monthly-cost.svg)
+
+*Multi-AZ costs twice a gp3 volume; doing it yourself costs more once you add the replica.*
 
 - The multi-AZ volume costs exactly twice a gp3 with the same settings.
 - Two gp3 volumes cost the same as one multi-AZ volume. Do-it-yourself adds the replica instance
