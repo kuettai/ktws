@@ -16,6 +16,26 @@ then deployed to AWS with CDK.
 
 Start with [learning-plan.md](learning-plan.md), then [prereqs.md](prereqs.md).
 
+## The struggle without it
+
+Before Aurora PostgreSQL could read Iceberg tables in place
+([query Iceberg and Parquet data](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/query-iceberg-and-parquet-data.html),
+[foreign tables](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-foreign-tables.html)),
+you had two choices, and both hurt.
+
+| | Before | With this workshop |
+|---|---|---|
+| Old rows live in | the same Aurora table, forever | [S3 Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html) (Iceberg) |
+| Aurora size | grows every day | 7 days, stays about the same |
+| Query old + new | one huge table, or two engines | one view, one PostgreSQL endpoint |
+| Readers see | two places, two SQL dialects | one table name, no boundary |
+
+- **Keep everything in Aurora.** Lumen Trading adds about 3,000 new or changed rows a day, and none ever leave. Storage ($0.10 per GB-month here, plus I/O, see [docs/cost-and-cleanup.md](docs/cost-and-cleanup.md)), backups, vacuum and indexes all grow with the table.
+- **Or move old rows out yourself.** You write the export, run your own ETL, and pick file formats a second engine can read. That is one more system to run and pay for.
+- **Then readers query two places.** Last week sits in Aurora, last year in another engine with its own connection and SQL. A report that crosses the boundary means joining two answers by hand.
+- **A hand-built move can lose rows.** Drop a day before the lake has it and that day is in neither place. M03 makes the order merge, check, then drop.
+- **What changes now:** Aurora reads S3 Tables through foreign tables, so one view (M04) joins both tiers. The data still moves with a Glue job; the second query engine and the split view go away.
+
 ## Status
 
 **Tested end to end: local lab and AWS.**

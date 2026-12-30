@@ -9,6 +9,23 @@ Since November 2026, EBS accepts TRIM on all volume types
 When you delete a file, the file system knows the space is free, but the disk does not.
 TRIM tells the disk. With TRIM, EBS leaves those blocks out of the **next** snapshot.
 
+## The struggle without it
+
+Without TRIM, EBS cannot tell a deleted file from live data. Every block that was ever written
+stays in your snapshots, so you keep paying for data you deleted.
+
+| Our test, same volume, delete then snapshot | TRIM off | TRIM on |
+|---|---|---|
+| Linux script run, delete 20 GiB | 0 GiB freed | 20.00 GiB freed |
+| Windows NTFS, delete 10 GiB | 0 GiB freed | 10.00 GiB freed |
+| ext4, delete 200 GiB: snapshot B holds | 503 GiB | 303 GiB |
+| PostgreSQL snapshot chain at the end | 2,393 GiB | 1,571.5 GiB |
+
+- **Deletes never shrink snapshots.** The file system knows the space is free, the disk does not. The next snapshot still holds those blocks ([TRIM support](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html)).
+- **The chain keeps growing.** Log rotation, temp files and database rewrites leave old blocks in every new snapshot. In our runs the chain with TRIM was 30% smaller on ext4 and 34% smaller for PostgreSQL; without it, you pay for the difference ([RESULTS.md](RESULTS.md)).
+- **The old workaround is a copy.** A new volume made without a snapshot starts fully trimmed ([TRIM support](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html#ebs-trim-os-linux)). So the only way to drop dead blocks was to copy the live files to a new volume, swap it in, and start a new full snapshot chain. That means downtime and a full copy.
+- **Before November 2026 there was no switch to flip.** TRIM for all volume types arrived then ([announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/)). Even now it is off by default on gp2, gp3, io1, io2, st1 and sc1, so an untouched volume still behaves like the left column.
+
 ## How EBS snapshots work
 
 Each cube is one block of the volume. Steps 1 to 4 show how snapshots store and free blocks
