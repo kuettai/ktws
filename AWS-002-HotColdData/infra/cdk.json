@@ -1,0 +1,9 @@
+{
+  "app": "npx ts-node --prefer-ts-exts bin/app.ts",
+  "context": {
+    "engineVersion": "18.6",
+    "scheduleTimezone": "Asia/Singapore",
+    "schedulesEnabled": false,
+    "s3tablesEndpoint": true
+  }
+}

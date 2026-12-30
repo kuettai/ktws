@@ -108,3 +108,20 @@ nav:
           - Reference agent: AWS-001-AgenticFromScratch/solutions/agent/index.md
           - Starter agent: AWS-001-AgenticFromScratch/agent/index.md
           - Evaluation harness: AWS-001-AgenticFromScratch/evals/index.md
+  - AWS-002 Hot and Cold Data:
+      - Overview: AWS-002-HotColdData/index.md
+      - Plan:
+          - Learning plan: AWS-002-HotColdData/learning-plan.md
+          - Prerequisites: AWS-002-HotColdData/prereqs.md
+      - Modules (preview):
+          - M00 Hot and cold data: AWS-002-HotColdData/modules/00-hot-and-cold.md
+          - M01 The data provider: AWS-002-HotColdData/modules/01-data-provider.md
+          - M02 Aurora hot tier: AWS-002-HotColdData/modules/02-aurora-hot-tier.md
+          - M03 Move to S3 Tables: AWS-002-HotColdData/modules/03-move-to-s3-tables.md
+          - M04 One reader view: AWS-002-HotColdData/modules/04-one-reader-view.md
+          - M05 Wrap-up and cleanup: AWS-002-HotColdData/modules/05-wrap-up.md
+      - Reference:
+          - Gotchas (S3 Tables, Iceberg): AWS-002-HotColdData/docs/gotchas.md
+          - Schema: AWS-002-HotColdData/docs/schema.md
+          - Cost and cleanup: AWS-002-HotColdData/docs/cost-and-cleanup.md
+          - Glossary: AWS-002-HotColdData/docs/glossary.md
