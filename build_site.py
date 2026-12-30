@@ -19,7 +19,8 @@ them to _site_src/ and:
     python3 build_site.py && mkdocs serve          # preview on http://127.0.0.1:8000/ktws/
     python3 build_site.py && mkdocs build --strict
 
-To add a workshop: create its folder, add it to WORKSHOPS, and add its pages to the nav in mkdocs.yml.
+To add a workshop: create its folder, add it to WORKSHOPS, and add its pages to the nav in mkdocs.yml,
+under the "Workshops" or "Explainers and benchmarks" tab (do not add a new top-level tab).
 """
 import os
 import re
@@ -31,7 +32,7 @@ OUT = ROOT / "_site_src"
 REPO_URL = os.environ.get("REPO_URL", "https://github.com/kuettai/ktws")
 BRANCH = os.environ.get("REPO_BRANCH", "main")
 WORKSHOPS = ["AWS-001-AgenticFromScratch", "AWS-002-HotColdData", "AWS-003-RetailDealsGenAI", "AWS-004-EbsTrimSnapshots",
-             "AWS-005-QuickMultiRegionIdC"]
+             "AWS-005-QuickMultiRegionIdC", "AWS-006-EbsAdaptiveVolumes"]
 SKIP_DIRS = {".venv", "node_modules", "cdk.out", ".pytest_cache", "__pycache__", "_site", "_site_src"}
 
 LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)(\))")

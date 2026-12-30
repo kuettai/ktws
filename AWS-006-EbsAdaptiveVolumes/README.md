@@ -1,0 +1,80 @@
+# EBS Adaptive Volumes (gp3a): a live benchmark
+
+A short benchmark, not a workshop. It shows what we measured on Amazon EBS General Purpose Adaptive
+volumes (gp3a), and how to repeat the test in your own account.
+
+gp3a went GA on 30 November 2026
+([announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes/),
+[user guide](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html)).
+You pay for the data on the volume, not its size. TRIM is on by default. You pay for every IOPS and
+MB/s you provision, because gp3a has no free baseline. You can change gp3 to gp3a with no downtime.
+
+We asked five questions and tested each one live in us-east-1 on 30 December 2026.
+
+## The answers
+
+| Question | Answer |
+|---|---|
+| 1. Does the bill follow the data? | Yes. 304.58 GiB billed, then 116.88 after deleting 200 GiB with TRIM, then 216.88 after adding 100. It shows hourly, about 1.5 h late. ext4 metadata counts (16.88 GiB here). |
+| 2. Is a live gp3 to gp3a change safe? | Yes. No I/O errors under load. Reads 2-8% slower while it ran. 41 min for 64 GiB on 500 GiB. Back to gp3 is allowed (5 min). |
+| 3. Is gp3a as fast as gp3? | Yes. Same IOPS, MB/s and latency, within 1%. No first-touch cost. |
+| 4. Is the snapshot the size of the data? | Yes. 32.05 GiB snapshot for 32.05 GiB stored. Restores to gp3a start at that size. |
+| 5. When is gp3a cheaper? | When the volume has more than **250 GB empty** (at 3,000 IOPS, 125 MB/s). AWS's claim checks out. |
+
+Full tables: [RESULTS.md](RESULTS.md). How we measured: [METHOD.md](METHOD.md).
+
+## What to do
+
+1. **Check first.** `VolumeConsumedBytes` is reported for gp3 too. Compare it with the volume size.
+   More than 250 GB empty: gp3a costs less. Less than that, or a small boot volume: keep gp3.
+
+    ```bash
+    aws cloudwatch get-metric-statistics --region us-east-1 --namespace AWS/EBS \
+      --metric-name VolumeConsumedBytes --dimensions Name=VolumeId,Value=vol-xxxx \
+      --start-time 2026-12-29T00:00:00Z --end-time 2026-12-30T00:00:00Z --period 3600 --statistics Maximum
+    ```
+
+2. **Change the type.** No downtime. Set IOPS and throughput to what you need: below 3,000 IOPS,
+   gp3a can go as low as 1,000 and save more.
+
+    ```bash
+    aws ec2 modify-volume --region us-east-1 --volume-id vol-xxxx --volume-type gp3a
+    ```
+
+3. **Reattach once, in a quiet window.** TRIM turns on only after one detach and reattach (for a root volume: stop the instance). Until then, deletes stay on the bill.
+4. **Make Linux send TRIM.** `fstrim.timer` or the `discard` mount option (see [AWS-004](../AWS-004-EbsTrimSnapshots/README.md)). Check `lsblk -D`: `DISC-MAX` must not be `0B`.
+5. **Expect the bill to lag.** The metric is hourly, the peak of each hour, and shows up about 30-40 minutes after the hour.
+
+## Gotchas
+
+- No free baseline. A 100 GB gp3a at 3,000 IOPS costs $28 a month; as gp3 it costs $8.
+- Changes take time: 41 minutes for 64 GiB written, both times. One change at a time, at most 4 a day.
+- A restore from snapshot is slow on first read on both gp3 and gp3a (about 30 MiB/s here).
+- Not for Multi-AZ volumes, Outposts, Local Zones or Wavelength.
+
+## How to repeat
+
+See [METHOD.md](METHOD.md). In short: one Nitro instance reached by SSM, five fresh volumes,
+the scripts in [scripts/](scripts/setup.sh), then `teardown.sh`. About 3 hours, mostly waiting for the
+hourly metric and the volume changes.
+
+## Cost and safety
+
+| Run | What | Cost (us-east-1 list price) |
+|---|---|---|
+| This run, about 3.5 h | 1 x c7g.12xlarge, 7 volumes (5 test, 2 restored), 1 snapshot, 3 VPC endpoints | about $7.60 |
+
+Most of it is the instance. A c7g.4xlarge (EBS limit about 1,250 MB/s) is enough if you run one speed test at a time.
+
+- The scripts **overwrite** the test volumes (`mkfs`, raw fio writes). They find each device by its NVMe serial (the volume ID). Never point them at a volume with data.
+- Use a sandbox account. No inbound ports: reach the instance through SSM Session Manager.
+- Everything is tagged. `teardown.sh` deletes by the tag and then lists what is left.
+
+## Disclaimer
+
+A personal test, not official AWS guidance. One Region, one instance, one kernel, synthetic data.
+Prices change: check the [EBS pricing page](https://aws.amazon.com/ebs/pricing/) for your Region.
+
+## License
+
+[MIT-0](../LICENSE): use, copy and modify freely, no attribution required.

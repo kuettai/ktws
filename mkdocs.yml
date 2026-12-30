@@ -57,103 +57,111 @@ markdown_extensions:
       custom_checkbox: true
       clickable_checkbox: true
 
+# Top tabs stay fixed: Home, Workshops, Explainers and benchmarks. Each new AWS-00N folder goes
+# under one of them, so the tab bar does not grow. The left sidebar lists the folders in the tab.
 nav:
   - Home: index.md
-  - AWS-001 Agentic from Scratch:
-      - Overview: AWS-001-AgenticFromScratch/index.md
-      - Plan:
-          - Learning plan: AWS-001-AgenticFromScratch/learning-plan.md
-          - Prerequisites: AWS-001-AgenticFromScratch/prereqs.md
-          - Pre-event check: AWS-001-AgenticFromScratch/PREFLIGHT-CHECK.md
-      - Pre-work:
-          - Python reading primer: AWS-001-AgenticFromScratch/prework/python-reading-primer.md
-          - Reviewing Kiro specs, steering and hooks: AWS-001-AgenticFromScratch/prework/kiro-guide.md
-      - Day 1 - Build and secure an MCP server:
-          - M00 MCP fundamentals: AWS-001-AgenticFromScratch/day1/00-mcp-fundamentals.md
-          - M01 Hello MCP: AWS-001-AgenticFromScratch/day1/01-hello-mcp.md
-          - M02 Redshift tools: AWS-001-AgenticFromScratch/day1/02-redshift-tools.md
-          - M03 Wrap an internal API: AWS-001-AgenticFromScratch/day1/03-wrap-internal-api.md
-          - M04 Go remote: AWS-001-AgenticFromScratch/day1/04-go-remote.md
-          - M05 Deploy to ECS: AWS-001-AgenticFromScratch/day1/05-deploy-ecs.md
-          - M06 Authentication: AWS-001-AgenticFromScratch/day1/06-auth.md
-          - M07 End to end: AWS-001-AgenticFromScratch/day1/07-end-to-end.md
-          - M08 Skills and agents: AWS-001-AgenticFromScratch/day1/08-skills-and-agents.md
-      - Day 2 - Amazon Bedrock AgentCore (preview):
-          - M01 AgentCore overview: AWS-001-AgenticFromScratch/day2/01-agentcore-overview.md
-          - M02 Runtime: AWS-001-AgenticFromScratch/day2/02-runtime.md
-          - M03 Gateway: AWS-001-AgenticFromScratch/day2/03-gateway.md
-          - M04 Identity: AWS-001-AgenticFromScratch/day2/04-identity.md
-          - M05 Policy and observability: AWS-001-AgenticFromScratch/day2/05-policy-observability.md
-          - M06 Capstone: AWS-001-AgenticFromScratch/day2/06-capstone.md
-          - M07 Decision matrix: AWS-001-AgenticFromScratch/day2/07-decision-matrix.md
-      - Day 3 - Agents and testing (preview):
-          - M00 Agent fundamentals: AWS-001-AgenticFromScratch/day3/00-agent-fundamentals.md
-          - M01 First agent: AWS-001-AgenticFromScratch/day3/01-first-agent.md
-          - M02 Multi-step reasoning: AWS-001-AgenticFromScratch/day3/02-multi-step.md
-          - M03 Human approval: AWS-001-AgenticFromScratch/day3/03-human-approval.md
-          - M04 Testing agent behaviour: AWS-001-AgenticFromScratch/day3/04-evaluation.md
-          - M05 Deploy the agent: AWS-001-AgenticFromScratch/day3/05-deploy-agent.md
-          - M06 Capstone: AWS-001-AgenticFromScratch/day3/06-capstone.md
-          - M07 Wrap-up: AWS-001-AgenticFromScratch/day3/07-wrap-up.md
-      - Reference:
-          - CDK infrastructure: AWS-001-AgenticFromScratch/docs/infra.md
-          - Sign-in and tokens, explained: AWS-001-AgenticFromScratch/docs/sign-in-and-tokens.md
-          - AgentCore cheat sheet: AWS-001-AgenticFromScratch/docs/agentcore-cheatsheet.md
-          - Glossary: AWS-001-AgenticFromScratch/docs/glossary.md
-          - Authentication options: AWS-001-AgenticFromScratch/docs/auth-options.md
-          - Data dictionary: AWS-001-AgenticFromScratch/docs/data-dictionary.md
-          - Sample queries: AWS-001-AgenticFromScratch/docs/sample-queries.md
-          - "Steering: SQL rules": AWS-001-AgenticFromScratch/kiro/steering/sql-rules.md
-          - "Steering: MCP tool design": AWS-001-AgenticFromScratch/kiro/steering/mcp-tool-design.md
-          - Reference agent: AWS-001-AgenticFromScratch/solutions/agent/index.md
-          - Starter agent: AWS-001-AgenticFromScratch/agent/index.md
-          - Evaluation harness: AWS-001-AgenticFromScratch/evals/index.md
-  - AWS-002 Hot and Cold Data:
-      - Overview: AWS-002-HotColdData/index.md
-      - Plan:
-          - Learning plan: AWS-002-HotColdData/learning-plan.md
-          - Prerequisites: AWS-002-HotColdData/prereqs.md
-      - Modules (preview):
-          - M00 Hot and cold data: AWS-002-HotColdData/modules/00-hot-and-cold.md
-          - M01 The data provider: AWS-002-HotColdData/modules/01-data-provider.md
-          - M02 Aurora hot tier: AWS-002-HotColdData/modules/02-aurora-hot-tier.md
-          - M03 Move to S3 Tables: AWS-002-HotColdData/modules/03-move-to-s3-tables.md
-          - M04 One reader view: AWS-002-HotColdData/modules/04-one-reader-view.md
-          - M05 Wrap-up and cleanup: AWS-002-HotColdData/modules/05-wrap-up.md
-      - Reference:
-          - Gotchas (S3 Tables, Iceberg): AWS-002-HotColdData/docs/gotchas.md
-          - Schema: AWS-002-HotColdData/docs/schema.md
-          - Cost and cleanup: AWS-002-HotColdData/docs/cost-and-cleanup.md
-          - Glossary: AWS-002-HotColdData/docs/glossary.md
-  - AWS-003 Retail Deals with GenAI:
-      - Overview: AWS-003-RetailDealsGenAI/index.md
-      - Plan:
-          - Learning plan: AWS-003-RetailDealsGenAI/learning-plan.md
-          - Prerequisites: AWS-003-RetailDealsGenAI/prereqs.md
-      - Day 1 - Data, profiles, picks and deals:
-          - M00 Overview: AWS-003-RetailDealsGenAI/day1/00-overview.md
-          - M01 Synthetic data: AWS-003-RetailDealsGenAI/day1/01-synthetic-data.md
-          - M02 Customer profiles: AWS-003-RetailDealsGenAI/day1/02-customer-profiles.md
-          - M03 Picks and checkout deals: AWS-003-RetailDealsGenAI/day1/03-picks-and-deals.md
-      - Day 2 - Manager AI, nearby deals, results:
-          - M04 Manager AI with approval: AWS-003-RetailDealsGenAI/day2/04-manager-ai.md
-          - M05 Nearby-store deals: AWS-003-RetailDealsGenAI/day2/05-nearby-deals.md
-          - M06 Results, test vs control: AWS-003-RetailDealsGenAI/day2/06-results.md
-          - M07 Deploy and wrap-up: AWS-003-RetailDealsGenAI/day2/07-deploy-and-wrap-up.md
-      - Reference:
-          - Data dictionary: AWS-003-RetailDealsGenAI/docs/data-dictionary.md
-          - Deal rule format: AWS-003-RetailDealsGenAI/docs/rule-format.md
-          - CDK infrastructure: AWS-003-RetailDealsGenAI/docs/infra.md
-          - Glossary: AWS-003-RetailDealsGenAI/docs/glossary.md
-          - "Steering: deal rules": AWS-003-RetailDealsGenAI/kiro/steering/deal-rules.md
-          - Reference app: AWS-003-RetailDealsGenAI/solutions/deals-app/index.md
-          - Starter app: AWS-003-RetailDealsGenAI/deals-app/index.md
-  - AWS-004 EBS TRIM:
-      - Overview: AWS-004-EbsTrimSnapshots/index.md
-      - Results: AWS-004-EbsTrimSnapshots/RESULTS.md
-      - Method: AWS-004-EbsTrimSnapshots/METHOD.md
-  - AWS-005 Quick multi-Region IdC:
-      - Overview: AWS-005-QuickMultiRegionIdC/index.md
-      - Steps: AWS-005-QuickMultiRegionIdC/STEPS.md
-      - Gotchas: AWS-005-QuickMultiRegionIdC/GOTCHAS.md
-      - Cleanup: AWS-005-QuickMultiRegionIdC/CLEANUP.md
+  - Workshops:
+      - AWS-001 Agentic from Scratch:
+          - Overview: AWS-001-AgenticFromScratch/index.md
+          - Plan:
+              - Learning plan: AWS-001-AgenticFromScratch/learning-plan.md
+              - Prerequisites: AWS-001-AgenticFromScratch/prereqs.md
+              - Pre-event check: AWS-001-AgenticFromScratch/PREFLIGHT-CHECK.md
+          - Pre-work:
+              - Python reading primer: AWS-001-AgenticFromScratch/prework/python-reading-primer.md
+              - Reviewing Kiro specs, steering and hooks: AWS-001-AgenticFromScratch/prework/kiro-guide.md
+          - Day 1 - Build and secure an MCP server:
+              - M00 MCP fundamentals: AWS-001-AgenticFromScratch/day1/00-mcp-fundamentals.md
+              - M01 Hello MCP: AWS-001-AgenticFromScratch/day1/01-hello-mcp.md
+              - M02 Redshift tools: AWS-001-AgenticFromScratch/day1/02-redshift-tools.md
+              - M03 Wrap an internal API: AWS-001-AgenticFromScratch/day1/03-wrap-internal-api.md
+              - M04 Go remote: AWS-001-AgenticFromScratch/day1/04-go-remote.md
+              - M05 Deploy to ECS: AWS-001-AgenticFromScratch/day1/05-deploy-ecs.md
+              - M06 Authentication: AWS-001-AgenticFromScratch/day1/06-auth.md
+              - M07 End to end: AWS-001-AgenticFromScratch/day1/07-end-to-end.md
+              - M08 Skills and agents: AWS-001-AgenticFromScratch/day1/08-skills-and-agents.md
+          - Day 2 - Amazon Bedrock AgentCore (preview):
+              - M01 AgentCore overview: AWS-001-AgenticFromScratch/day2/01-agentcore-overview.md
+              - M02 Runtime: AWS-001-AgenticFromScratch/day2/02-runtime.md
+              - M03 Gateway: AWS-001-AgenticFromScratch/day2/03-gateway.md
+              - M04 Identity: AWS-001-AgenticFromScratch/day2/04-identity.md
+              - M05 Policy and observability: AWS-001-AgenticFromScratch/day2/05-policy-observability.md
+              - M06 Capstone: AWS-001-AgenticFromScratch/day2/06-capstone.md
+              - M07 Decision matrix: AWS-001-AgenticFromScratch/day2/07-decision-matrix.md
+          - Day 3 - Agents and testing (preview):
+              - M00 Agent fundamentals: AWS-001-AgenticFromScratch/day3/00-agent-fundamentals.md
+              - M01 First agent: AWS-001-AgenticFromScratch/day3/01-first-agent.md
+              - M02 Multi-step reasoning: AWS-001-AgenticFromScratch/day3/02-multi-step.md
+              - M03 Human approval: AWS-001-AgenticFromScratch/day3/03-human-approval.md
+              - M04 Testing agent behaviour: AWS-001-AgenticFromScratch/day3/04-evaluation.md
+              - M05 Deploy the agent: AWS-001-AgenticFromScratch/day3/05-deploy-agent.md
+              - M06 Capstone: AWS-001-AgenticFromScratch/day3/06-capstone.md
+              - M07 Wrap-up: AWS-001-AgenticFromScratch/day3/07-wrap-up.md
+          - Reference:
+              - CDK infrastructure: AWS-001-AgenticFromScratch/docs/infra.md
+              - Sign-in and tokens, explained: AWS-001-AgenticFromScratch/docs/sign-in-and-tokens.md
+              - AgentCore cheat sheet: AWS-001-AgenticFromScratch/docs/agentcore-cheatsheet.md
+              - Glossary: AWS-001-AgenticFromScratch/docs/glossary.md
+              - Authentication options: AWS-001-AgenticFromScratch/docs/auth-options.md
+              - Data dictionary: AWS-001-AgenticFromScratch/docs/data-dictionary.md
+              - Sample queries: AWS-001-AgenticFromScratch/docs/sample-queries.md
+              - "Steering: SQL rules": AWS-001-AgenticFromScratch/kiro/steering/sql-rules.md
+              - "Steering: MCP tool design": AWS-001-AgenticFromScratch/kiro/steering/mcp-tool-design.md
+              - Reference agent: AWS-001-AgenticFromScratch/solutions/agent/index.md
+              - Starter agent: AWS-001-AgenticFromScratch/agent/index.md
+              - Evaluation harness: AWS-001-AgenticFromScratch/evals/index.md
+      - AWS-002 Hot and Cold Data:
+          - Overview: AWS-002-HotColdData/index.md
+          - Plan:
+              - Learning plan: AWS-002-HotColdData/learning-plan.md
+              - Prerequisites: AWS-002-HotColdData/prereqs.md
+          - Modules (preview):
+              - M00 Hot and cold data: AWS-002-HotColdData/modules/00-hot-and-cold.md
+              - M01 The data provider: AWS-002-HotColdData/modules/01-data-provider.md
+              - M02 Aurora hot tier: AWS-002-HotColdData/modules/02-aurora-hot-tier.md
+              - M03 Move to S3 Tables: AWS-002-HotColdData/modules/03-move-to-s3-tables.md
+              - M04 One reader view: AWS-002-HotColdData/modules/04-one-reader-view.md
+              - M05 Wrap-up and cleanup: AWS-002-HotColdData/modules/05-wrap-up.md
+          - Reference:
+              - Gotchas (S3 Tables, Iceberg): AWS-002-HotColdData/docs/gotchas.md
+              - Schema: AWS-002-HotColdData/docs/schema.md
+              - Cost and cleanup: AWS-002-HotColdData/docs/cost-and-cleanup.md
+              - Glossary: AWS-002-HotColdData/docs/glossary.md
+      - AWS-003 Retail Deals with GenAI:
+          - Overview: AWS-003-RetailDealsGenAI/index.md
+          - Plan:
+              - Learning plan: AWS-003-RetailDealsGenAI/learning-plan.md
+              - Prerequisites: AWS-003-RetailDealsGenAI/prereqs.md
+          - Day 1 - Data, profiles, picks and deals:
+              - M00 Overview: AWS-003-RetailDealsGenAI/day1/00-overview.md
+              - M01 Synthetic data: AWS-003-RetailDealsGenAI/day1/01-synthetic-data.md
+              - M02 Customer profiles: AWS-003-RetailDealsGenAI/day1/02-customer-profiles.md
+              - M03 Picks and checkout deals: AWS-003-RetailDealsGenAI/day1/03-picks-and-deals.md
+          - Day 2 - Manager AI, nearby deals, results:
+              - M04 Manager AI with approval: AWS-003-RetailDealsGenAI/day2/04-manager-ai.md
+              - M05 Nearby-store deals: AWS-003-RetailDealsGenAI/day2/05-nearby-deals.md
+              - M06 Results, test vs control: AWS-003-RetailDealsGenAI/day2/06-results.md
+              - M07 Deploy and wrap-up: AWS-003-RetailDealsGenAI/day2/07-deploy-and-wrap-up.md
+          - Reference:
+              - Data dictionary: AWS-003-RetailDealsGenAI/docs/data-dictionary.md
+              - Deal rule format: AWS-003-RetailDealsGenAI/docs/rule-format.md
+              - CDK infrastructure: AWS-003-RetailDealsGenAI/docs/infra.md
+              - Glossary: AWS-003-RetailDealsGenAI/docs/glossary.md
+              - "Steering: deal rules": AWS-003-RetailDealsGenAI/kiro/steering/deal-rules.md
+              - Reference app: AWS-003-RetailDealsGenAI/solutions/deals-app/index.md
+              - Starter app: AWS-003-RetailDealsGenAI/deals-app/index.md
+  - Explainers and benchmarks:
+      - AWS-004 EBS TRIM:
+          - Overview: AWS-004-EbsTrimSnapshots/index.md
+          - Results: AWS-004-EbsTrimSnapshots/RESULTS.md
+          - Method: AWS-004-EbsTrimSnapshots/METHOD.md
+      - AWS-005 Quick multi-Region IdC:
+          - Overview: AWS-005-QuickMultiRegionIdC/index.md
+          - Steps: AWS-005-QuickMultiRegionIdC/STEPS.md
+          - Gotchas: AWS-005-QuickMultiRegionIdC/GOTCHAS.md
+          - Cleanup: AWS-005-QuickMultiRegionIdC/CLEANUP.md
+      - AWS-006 EBS Adaptive Volumes:
+          - Overview: AWS-006-EbsAdaptiveVolumes/index.md
+          - Results: AWS-006-EbsAdaptiveVolumes/RESULTS.md
+          - Method: AWS-006-EbsAdaptiveVolumes/METHOD.md
