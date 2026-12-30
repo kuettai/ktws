@@ -25,7 +25,7 @@ const stack = new DealsStack(app, participant ? `RdgDealsStack-${participant}` :
 });
 
 for (const [k, v] of Object.entries({
-  Project: 'ktws-aws-003', DataClass: 'synthetic', ManagedBy: 'cdk', Owner: ctx('owner') || 'workshop',
+  Project: ctx('project') || 'ktws-aws-003', DataClass: 'synthetic', ManagedBy: 'cdk', Owner: ctx('owner') || 'workshop',
 })) {
   Tags.of(stack).add(k, v);
 }

@@ -40,7 +40,7 @@ function bundleLocally(outDir: string): boolean {
 }
 
 /**
- * Sunbird Mart deals API (PREVIEW: synthesized, not yet deployed end to end).
+ * Sunbird Mart deals API (tested end to end with infra/scripts/try_api.py e2e).
  *
  * Cognito (no self sign-up) -> API Gateway HTTP API (token checked, throttled)
  *   -> one Lambda (retail_deals.aws_lambda) -> DynamoDB (rules, daily uses) + Amazon Bedrock.
@@ -67,7 +67,9 @@ export class DealsStack extends Stack {
     const client = users.addClient('AppClient', {
       userPoolClientName: `${p}-app`,
       generateSecret: false,
-      authFlows: { userSrp: true },
+      // userSrp: the app. adminUserPassword: infra/scripts/try_api.py signs test users in with
+      // the instructor's AWS credentials (it needs IAM, so the public cannot use this flow).
+      authFlows: { userSrp: true, adminUserPassword: true },
       preventUserExistenceErrors: true,
       accessTokenValidity: Duration.hours(1),
       idTokenValidity: Duration.hours(1),
@@ -111,7 +113,7 @@ export class DealsStack extends Stack {
         USES_TABLE: uses.tableName,
         DEALS_MODEL_ID: props.modelId,
       },
-      logGroup: new logs.LogGroup(this, 'ApiLogs', { retention: logs.RetentionDays.TWO_WEEKS, removalPolicy: RemovalPolicy.DESTROY }),
+      logGroup: new logs.LogGroup(this, 'ApiLogs', { logGroupName: `/aws/lambda/${p}-api`, retention: logs.RetentionDays.TWO_WEEKS, removalPolicy: RemovalPolicy.DESTROY }),
     });
     rules.grantReadWriteData(fn);
     uses.grantReadWriteData(fn);
@@ -140,6 +142,11 @@ export class DealsStack extends Stack {
       '/manager/chat', '/rules', '/rules/approve', '/rules/reject']) {
       api.addRoutes({ path: route, methods: [apigw.HttpMethod.POST], integration });
     }
+    // Each route adds a Lambda permission. CloudFormation deletes them all at once, and Lambda
+    // refuses parallel policy changes (409 "concurrent update"), so `cdk destroy` failed.
+    // Chain them: they are created and deleted one at a time.
+    const perms = api.node.findAll().filter((c): c is lambda.CfnPermission => c instanceof lambda.CfnPermission);
+    perms.slice(1).forEach((perm, i) => perm.node.addDependency(perms[i]));
 
     new CfnOutput(this, 'ApiUrl', { value: api.apiEndpoint });
     new CfnOutput(this, 'UserPoolId', { value: users.userPoolId });
