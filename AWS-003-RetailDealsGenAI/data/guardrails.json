@@ -1,0 +1,7 @@
+{
+  "_note": "Synthetic limits for the workshop. A real chain sets these with its pricing team.",
+  "max_discount_pct": 40,
+  "margin_floor_pct_above_cost": 5,
+  "max_cap_per_day": 80,
+  "blocked_categories": ["household"]
+}
