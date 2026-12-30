@@ -66,4 +66,5 @@ aws rds describe-db-clusters --db-cluster-identifier hcd-aurora --region <region
 ```
 
 Left on purpose, see [docs/cost-and-cleanup.md](../docs/cost-and-cleanup.md): the `CDKToolkit`
-bootstrap stack, Glue log streams, and the admin secret in its scheduled-deletion window.
+bootstrap stack, Glue log streams, one small log group of CDK's bucket-emptying helper, and the
+admin secret in its scheduled-deletion window.

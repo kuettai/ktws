@@ -57,5 +57,6 @@ Left on purpose:
 
 - `CDKToolkit` (the CDK bootstrap stack; other work in the account may use it).
 - Glue job log streams in `/aws-glue/jobs/*` (shared log groups).
+- The log group of CDK's bucket-emptying helper, `/aws/lambda/HcdStack-CustomS3AutoDeleteObjects...` (a few KB). To delete it, find its name with `aws logs describe-log-groups --log-group-name-prefix /aws/lambda/HcdStack --region <region>`, then run `aws logs delete-log-group --log-group-name <name> --region <region>`.
 - The Aurora admin secret goes into Secrets Manager's scheduled deletion (7-30 days).
 - A deleted S3 Tables bucket name is reserved for a few minutes: a deploy right away can fail with `409`.
