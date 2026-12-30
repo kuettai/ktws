@@ -15,7 +15,7 @@ The finished code for every module. The starter, with TODOs, is in [`../../deals
 | `nearby.py` | M05 | Coarse location, distance, nearby deals |
 | `results.py` | M06 | Test vs control, difference in differences, results page |
 | `server.py`, `web/` | all | Local demo server (127.0.0.1 only) |
-| `aws_lambda.py` | M07 | The same routes behind API Gateway, identity from the Cognito token, DynamoDB rule store (not yet deployed end to end) |
+| `aws_lambda.py` | M07 | The same routes behind API Gateway, identity from the Cognito token, DynamoDB rule store (tested end to end with `infra/scripts/try_api.py e2e`) |
 
 ```bash
 uv sync

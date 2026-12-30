@@ -105,6 +105,18 @@
 
     Expected: `"source": "model"` and a short "why" per pick. Run it three times: the order may change, the prices never do. Try a different `--customer`.
 
+    Three real runs with `us.amazon.nova-lite-v1:0` in us-east-1 (picks as sku, price, why):
+
+    ```text
+    model [K003 1.42 "Morning coffee, liked."     K001 2.46 "Morning coffee, popular."  K011 1.75 "Morning bakery, liked."  K029 1.33 "Morning drink, liked."  K012 2.33 "Morning bakery, popular."]
+    model [K003 1.42 "Morning visit, coffee favorite."  K008 1.55 ...  K011 1.75 ...  K029 1.33 ...  K004 3.28 "Morning visit, coffee liked."]
+    model [K001 2.46 "Frequent morning visitor, coffee preferred."  K008 1.55 ...  K011 1.75 ...  K029 1.33 ...  K012 2.33 ...]
+    ```
+
+    The model mixes in bakery and drinks that the fallback list (five coffees) did not show first. K003 is 1.42 in every run: the price comes from stock data.
+
+    If you still see `"source": "fallback"`, read the line the app prints on stderr: `home page: model call failed, using candidate order (AccessDeniedException: ...)`. Usually it is model access, or the wrong credentials: Python uses `AWS_DEFAULT_PROFILE` before `AWS_PROFILE`, so if `AWS_DEFAULT_PROFILE` is set in your shell, set it to the same profile (or unset it).
+
 ## Check
 - `tests/test_m03_picks_and_deals.py`: all pass.
 - You can explain, in one sentence each, why the model ranks picks but does not touch the checkout.

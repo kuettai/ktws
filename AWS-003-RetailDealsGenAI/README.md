@@ -15,10 +15,10 @@ Start with [learning-plan.md](learning-plan.md), then [prereqs.md](prereqs.md).
 
 | Part | State |
 |---|---|
-| Whole workshop | **Preview: guides written, local tests pass, not yet deployed end to end** |
-| Code and tests | Reference app: 76 tests pass locally with a scripted model (no AWS, no Bedrock calls) |
-| Infrastructure | `npx cdk synth` passes. Not yet deployed to an AWS account |
-| Bedrock live runs | Not yet run with a real model as part of this workshop |
+| Whole workshop | **Run end to end on AWS once (2026-12-30, us-east-1)**: every module, deploy, end-to-end API test, teardown |
+| Code and tests | Reference app: 79 tests pass locally with a scripted model (no AWS, no Bedrock calls) |
+| Infrastructure | `npx cdk synth` passes. Deployed, tested with `infra/scripts/try_api.py e2e`, and destroyed cleanly |
+| Bedrock live runs | M03 picks and M04 manager AI run with `us.amazon.nova-lite-v1:0`; guide examples are real outputs |
 
 See [Status and known limitations](learning-plan.md#status-and-known-limitations).
 
@@ -82,7 +82,7 @@ Push-Location infra; npm ci; npx cdk synth -c region=us-east-1; Pop-Location
 ## Costs and safety
 
 - **Local modules cost nothing.** With `--fake-model` nothing calls AWS. With Bedrock, each home page or manager chat is one or a few model calls: cents for a whole workshop day with a small model.
-- **Module 07 (deploy) is a preview.** The stack has no VPC and no NAT gateway, so idle cost is close to zero; you pay per request (Lambda, API Gateway, DynamoDB, Bedrock). Use a **sandbox** account, never production. Delete it when done: `npx cdk destroy`.
+- **Module 07 (deploy) is optional.** The stack has no VPC and no NAT gateway, so idle cost is close to zero; you pay per request (Lambda, API Gateway, DynamoDB, Bedrock). Use a **sandbox** account, never production. Delete it when done: `npx cdk destroy`.
 - **Synthetic data only.** Never load real customer data into this workshop. The profiles hold no names or contact data; the location is rounded to about 1 km and never stored.
 - **The local server has no sign-in.** It listens on 127.0.0.1 only and refuses other addresses. Don't expose it.
 

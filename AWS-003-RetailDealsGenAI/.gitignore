@@ -11,3 +11,5 @@ cdk.context.json
 data/out/
 data/out-*/
 results.html
+# live-run evidence: has account details, never committed
+LIVE_RUN.md

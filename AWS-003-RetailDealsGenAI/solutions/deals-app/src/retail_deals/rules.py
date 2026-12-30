@@ -5,7 +5,7 @@ The AI can only call save_draft(). A draft never gives a discount: the engine se
 the validator again, and records who approved.
 
 RuleStore keeps rules in memory, optionally saved to a JSON file (local runs, tests).
-On AWS the same calls would go to DynamoDB (see infra/); that store is not part of this repo yet.
+On AWS the same calls go to DynamoDB: DynamoRuleStore in aws_lambda.py (Module 07).
 """
 import copy
 import json

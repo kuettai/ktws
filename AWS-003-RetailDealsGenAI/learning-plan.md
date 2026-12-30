@@ -73,7 +73,7 @@ Two days at a relaxed pace. Skip the optional parts and Module 07 to fit one lon
 | 04 | [Manager AI with human approval](day2/04-manager-ai.md) | 90m | Lab: `RuleStore.approve`; tool-use loop; the two scenarios; injection |
 | 05 | [Nearby-store deals](day2/05-nearby-deals.md) | 45m | Lab: `nearby_deals`; coarse location |
 | 06 | [Results: test vs control](day2/06-results.md) | 60m | Lab: difference in differences; pass lines; what synthetic lift means |
-| 07 | [Deploy and wrap-up](day2/07-deploy-and-wrap-up.md) | 45m | `cdk synth`, optional deploy (preview), cleanup, a real pilot plan |
+| 07 | [Deploy and wrap-up](day2/07-deploy-and-wrap-up.md) | 45m | `cdk synth`, optional deploy and end-to-end test, cleanup, a real pilot plan |
 
 | Time | Item |
 |---|---|
@@ -91,14 +91,14 @@ Two days at a relaxed pace. Skip the optional parts and Module 07 to fit one lon
 - After M03: `tests/test_m03_picks_and_deals.py` passes; the home page works with `--fake-model` (and with Bedrock, if you have access).
 - After M04: `tests/test_m04_manager_ai.py` passes; a draft gives no deal until a person approves it.
 - After M05 and M06: their tests pass; `uv run pytest` in `deals-app/` is all green.
-- After M07: `npx cdk synth` passes.
+- After M07: `npx cdk synth` passes. If you deployed: `try_api.py e2e` ends with `e2e: PASS`, and `cdk destroy` leaves nothing behind.
 
 ## Status and known limitations
 
-**Preview: guides written, local tests pass, not yet deployed end to end.**
+**Run end to end on AWS once (2026-12-30, us-east-1, `us.amazon.nova-lite-v1:0`): every module, the deploy, the API end-to-end test and `cdk destroy`.**
 
-- All tests use a scripted model. The live Bedrock steps (M03 step 5, M04 step 3) have not been run as part of this workshop, so the model's exact words will differ from the examples.
-- `infra/` synthesizes (`npx cdk synth`) but has not been deployed. The Lambda's DynamoDB rule store (`DynamoRuleStore` in `aws_lambda.py`) has no tests yet.
+- The tests use a scripted model. The live Bedrock steps (M03 step 5, M04 step 3) were run with Amazon Nova Lite; the example outputs in those steps are from that run. Another model, or the same one on another day, gives other words.
+- `infra/` was deployed and called end to end with `infra/scripts/try_api.py e2e` (Cognito sign-in, HTTP API, Lambda, DynamoDB, Bedrock). `DynamoRuleStore` has unit tests on in-memory tables (`tests/test_dynamo_rule_store.py`).
 - The data is synthetic, and the pilot effect is an input (`--effect`). The results page shows how to measure, not that deals work.
 - The results interval uses per-store changes (20 vs 20 stores), which is better than per-basket, but a real pilot should also pair stores and run a power check first.
 - The local server has no sign-in and keeps manager chat history in memory. It is a demo, bound to 127.0.0.1.
