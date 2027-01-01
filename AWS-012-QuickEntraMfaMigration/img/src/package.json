@@ -1,0 +1,8 @@
+{
+  "name": "aws-012-pictures",
+  "private": true,
+  "type": "module",
+  "description": "Draws the AWS-012 SVGs offline with rough.js on a jsdom SVG element. Run: npm install && node draw.mjs",
+  "scripts": { "draw": "node draw.mjs" },
+  "dependencies": { "jsdom": "^31.3.0", "roughjs": "^4.6.6" }
+}

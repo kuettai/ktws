@@ -33,7 +33,8 @@ REPO_URL = os.environ.get("REPO_URL", "https://github.com/kuettai/ktws")
 BRANCH = os.environ.get("REPO_BRANCH", "main")
 WORKSHOPS = ["AWS-001-AgenticFromScratch", "AWS-002-HotColdData", "AWS-003-RetailDealsGenAI", "AWS-004-EbsTrimSnapshots",
              "AWS-005-QuickMultiRegionIdC", "AWS-006-EbsAdaptiveVolumes", "AWS-007-ReInvent2026DataBenchmarks",
-             "AWS-008-EbsMultiAzVolumes", "AWS-009-AuroraPgBranching", "AWS-011-GreenlightDealGuard"]
+             "AWS-008-EbsMultiAzVolumes", "AWS-009-AuroraPgBranching", "AWS-011-GreenlightDealGuard",
+             "AWS-012-QuickEntraMfaMigration"]
 SKIP_DIRS = {".venv", "node_modules", "cdk.out", ".pytest_cache", "__pycache__", "_site", "_site_src"}
 
 LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)(\))")

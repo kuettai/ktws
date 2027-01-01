@@ -187,3 +187,11 @@ nav:
           - Results: AWS-011-GreenlightDealGuard/RESULTS.md
           - Method: AWS-011-GreenlightDealGuard/METHOD.md
           - Cleanup: AWS-011-GreenlightDealGuard/CLEANUP.md
+      - AWS-012 Quick to Entra SAML + MFA:
+          - Overview: AWS-012-QuickEntraMfaMigration/index.md
+          - Steps: AWS-012-QuickEntraMfaMigration/STEPS.md
+          - Results: AWS-012-QuickEntraMfaMigration/RESULTS.md
+          - Method: AWS-012-QuickEntraMfaMigration/METHOD.md
+          - How the scripts work: AWS-012-QuickEntraMfaMigration/SCRIPTS.md
+          - Gotchas: AWS-012-QuickEntraMfaMigration/GOTCHAS.md
+          - Cleanup: AWS-012-QuickEntraMfaMigration/CLEANUP.md

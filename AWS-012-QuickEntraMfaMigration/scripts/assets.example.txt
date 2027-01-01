@@ -1,0 +1,19 @@
+# type id  (made-up example, like the live test; real ids come from move-all.sh listall and list-* calls)
+datasource      src-test2
+dataset         set-test2
+dataset         set-test1
+analysis        an-test2
+analysis        an-test3
+dashboard       db-test2
+dashboard       db-test3
+space           sp-test2
+space           sp-fed3
+space           sp-fed3v
+space           personal-<id-from-list-spaces>
+actionconnector conn-test2
+actionconnector <mcp-connector-id>
+agent           agent-test2
+agent           agent-fed3
+topic           topic-test2
+topicv2         <topic-v2-id>
+flow            <flow-id>
