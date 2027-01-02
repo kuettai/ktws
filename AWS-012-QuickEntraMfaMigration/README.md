@@ -108,7 +108,7 @@ Directory or an external identity provider, and documents no MFA option for thes
 Details: [GOTCHAS.md](GOTCHAS.md).
 
 1. **Do not delete a user from Manage users and expect a transfer.** It deleted at once; lost dashboards and analyses cannot be restored. Orphaned datasets and data sources can be granted back by API.
-2. **Personal "My Space" cannot be shared or moved.** It is deleted with the user. Ask users to move files to a shared space first.
+2. **Personal "My Space" cannot be shared or moved.** It is deleted with the user. Ask users to move files to a shared space first. [space-mig.sh](SCRIPTS.md#space-migsh) copies a Space's items to a new `<name>-mig` Space for the new user; uploaded files have no API and must be re-uploaded.
 3. **Flows stay read-only for the new owner,** even with all 13 owner actions. Ask the service team; plan to recreate flows that must be edited.
 4. **Search APIs miss things.** An API-made action connector and personal spaces did not show in `search-*`. Use `list-*` calls too.
 5. **Console topics are topics v2,** with their own `*-topics-v2` APIs.

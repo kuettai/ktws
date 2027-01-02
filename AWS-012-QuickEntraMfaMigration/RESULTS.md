@@ -81,7 +81,32 @@ Why `conn-test2` is not listed: its owner set, chosen by API when we probed vali
 (not verified) is to grant `quicksight:ListActionConnectors` on it. A real migration copies the old
 user's set, so a console-made connector keeps `ListActionConnectors`.
 
-## 4. Other findings
+## 4. Space copy with space-mig.sh
+
+Second live run, 2 January 2027, 02:55 to 03:15 UTC, us-east-1, a fresh Quick Enterprise account
+(IAM and Quick-managed users, no Entra). Two Quick-managed users: `oldu` and `newu`. Space `sp-oldu`,
+owned by `oldu`, held a dashboard, a dataset, an S3 knowledge base (one text file) and an HTTP
+action connector. How it works: [SCRIPTS.md](SCRIPTS.md#space-migsh).
+
+| Check | Result | Evidence |
+|---|---|---|
+| Dry run writes nothing | pass | printed 1 `create-space`, 1 add, 1 owner grant, 4 item grants; `newu` still had no Spaces |
+| `--apply` makes `sp-oldu-mig` with the same items | **pass** | report `items 4, new 4, same yes`; `list-space-resources` old vs new: identical |
+| New user owns it | **pass** | `describe-space-permissions sp-oldu-mig`: `newu` only, 14 actions; `search-spaces` owner `newu`: `sp-oldu-mig` |
+| New user can open each item | **pass** | `newu` holds the old user's set on each: dashboard 8, dataset 10, knowledge base 14, connector 6 |
+| Dashboard opens as the new user | **pass** | embedded session as `newu`: `db-oldu` shows north 10, south 20 |
+| Quick chat sees the copy | **pass** | as `newu`: Add assets > Spaces lists only `sp-oldu-mig`; "what are the sales by region?" on it answered South 20, North 10 from `set-oldu` |
+| Rerun is safe | pass | second `--apply` reused the Space; every item "new user already has access" |
+| Still works after `delete-user oldu` | **pass** | `sp-oldu-mig` still owned by `newu` with 4 items; `newu` still on the dashboard |
+| Old Space untouched | pass | `sp-oldu` kept 4 items and `oldu`'s 5 actions |
+| Files uploaded into a Space | **not copyable** | no Space document API; the script only counts them |
+| Personal My Space | **not tested** | `oldu` never got one: embedded console and chat sessions did not create it, and a full console sign-in needs the user's password |
+
+Also seen: the knowledge base ingestion ended `FAILED` and the API gives no reason. It does not
+change the copy: the new Space points at the same knowledge base. Its `PrimaryOwnerArn` stayed the
+deleted `oldu`; there is no API to change it.
+
+## 5. Other findings
 
 - **Password sign-ins are in CloudTrail.** test2's `?enable-sso=0` sign-in logged `signin.amazonaws.com` `CredentialChallenge`, `CredentialVerification` and `UserAuthentication`, `CredentialType PASSWORD`, with the Quick user name and `LoginTo` the Quick start page. Federated sign-ins log `ConsoleLogin` and `AssumeRoleWithSAML`. You can alarm on failed verifications.
 - **Stale ARNs.** After `delete-user`, the deleted user's ARN stays on most assets' permission lists (shown as a `null` principal on connectors). It was removed from `sp-fed3v`.

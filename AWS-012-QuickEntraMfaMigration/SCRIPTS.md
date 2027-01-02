@@ -10,6 +10,7 @@ anyone in or touches Entra.
 | [compare.sh](scripts/compare.sh) | old vs new action sets, per asset | no |
 | [owned.sh](scripts/owned.sh) | quick owner list for the 4 BI types | no |
 | [step9-move.sh](scripts/step9-move.sh) + [actions.sh](scripts/actions.sh) | the first, older mover: 4 BI types, fixed owner lists | grants only |
+| [space-mig.sh](scripts/space-mig.sh) | copy each Space of the old user, My Space included, to a new `<name>-mig` Space the new user owns | with `--apply` only; never deletes |
 
 Set these first. The account ID is never written in the scripts:
 
@@ -125,11 +126,68 @@ lists from `actions.sh` on owned data sources, datasets, analyses and dashboards
 co-owner or viewer shares, or any other asset type. `move-all.sh` replaces it; it stays here
 because C4's result came from it.
 
+## space-mig.sh
+
+`move-all.sh` moves a Space by granting the new user on it. That fails for a personal "My Space":
+Quick refuses any permission change on it, and deletes it with the user. `space-mig.sh` takes the
+other road. It reads the Space and builds a copy, `<name>-mig`, that the new user owns.
+
+```bash
+export ACCT=111122223333 AWS_REGION=us-east-1
+export OLD_USER_ARN=arn:aws:quicksight:us-east-1:111122223333:user/default/oldu
+export NEW_USER_ARN=arn:aws:quicksight:us-east-1:111122223333:user/default/newu
+
+./space-mig.sh                          # dry run: inventory and the commands it would run
+./space-mig.sh --apply                  # write
+SPACE_ID=sp-sales ./space-mig.sh --apply   # one Space only
+```
+
+Optional: `SUFFIX` (default `-mig`), `TAGS="Key=Project,Value=x"` to tag the new Space,
+`GRANT_ITEMS=0` to leave item permissions alone and only report.
+
+### Steps
+
+| # | Step | API |
+|---|---|---|
+| 1 | Find the Spaces: owned by the old user, plus `personal-*` Spaces that list the old user | `search-spaces` (`DIRECT_QUICKSIGHT_OWNER`), `list-spaces`, `describe-space-permissions` |
+| 2 | Inventory: name, items, number of uploaded files | `describe-space`, `list-space-resources` |
+| 3 | Make `<id>-mig` named `<name>-mig`; reuse it if it exists | `create-space`, `tag-resource` |
+| 4 | Add the same items, 10 per call | `update-space-resources --add-resources` |
+| 5 | New user becomes owner (14-action console owner set) | `update-space-permissions` |
+| 6 | New user gets the old user's exact action set on each item, so items open and not only list | `update-*-permissions` per item type |
+| 7 | Compare old and new item lists, count the new user's actions, print a report | `list-space-resources`, `describe-space-permissions` |
+
+The report has one line per Space:
+
+```text
+old_space                    new_space                        items   new  same  owner   no_acc  files
+sp-oldu                      sp-oldu-mig                          4     4   yes     14        0      0
+```
+
+`same` is yes when both item lists match. `no_acc` counts items the new user still cannot open.
+`files` counts files uploaded into the old Space.
+
+### What the API can and cannot copy
+
+| Item | Copied? | Why |
+|---|---|---|
+| Dashboard, dataset, topic, knowledge base, action connector | yes, by reference | `update-space-resources` takes these 5 types by ARN. The item is shared, not duplicated |
+| Files uploaded into a Space | **no** | no API lists, reads or writes Space documents. The script counts them (`consumedSourceDocCount`). Download them in the console and upload into the `-mig` Space |
+| Files the user wants to keep as API-movable | yes, as a knowledge base | put them in S3 behind an S3 knowledge base, then add the knowledge base to the Space |
+| Space folders | no | no API for Space folders |
+| Personal My Space | items: expected yes, files no, while the old user exists | an admin read any Space it was not on with `describe-space` and `list-space-resources`, and on 1 January `describe-space-permissions` read a user's My Space. **Not re-tested on 2 January:** a user gets a My Space only after a full console sign-in, and embedded sessions did not make one. My Space is deleted with the user |
+
+An admin does not need to be on the Space. `create-space` has no owner field: a new Space has no
+principals until step 5, and `createdBy` shows the admin. A knowledge base's `PrimaryOwnerArn`
+stays the old user: `update-knowledge-base` cannot change it. The new user still gets the full
+14-action owner set on it.
+
 ## Known limits
 
 | Limit | What to do |
 |---|---|
-| Personal "My Space" cannot be shared: "Permission changes are not allowed on personal spaces" | users move files to a shared space first; it is deleted with the user |
+| Personal "My Space" cannot be shared: "Permission changes are not allowed on personal spaces" | copy its items with `space-mig.sh` before `delete-user`; files inside must be re-uploaded by hand; it is deleted with the user |
+| Files uploaded into any Space have no API | `space-mig.sh` counts them; download and re-upload in the console |
 | Flows: all 13 owner actions copied, console still read-only for the new owner | ask the service team; recreate flows the new user must edit |
 | Analyses have no viewer role in the API | a viewer share of an analysis is a co-owner share |
 | Search missed an API-made action connector and personal spaces | inventory with `list-*` calls too, pass finds in `EXTRA` |
